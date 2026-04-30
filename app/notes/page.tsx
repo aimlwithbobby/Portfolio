@@ -1,10 +1,14 @@
 import { NotebookPen, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
-const notes = [
+type Note = {
+  title: string;
+  description: string;
+  tag: string;
+  slug?: string;
+};
 
-];
-
+const notes: Note[] = [];
 export default function NotesPage() {
   return (
     <main className="px-4 pt-8 pb-20 sm:px-6 sm:pt-10">
