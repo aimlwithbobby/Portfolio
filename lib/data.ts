@@ -10,29 +10,11 @@ export const projects = [
     demo: "https://www.linkedin.com/posts/bobby-balyan-9b1b1127a_ai-machinelearning-python-ugcPost-7438598306269720576--wOt?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEQnAVUBsFHEVQVbTN17wmZeCXSjlkAq4EQ",
     stars: 1,
     category: ["AI", "ML"],
-    screenshots: ["/projects/local-rag-1.png", "/projects/local-rag-2.png"],
-  },
-  {
-    title: "ACITS Autonomous Civic Intelligence Treasury System",
-    slug: "portfolio-website",
-    description:
-      "ACITS is a Solana-based decentralized application enabling AI-verified civic issue reporting, automated on-chain rewards, and autonomous treasury management for sustainable public infrastructure systems worldwide.",
-    longDescription:
-      "ACITS is an AI-powered decentralized platform built on Solana that enables users to report civic issues, verifies them using machine learning, and distributes rewards via on-chain transactions. It features an autonomous treasury agent that manages funds through rule-based logic, ensuring transparency, automation, and sustainability.",
-    stack: [
-  "Next.js",
-  "React.js",
-  "Tailwind CSS",
-  "Solana",
-  "Wallet Adapter",
-  "Hugging Face",
-  "PyTorch"
+    screenshots: [
+  "/localrag/screenshot1.png",
+  "/localrag/screenshot2.png",
+  "/localrag/screenshot3.png",
 ],
-    github: "https://github.com/aimlwithbobbybalyan/ACITS-Autonomous-Civic-Intelligence-Treasury-System-with-Decentralized-AI-Agents",
-    demo: "#",
-    stars: 4,
-    category: ["AI","ML"],
-    screenshots: ["/projects/portfolio-1.png", "/projects/portfolio-2.png"],
   },
   {
     title: "Realtime Pothole-Detection",
@@ -46,7 +28,10 @@ export const projects = [
     demo: "https://huggingface.co/spaces/bobbybalyanaiml/pothole-detection",
     stars: 3,
     category: ["AI", "ML"],
-    screenshots: ["/projects/gesture-1.png", "/projects/gesture-2.png"],
+    screenshots: [
+  "/pothole/upload-result.png",
+  "/pothole/pothole-result-preview.png",
+],
   },
 
 ];
