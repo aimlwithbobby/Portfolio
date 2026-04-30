@@ -118,7 +118,7 @@ export function Hero() {
 
   <div className="h-7 w-7 shrink-0 overflow-hidden rounded-full ring-1 ring-blue-400/30">
     <Image
-      src="/profile.jpg"
+      src="/profile.png"
       alt="Bobby profile"
       width={28}
       height={28}
