@@ -53,5 +53,21 @@ export const projects = [
   "/pothole/pothole-result-preview.png",
 ],
   },
+   {
+    title: "BargainAI- second hand gadget value analyser ",
+    slug: "bargain-ai",
+    description: "AI-powered second-hand gadget analyser. Groq Llama 4 Scout vision API for per-image damage detection, SerpAPI for live market prices, normalized deal scoring algorithm, Flask REST API, React + TypeScript frontend.",
+    longDescription:
+      "BargainAI is an AI-powered second-hand gadget deal analyser built for the Indian market. Upload photos of any used phone, laptop, or gadget, enter the seller's asking price, and get a full analysis in 30 seconds. The system uses Groq Llama 4 Scout for per-image vision analysis, detecting damage location and condition across multiple photos. SerpAPI fetches live market prices from OLX, Amazon, Flipkart, and Cashify in real time. A normalized deal scoring algorithm compares asking price against fair market value, condition score, and damage severity to produce a 0-100 score. The app also generates three negotiation scripts in Polite, Aggressive, and Smart styles so the buyer knows exactly what to say to the seller. Built with Flask, React, TypeScript, Tailwind CSS, and deployed on Railway and Vercel.",
+    stack: ["AI", "market-analysis", "Serpapi", "react", "typescript", "llama 4", "bargaining"],
+    github: "https://github.com/aimlwithbobbybalyan/BargainAi-project",
+    demo: "https://bargain-ai-project.vercel.app/",
+    stars: 6,
+    category: ["AI", "ML"],
+    screenshots: [
+  "/bargainAi/screenshot1.png",
+  "/bargainAi/screenshot2.png",
+],
+  },
 
 ];

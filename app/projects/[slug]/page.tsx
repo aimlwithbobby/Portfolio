@@ -97,103 +97,11 @@ export default function ProjectDetailPage({ params }: PageProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white/70 px-5 py-2.5 text-sm font-medium text-black transition hover:-translate-y-0.5 dark:border-white/10 dark:bg-white/[0.06] dark:text-white"
             >
-              View Demo
+              View Live
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
         </motion.header>
-
-        <motion.article
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.18 }}
-          className="mt-12 space-y-8 text-[16px] leading-8 text-neutral-700 dark:text-slate-300"
-        >
-          <section>
-            <h2 className="text-2xl font-semibold text-black dark:text-white">
-              Overview
-            </h2>
-
-            <p className="mt-3">
-              This project was built to solve a practical problem through a
-              clear and usable software system. The focus was not only on
-              making the project work, but also on keeping the structure clean,
-              understandable, and easy to improve.
-            </p>
-          </section>
-
-          {isLocalRag && (
-            <>
-              <section>
-                <h2 className="text-2xl font-semibold text-black dark:text-white">
-                  What is LocalRAG?
-                </h2>
-
-                <p className="mt-3">
-                  LocalRAG is a 100% offline document intelligence system. It
-                  allows users to upload documents and ask questions, generate
-                  summaries, create quizzes, make flashcards, and prepare exam
-                  style questions without sending documents to the cloud.
-                </p>
-
-                <p className="mt-3">
-                  The system uses Ollama for local AI inference, llama3.2:3b as
-                  the language model, nomic-embed-text for embeddings, BM25 for
-                  keyword search, and ChromaDB for vector search.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-semibold text-black dark:text-white">
-                  Key Features
-                </h2>
-
-                <ul className="mt-3 list-disc space-y-2 pl-5">
-                  <li>Private document chat with source-based answers.</li>
-                  <li>Summary generation with key points and important terms.</li>
-                  <li>Quiz, flashcard, and exam generation for study use.</li>
-                  <li>Hybrid retrieval using BM25 and ChromaDB.</li>
-                  <li>No API key, no subscription, and no cloud dependency.</li>
-                </ul>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-semibold text-black dark:text-white">
-                  Performance Improvement
-                </h2>
-
-                <p className="mt-3">
-                  The first version was slow and took more than 8 minutes for a
-                  response. After optimization, cached chat responses came down
-                  to around 5–7 seconds on CPU-only hardware.
-                </p>
-
-                <p className="mt-3">
-                  The main improvements came from limiting token generation,
-                  sending only relevant document chunks to the model, caching
-                  chains, loading the LLM once, and pre-generating study content
-                  in the background.
-                </p>
-              </section>
-            </>
-          )}
-
-          {!isLocalRag && (
-            <section>
-              <h2 className="text-2xl font-semibold text-black dark:text-white">
-                Approach
-              </h2>
-
-              <p className="mt-3">
-                The project follows a structured approach: understanding the
-                problem, selecting the right technology stack, building the core
-                system, testing the output, and improving the final user
-                experience.
-              </p>
-            </section>
-          )}
-        </motion.article>
-
         {project.screenshots && project.screenshots.length > 0 && (
           <section className="mt-14">
             <div className="text-center">

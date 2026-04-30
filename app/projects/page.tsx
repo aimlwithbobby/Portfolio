@@ -2,18 +2,19 @@ import { ProjectGrid } from "@/components/project-grid";
 
 export default function ProjectsPage() {
   return (
-    <main className="px-4 pt-8 pb-20 sm:px-6 sm:pt-10">
-      <div className="container max-w-5xl">
-        <div className="mb-8 flex flex-col items-center">
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-800 dark:text-white sm:text-3xl">
+     <main className="min-h-screen px-4 pt-6 pb-24 text-black dark:text-slate-100">
+      <div className="mx-auto max-w-[1000px]">
+        {/* Heading */}
+        <header className="mb-10 text-center animate-fade-up">
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
             Projects
           </h1>
-          <div className="mt-3 h-[2px] w-16 rounded-full bg-[#045b96]" />
-          <p className="mt-4 max-w-2xl text-center text-sm leading-7 text-muted-foreground sm:text-base">
-            A collection of ML systems, AI tools, and full-stack apps I've built and shipped.
-          </p>
-        </div>
 
+          <p className="mx-auto mt-2 max-w-[760px] text-sm leading-6 text-black dark:text-slate-300">
+            This page showcases the projects I build as 
+            I explore ideas and solve real problems. Each project reflects how I approach challenges, break them down, and turn them into practical, working solutions. My focus is on building things that are simple, 
+            useful, meaningful, and built with clarity, purpose, and thoughtful execution.</p>
+        </header>
         <ProjectGrid showFilters={true} columns={2} />
       </div>
     </main>

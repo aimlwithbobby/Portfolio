@@ -55,13 +55,13 @@ export function Hero() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="mt-1 max-w-2xl text-base/relaxed text-[#475569] outlined-text sm:text-lg/relaxed"
             >
-              I&apos;m Bobby — AI/ML engineer, full-stack builder. Models,
+              I&apos;m Bobby, AI/ML engineer, full-stack . Models,
               pipelines, APIs, interfaces: I work across the whole thing and I
               care that it actually runs. Currently, working on{" "}
               <span className="font-medium text-[#045b96]">LocalRAG</span>{" "}
-              desktop application — a fully offline, open-source AI assistant.
+              desktop application. a fully offline, open-source AI assistant.
               No cloud, 100% private. Upload PDFs, Word docs, CSVs, financial
-              reports — ask anything regarding, get answers in seconds. All on
+              reports ask anything regarding, get answers in seconds. All on
               your own machine.
             </motion.p>
           </motion.div>
