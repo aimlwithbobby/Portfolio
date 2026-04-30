@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 185 60% 94%;
+  --foreground: 222 47% 11%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215 16% 47%;
+  --border: 214 32% 91%;
+  --card: 0 0% 100%;
+}
+
+.dark {
+  --background: 222 47% 6%;
+  --foreground: 210 40% 98%;
+  --muted: 222 30% 12%;
+  --muted-foreground: 215 20% 70%;
+  --border: 222 24% 18%;
+  --card: 222 34% 8%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+@layer utilities {
+  .section-padding {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .card-surface {
+    @apply rounded-3xl border border-border bg-card/90 backdrop-blur;
+  }
+
+  .section-title {
+    @apply text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl;
+  }
+
+  .section-copy {
+    @apply mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg;
+  }
+}
+
+@keyframes shine {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(500%); }
+}
+.outlined-text {
+  -webkit-text-stroke: 0.07px black;
+}

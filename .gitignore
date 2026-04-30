@@ -1,0 +1,112 @@
+# =========================
+# Node / Next.js
+# =========================
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# =========================
+# Environment Variables (IMPORTANT)
+# =========================
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# Vercel / deployment
+.vercel
+
+# =========================
+# Editor / IDE
+# =========================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# =========================
+# TypeScript
+# =========================
+*.tsbuildinfo
+
+# =========================
+# Python / ML (in case used)
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# =========================
+# Data / Models (VERY IMPORTANT)
+# =========================
+*.csv
+*.xlsx
+*.parquet
+*.h5
+*.pt
+*.pth
+*.pkl
+*.joblib
+
+# Large files
+*.zip
+*.tar
+*.gz
+
+# =========================
+# Images (optional - keep if needed)
+# =========================
+# If you want to ignore large assets:
+# public/uploads/
+
+# =========================
+# Coverage / Testing
+# =========================
+coverage/
+.nyc_output/
+
+# =========================
+# Misc
+# =========================
+.cache/
+.temp/
+.tmp/
+
+# =========================
+# Lock files (choose one strategy)
+# =========================
+# Keep ONE of these depending on your package manager:
+
+# If using npm (recommended)
+# package-lock.json
+
+# If using yarn
+# yarn.lock
+
+# If using pnpm
+# pnpm-lock.yaml
