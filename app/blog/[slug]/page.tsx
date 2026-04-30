@@ -17,17 +17,20 @@ export default function BlogDetailPage({ params }: { params: { slug: string } })
   if (!post) notFound();
 
   return (
-    <main className="bg-white px-4 pt-10 pb-24 text-black sm:px-6">
+    <main className="px-4 pt-10 pb-24 text-black dark:text-slate-100 sm:px-6">
       <div className="mx-auto max-w-[850px]">
+        
+        {/* Back */}
         <Link
           href="/blog"
-          className="text-sm font-medium text-neutral-600 transition hover:text-black"
+          className="text-sm font-medium text-neutral-600 transition hover:text-black dark:text-slate-400 dark:hover:text-white"
         >
           ← Back to Blog
         </Link>
 
+        {/* Header */}
         <header className="mt-8">
-          <p className="text-xs font-medium uppercase tracking-wide text-neutral-500">
+          <p className="text-xs font-medium uppercase tracking-wide text-neutral-500 dark:text-slate-400">
             {post.tag} · {post.date}
           </p>
 
@@ -35,14 +38,15 @@ export default function BlogDetailPage({ params }: { params: { slug: string } })
             {post.title}
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-7 text-neutral-600">
+          <p className="mt-5 max-w-2xl text-base leading-7 text-neutral-600 dark:text-slate-300">
             From how your brain reads a sentence to how a machine detects
             disease in an X-ray, pattern recognition is the invisible engine
             behind intelligence.
           </p>
         </header>
 
-        <div className="mt-10 overflow-hidden rounded-2xl bg-neutral-100">
+        {/* Image */}
+        <div className="mt-10 overflow-hidden rounded-2xl bg-neutral-100 dark:bg-white/[0.06] dark:border dark:border-white/10">
           <img
             src={post.image}
             alt={post.title}
@@ -50,7 +54,8 @@ export default function BlogDetailPage({ params }: { params: { slug: string } })
           />
         </div>
 
-        <article className="mt-10 space-y-6 text-[16px] leading-8 text-neutral-700">
+        {/* Content */}
+        <article className="mt-10 space-y-6 text-[16px] leading-8 text-neutral-700 dark:text-slate-300">
           <p>
             Before you read this sentence, your brain had already predicted what
             words were likely to come next. That is pattern recognition: quiet,
@@ -65,7 +70,7 @@ export default function BlogDetailPage({ params }: { params: { slug: string } })
             is the process of finding signal inside noise.
           </p>
 
-          <h2 className="pt-4 text-2xl font-semibold text-black">
+          <h2 className="pt-4 text-2xl font-semibold text-black dark:text-white">
             Why It Matters in AI
           </h2>
 
@@ -84,7 +89,7 @@ export default function BlogDetailPage({ params }: { params: { slug: string } })
             relationships between words, topics, meaning, and context.
           </p>
 
-          <h2 className="pt-4 text-2xl font-semibold text-black">
+          <h2 className="pt-4 text-2xl font-semibold text-black dark:text-white">
             The Human Side
           </h2>
 
@@ -102,7 +107,7 @@ export default function BlogDetailPage({ params }: { params: { slug: string } })
             and system behavior from previous experience.
           </p>
 
-          <h2 className="pt-4 text-2xl font-semibold text-black">
+          <h2 className="pt-4 text-2xl font-semibold text-black dark:text-white">
             The Risk of False Patterns
           </h2>
 
@@ -119,7 +124,7 @@ export default function BlogDetailPage({ params }: { params: { slug: string } })
             the data where it was first observed.
           </p>
 
-          <h2 className="pt-4 text-2xl font-semibold text-black">
+          <h2 className="pt-4 text-2xl font-semibold text-black dark:text-white">
             Final Thought
           </h2>
 
@@ -132,32 +137,13 @@ export default function BlogDetailPage({ params }: { params: { slug: string } })
           </p>
         </article>
 
-        <section className="mt-16 border-t border-neutral-200 pt-8">
-          <h3 className="text-lg font-semibold">Related posts</h3>
+        {/* Related */}
+        <section className="mt-16 border-t border-neutral-200 pt-8 dark:border-white/10">
+          <h3 className="text-lg font-semibold text-black dark:text-white">
+            Related posts
+          </h3>
 
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <Link
-              href="/blog"
-              className="rounded-xl bg-neutral-100 p-5 transition hover:bg-neutral-200"
-            >
-              <p className="text-sm font-semibold">
-                Building Useful AI Systems
-              </p>
-              <p className="mt-2 text-sm text-neutral-600">
-                Notes on moving from models to real products.
-              </p>
-            </Link>
-
-            <Link
-              href="/blog"
-              className="rounded-xl bg-neutral-100 p-5 transition hover:bg-neutral-200"
-            >
-              <p className="text-sm font-semibold">Full Stack ML Thinking</p>
-              <p className="mt-2 text-sm text-neutral-600">
-                Connecting models, APIs, and interfaces.
-              </p>
-            </Link>
-          </div>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2"></div>
         </section>
       </div>
     </main>
