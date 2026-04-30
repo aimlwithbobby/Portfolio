@@ -29,7 +29,7 @@ export default function AboutPage() {
 
               <div className="h-[280px] w-[280px] overflow-hidden rounded-full border-2 border-black shadow-[0_0_30px_rgba(255,255,255,0.6)] dark:border-white/20 dark:shadow-[0_0_35px_rgba(148,163,184,0.18)]">
                 <Image
-                  src="/profile.jpg"
+                  src="/profile.png"
                   alt="Bobby profile"
                   width={300}
                   height={300}

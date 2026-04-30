@@ -76,7 +76,7 @@ export function Hero() {
               <div className="absolute -inset-6 -z-10 rounded-3xl bg- white blur-2xl transition group-hover:blur-xl" />
               <div className="h-[280px] w-[280px] overflow-hidden rounded-full border-2 border-white shadow-[0_0_30px_rgba(255,255,255,0.6)]">
                 <Image
-                  src="/profile.jpg"
+                  src="/profile.png"
                   alt="profile"
                   width={280}
                   height={280}
