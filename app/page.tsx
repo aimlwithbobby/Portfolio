@@ -16,8 +16,11 @@ const blogPosts = [
   },
 ];
 
-const researchItems = [];
-const notes = [];
+type ResearchItem = { title: string; desc: string };
+type NoteItem = { title: string; desc: string };
+
+const researchItems: ResearchItem[] = [];
+const notes: NoteItem[] = [];
 
 const skillSnapshot = [
   {

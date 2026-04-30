@@ -1,3 +1,23 @@
+import { LucideIcon } from "lucide-react";
+
+export type Note = {
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  tag?: string;
+  slug?: string;
+};
+
+export const notes: Note[] = [];
+
+export type SkillGroup = {
+  title: string;
+  icon: LucideIcon;
+  items: string[];
+};
+
+export const skillGroups: SkillGroup[] = [];
+
 export const projects = [
   {
     title: "Local RAG System",

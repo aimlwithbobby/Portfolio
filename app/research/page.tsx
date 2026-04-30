@@ -1,9 +1,7 @@
 import { Microscope, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
-const researchItems = [
-];
-
+const researchItems: { title: string; description: string; tag: string }[] = [];
 export default function ResearchPage() {
   return (
     <main className="px-4 pt-8 pb-20 sm:px-6 sm:pt-10">
