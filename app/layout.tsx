@@ -7,9 +7,9 @@ import { Footer } from "@/components/footer";
 import { LocationClock } from "@/components/location-clock";
 
 export const metadata: Metadata = {
-  title: "Bobby | AI Developer & Full Stack Developer",
+  title: "Bobby - AIML Engineer",
   description:
-    "Premium portfolio of Bobby, an AI Developer, Full Stack Developer, and CS student building practical AI tools and modern web applications.",
+    "Premium portfolio of Bobby, an AI Engineer, Full Stack Developer, and CS student building practical AI tools and modern web applications.",
 };
 
 export default function RootLayout({
