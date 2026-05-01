@@ -18,8 +18,8 @@ const skillGroups = [
   {
     title: "Programming Languages",
     icon: Code2,
-    badge: "Core Foundation",
-    desc: "Strong programming foundation across scripting, OOP, data handling, and scientific computing.",
+    badge: "Core",
+    desc: "Programming foundation for scripting, OOP, data handling, and scientific computing.",
     skills: [
       ["Python", 95],
       ["Java", 85],
@@ -32,8 +32,8 @@ const skillGroups = [
   {
     title: "AI & Machine Learning",
     icon: BrainCircuit,
-    badge: "Model Building",
-    desc: "Building intelligent systems with machine learning, neural networks, RAG, and modern AI tooling.",
+    badge: "AI/ML",
+    desc: "Model building, RAG systems, neural networks, and applied AI workflows.",
     skills: [
       ["Machine Learning", 80],
       ["XGBoost", 85],
@@ -49,8 +49,8 @@ const skillGroups = [
   {
     title: "Data Science & Analytics",
     icon: BarChart3,
-    badge: "Insight Engine",
-    desc: "Transforming raw data into useful insights using analysis, visualization, and statistics.",
+    badge: "Data",
+    desc: "Data analysis, visualization, statistics, and insight generation.",
     skills: [
       ["Pandas", 95],
       ["NumPy", 93],
@@ -64,8 +64,8 @@ const skillGroups = [
   {
     title: "Computer Vision",
     icon: Eye,
-    badge: "Pattern Recognition",
-    desc: "Working with image processing, object detection, real-time analysis, and visual AI systems.",
+    badge: "Vision",
+    desc: "Image processing, object detection, and real-time visual AI systems.",
     skills: [
       ["YOLOv8", 92],
       ["OpenCV", 90],
@@ -73,13 +73,12 @@ const skillGroups = [
       ["Object Detection", 93],
       ["Real-time Analysis", 85],
     ],
-    pattern: true,
   },
   {
     title: "Full Stack Development",
     icon: Layers,
-    badge: "Product Builder",
-    desc: "Creating clean frontend interfaces, backend APIs, databases, and complete web applications.",
+    badge: "Web",
+    desc: "Frontend interfaces, backend APIs, databases, and complete applications.",
     skills: [
       ["React", 75],
       ["Flask", 80],
@@ -92,8 +91,8 @@ const skillGroups = [
   {
     title: "Cloud & DevOps",
     icon: Cloud,
-    badge: "Deployment Ready",
-    desc: "Deploying, managing, and maintaining applications using cloud, containers, and version control.",
+    badge: "Deploy",
+    desc: "Deployment, version control, cloud basics, and development workflow.",
     skills: [
       ["AWS", 65],
       ["Cloud Architecture", 70],
@@ -105,8 +104,8 @@ const skillGroups = [
   {
     title: "Mathematics & CS Core",
     icon: Sigma,
-    badge: "Theory Base",
-    desc: "Mathematical and computational foundation for AI, algorithms, optimization, and problem solving.",
+    badge: "Theory",
+    desc: "Mathematical foundation for AI, algorithms, and analytical thinking.",
     skills: [
       ["Linear Algebra", 88],
       ["Probability", 85],
@@ -119,8 +118,8 @@ const skillGroups = [
   {
     title: "Security & Architecture",
     icon: ShieldCheck,
-    badge: "Secure Systems",
-    desc: "Understanding secure data handling, encryption basics, API integration, and system-level thinking.",
+    badge: "Systems",
+    desc: "Secure data handling, API integration, OOP, and system design thinking.",
     skills: [
       ["OOP", 88],
       ["API Integration", 85],
@@ -132,8 +131,8 @@ const skillGroups = [
   {
     title: "Design & Creative Tools",
     icon: Palette,
-    badge: "Creative Stack",
-    desc: "Designing user interfaces, editing visuals, creating content, and improving product presentation.",
+    badge: "Design",
+    desc: "UI design, visual editing, creative tools, and product presentation.",
     skills: [
       ["Figma", 65],
       ["Adobe Photoshop", 85],
@@ -143,15 +142,6 @@ const skillGroups = [
       ["UI/UX Design", 70],
     ],
   },
-];
-
-const highlights = [
-  "AI / ML",
-  "Computer Vision",
-  "Full Stack",
-  "Data Science",
-  "Pattern Recognition",
-  "RAG Systems",
 ];
 
 function SkillCard({
@@ -171,64 +161,55 @@ function SkillCard({
 
   return (
     <motion.article
-      initial={{ opacity: 0, x: 45 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.06, ease: "easeOut" }}
-      className="group relative overflow-hidden rounded-[14px] border border-white/30 bg-[#e9edf2]/70 p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,0,0,0.08)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_14px_40px_rgba(15,23,42,0.45)]"
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.4, delay: index * 0.04, ease: "easeOut" }}
+      className="group relative overflow-hidden rounded-xl border border-[#045b96]/30 bg-[#e9edf2]/70 p-4 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(4,91,150,0.15)] dark:border-white/10 dark:bg-white/[0.06] dark:hover:border-white/20 dark:hover:bg-white/[0.08]"
     >
-      {group.pattern && (
-        <div className="pointer-events-none absolute inset-0 opacity-20 dark:opacity-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle,#045b96_1px,transparent_1px)] [background-size:18px_18px] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.55)_1px,transparent_1px)]" />
-          <motion.div
-            animate={{ y: ["-30%", "120%"] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-            className="absolute left-0 top-0 h-16 w-full bg-gradient-to-b from-[#045b96]/20 to-transparent dark:from-white/10"
-          />
-        </div>
-      )}
+      <div className="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100">
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#045b96]/10 to-transparent blur-xl" />
+      </div>
 
       <div className="relative z-10">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <div className="rounded-full bg-white p-2.5 text-[#045b96] shadow-sm transition group-hover:scale-105 dark:bg-white/[0.08] dark:text-slate-200 dark:shadow-none">
-              <Icon className="h-5 w-5" />
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex items-start gap-2">
+            <div className="rounded-full border border-[#045b96]/20 bg-white/80 p-2 text-[#045b96] backdrop-blur-md dark:border-white/10 dark:bg-white/[0.08] dark:text-slate-200">
+              <Icon className="h-4 w-4" />
             </div>
 
             <div>
-              <h2 className="text-base font-semibold text-[#045b96] dark:text-slate-100">
+              <h2 className="text-sm font-semibold text-[#045b96] dark:text-slate-100">
                 {group.title}
               </h2>
-              <p className="mt-1.5 text-xs leading-5 text-slate-600 dark:text-slate-300">
+
+              <p className="mt-1 text-[11px] leading-5 text-slate-600 dark:text-slate-300">
                 {group.desc}
               </p>
             </div>
           </div>
 
-          <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-[#045b96] shadow-sm dark:bg-white/[0.08] dark:text-slate-300 dark:shadow-none">
+          <span className="shrink-0 rounded-full border border-[#045b96]/20 bg-white/70 px-2 py-0.5 text-[10px] font-medium text-[#045b96] dark:border-white/10 dark:bg-white/[0.08] dark:text-slate-300">
             {group.badge}
           </span>
         </div>
 
-        <div className="mt-5 space-y-3">
+        <div className="mt-4 space-y-2">
           {visibleSkills.map(([name, value]: [string, number]) => (
             <div key={name}>
-              <div className="mb-1 flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
-                <span className="truncate font-medium">{name}</span>
-                <span className="font-semibold text-[#045b96] dark:text-slate-100">
+              <div className="flex justify-between text-[11px] text-slate-600 dark:text-slate-300">
+                <span className="truncate">{name}</span>
+                <span className="font-medium text-[#045b96] dark:text-slate-100">
                   {value}%
                 </span>
               </div>
 
-              <div className="h-2 overflow-hidden rounded-full bg-white/70 dark:bg-white/[0.08]">
+              <div className="h-1.5 overflow-hidden rounded-full bg-white/80 dark:bg-white/10">
                 <motion.div
                   initial={{ width: 0 }}
                   whileInView={{ width: `${value}%` }}
                   viewport={{ once: true }}
-                  transition={{
-                    duration: 0.75,
-                    delay: 0.1 + index * 0.03,
-                    ease: "easeOut",
-                  }}
+                  transition={{ duration: 0.6, ease: "easeOut" }}
                   className="h-full rounded-full bg-[#045b96] dark:bg-slate-200"
                 />
               </div>
@@ -240,12 +221,9 @@ function SkillCard({
           <button
             type="button"
             onClick={() => setExpanded(isOpen ? null : group.title)}
-            className="relative mt-3 overflow-hidden rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#045b96] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:bg-white/[0.08] dark:text-slate-100 dark:shadow-none dark:hover:bg-white/[0.12]"
+            className="mt-3 text-[11px] font-semibold text-[#045b96] transition hover:text-black dark:text-slate-300 dark:hover:text-white"
           >
-            <span className="pointer-events-none absolute inset-y-0 left-[-60%] w-[45%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/80 to-transparent animate-[shine_2.5s_ease-in-out_infinite]" />
-            <span className="relative">
-              {isOpen ? "Show less" : "View all skills"}
-            </span>
+            {isOpen ? "Show less" : "View all"}
           </button>
         )}
       </div>
@@ -257,38 +235,26 @@ export default function SkillsPage() {
   const [expanded, setExpanded] = useState<string | null>(null);
 
   return (
-    <main className="px-4 pt-8 pb-20 text-slate-900 dark:text-slate-100 sm:px-6 sm:pt-10">
-      <div className="container max-w-[1320px]">
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
+    <main className="min-h-screen px-4 pt-6 pb-24 text-black dark:text-slate-100 sm:px-6">
+      <div className="mx-auto max-w-[1000px]">
+        <motion.header
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="mb-5 flex flex-col items-center text-center"
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="mb-3 text-center"
         >
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-800 dark:text-slate-100 sm:text-3xl">
-            Technical Skill Dashboard
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+            Tech & Skills
           </h1>
 
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.65, delay: 0.15 }}
-            className="mt-1 h-[2px] w-[220px] origin-center rounded-full bg-gradient-to-r from-transparent via-[#045b96] to-transparent dark:via-slate-300 sm:w-[420px] lg:w-[600px]"
-          />
+          <p className="mx-auto mt-1 max-w-[700px] text-sm leading-6 text-black dark:text-slate-300">
+            A focused overview of the tools and technologies I use while
+            building projects, solving practical problems, and improving my work
+            across AI, data, and full-stack development.
+          </p>
+        </motion.header>
 
-          <div className="mt-2 flex flex-wrap justify-center gap-2">
-            {highlights.map((item) => (
-              <span
-                key={item}
-                className="rounded-full border border-white/30 bg-[#e9edf2]/70 px-3 py-1 text-xs font-medium text-[#045b96] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-        </motion.div>
-
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <section className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, index) => (
             <SkillCard
               key={group.title}
@@ -298,7 +264,7 @@ export default function SkillsPage() {
               setExpanded={setExpanded}
             />
           ))}
-        </div>
+        </section>
       </div>
     </main>
   );
