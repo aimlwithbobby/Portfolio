@@ -65,8 +65,8 @@ export const projects = [
     stars: 6,
     category: ["AI", "ML"],
     screenshots: [
-  "/bargainAi/screenshot1.png",
-  "/bargainAi/screenshot2.png",
+  "/bargainAi/ss1.png",
+  "/bargainAi/ss2.png",
 ],
   },
 
