@@ -57,9 +57,6 @@ export default function ProjectDetailPage({ params }: PageProps) {
           transition={{ duration: 0.55, delay: 0.08 }}
           className="mt-8 text-center"
         >
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-neutral-500 dark:text-slate-400">
-            Project Case Study
-          </p>
 
           <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
             {project.title}

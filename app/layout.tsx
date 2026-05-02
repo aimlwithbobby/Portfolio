@@ -1,4 +1,3 @@
-import { CursorGlow } from "@/components/cursor-glow";
 import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -25,16 +24,16 @@ export default function RootLayout({
 
             {/*  Light Mode Background */}
             <div
-              className="fixed inset-0 -z-10 dark:hidden"
+              className="fixed inset-0 -z-10 dark:hidden backdrop-blur-[6px]"
               style={{
                 background:
-                  "radial-gradient(ellipse 75% 55% at 0% 0%, #89f1f8 10%, transparent 60%), radial-gradient(ellipse 60% 50% at 100% 10%, #89f1f8 10%, transparent 55%), radial-gradient(ellipse 70% 60% at 50% 20%, #ffffff 0%, transparent 60%), linear-gradient(to bottom, transparent 60%, #ffffff 100%), #ffffff",
+                  "radial-gradient(ellipse 75% 55% at 0% 0%, #437DA8 10%, transparent 60%), radial-gradient(ellipse 60% 50% at 100% 10%, #437DA8 10%, transparent 55%), radial-gradient(ellipse 70% 60% at 50% 20%, #ffffff 0%, transparent 60%), linear-gradient(to bottom, transparent 60%, #437DA8 100%), #eed9ba",
               }}
             />
 
             {/*  Dark Mode Background */}
             <div
-              className="fixed inset-0 -z-10 hidden dark:block"
+              className="fixed inset-0 -z-10 hidden dark:block backdrop-blur-[6px]"
               style={{
                 background:
                   "radial-gradient(circle at 20% 30%, rgba(255,255,255,0.16) 1px, transparent 1.5px), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.10) 1px, transparent 1.5px), radial-gradient(circle at 60% 20%, rgba(255,255,255,0.12) 1px, transparent 1.5px), linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px), #020617",
@@ -43,8 +42,6 @@ export default function RootLayout({
               }}
             />
 
-            {/* Effects */}
-            <CursorGlow />
 
             {/* UI */}
             <LocationClock />

@@ -44,7 +44,7 @@ export function ProjectGrid({
   return (
     <>
       {showFilters && (
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-5 border-b border-neutral-200/60 pb-2 dark:border-white/10">
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-5 border-b border-neutral-200/60 pb-2 dark:border-white">
           {categories.map((category) => {
             const isActive = activeCategory === category;
 
@@ -86,7 +86,7 @@ export function ProjectGrid({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: index * 0.05 }}
-              className="flex min-h-[260px] w-full flex-col justify-between rounded-[16px] border border-[#14abf1]/50 bg-[#14abf1]/10 p-4 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#14abf1] hover:bg-[#14abf1]/15 hover:shadow-[0_8px_30px_rgba(20,171,241,0.18)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]"
+              className="flex min-h-[260px] w-full flex-col justify-between rounded-[16px] border border-[#14abf1]/50 bg-white p-4 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#14abf1] hover:bg-[#14abf1]/15 hover:shadow-[0_8px_30px_rgba(20,171,241,0.18)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">

@@ -116,19 +116,6 @@ function SectionTitle({ title }: { title: string }) {
     </motion.div>
   );
 }
-
-function ViewSkillsPill() {
-  return (
-    <Link
-      href="/skills"
-      className="group relative inline-flex items-center overflow-hidden rounded-full border border-blue-400/40 bg-blue-400/10 px-4 py-2 text-xs font-semibold text-[#045b96] backdrop-blur-sm transition-all duration-300 hover:border-blue-400/60 hover:bg-blue-400/20 hover:shadow-[0_0_20px_rgba(55,131,167,0.25)] dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-100 dark:hover:border-white/20 dark:hover:bg-white/[0.1] dark:hover:shadow-none"
-    >
-      <span className="pointer-events-none absolute inset-y-0 left-[-60%] w-[45%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent animate-[shine_2.5s_ease-in-out_infinite]" />
-      <span className="relative z-10">View all Tech skills →</span>
-    </Link>
-  );
-}
-
 function PreviewGrid({
   items,
 }: {
@@ -207,7 +194,6 @@ function SkillSnapshot() {
               onClick={() => setAllOpen((prev) => !prev)}
               className="group relative mt-4 w-fit overflow-hidden rounded-full border border-blue-400/40 bg-blue-400/10 px-3 py-1 text-[11px] font-semibold text-[#045b96] backdrop-blur-sm transition-all duration-300 hover:border-blue-400/60 hover:bg-blue-400/20 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-100 dark:hover:border-white/20 dark:hover:bg-white/[0.1]"
             >
-              <span className="pointer-events-none absolute inset-y-0 left-[-60%] w-[45%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent animate-[shine_2.5s_ease-in-out_infinite]" />
               <span className="relative z-10">
                 {allOpen ? "Show less" : group.badge}
               </span>
@@ -227,11 +213,6 @@ export default function HomePage() {
       <section className="mt-2 px-4 pt-4 pb-20 sm:px-6 sm:pt-6">
         <div id="skills-preview" className="container max-w-[1320px] scroll-mt-24">
           <SectionTitle title="Skills Snapshot" />
-
-          <div className="-mt-4 mb-6 flex justify-center">
-            <ViewSkillsPill />
-          </div>
-
           <SkillSnapshot />
         </div>
 

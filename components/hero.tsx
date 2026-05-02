@@ -24,8 +24,8 @@ export function Hero() {
               <Link
                 href="/projects"
                className="group relative inline-flex items-center overflow-hidden rounded-full border border-blue-400 bg-blue-400/10 text-sm text-[#045b96] backdrop-blur-sm transition-all duration-300 hover:border-blue-400 hover:bg-blue-400/20 hover:text-[#045b96]"
-              ><span className="pointer-events-none absolute inset-y-0 left-[-60%] w-[45%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/60 to-transparent opacity-0 group-hover:opacity-100 group-hover:animate-[shine_1.5s_ease-in-out]" />
-                <span className="pointer-events-none absolute inset-y-0 left-[-60%] w-[45%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/60 to-transparent animate-[shine_2.5s_ease-in-out_infinite]" />
+              ><span className="pointer-events-none absolute inset-y-0 left-[-60%] w-[45%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/60 to-transparent opacity-0 group-hover:opacity-100 ]" />
+                <span className="pointer-events-none absolute inset-y-0 left-[-60%] w-[45%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/60 to-transparent ]" />
 
                 <span className="px-4 py-2 font-medium">
                   bobbybalyan
@@ -112,7 +112,7 @@ export function Hero() {
 
 <Link
   href="/about"
-  className="group relative inline-flex h-10 items-center gap-2.5 overflow-hidden rounded-full border border-blue-400 bg-blue-400/10 pl-3 pr-4 text-sm font-medium text-[#045b96] backdrop-blur-sm transition-all duration-300 hover:border-blue-400/60 hover:bg-blue-400/20 group-hover:pr-8"
+  className="group relative inline-flex h-10 items-center gap-2.5 overflow-hidden rounded-full border border-[#ffffff] bg-[#0E6199] pl-3 pr-4 text-sm font-medium text-[#ffffff] backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-[#0E6199] group-hover:pr-8"
 >
   <span className="pointer-events-none absolute inset-y-0 left-[-60%] w-[45%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent animate-[shine_2.5s_ease-in-out_infinite]" />
 
@@ -126,7 +126,7 @@ export function Hero() {
     />
   </div>
 
-  <span className="relative z-10 text-sm font-medium transition-all duration-300 group-hover:-translate-x-0.5">
+  <span className="relative z-10 text-sm font-semibold  transition-all duration-300 group-hover:-translate-x-0.5">
     About Bobby
   </span>
 

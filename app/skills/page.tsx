@@ -160,7 +160,7 @@ function SkillCard({
       <div className="relative z-10">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-start gap-2">
-            <div className="rounded-full border border-[#045b96]/20 bg-white/80 p-2 text-[#045b96] backdrop-blur-md dark:border-white/10 dark:bg-white/[0.08] dark:text-slate-200">
+            <div className="rounded-full border border-[#045b96]/20 bg-white p-2 text-[#045b96] backdrop-blur-md dark:border-white/10 dark:bg-white/[0.08] dark:text-slate-200">
               <Icon className="h-4 w-4" />
             </div>
 
