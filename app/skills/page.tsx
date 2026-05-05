@@ -151,7 +151,7 @@ function SkillCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.04, ease: "easeOut" }}
-      className="group relative overflow-hidden rounded-xl border border-[#045b96]/30 bg-[#e9edf2]/70 p-4 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(4,91,150,0.15)] dark:border-white/10 dark:bg-white/[0.06] dark:hover:border-white/20 dark:hover:bg-white/[0.08]"
+      className="group relative overflow-hidden rounded-xl border border-[#045b96]/30 bg-white p-4 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(4,91,150,0.15)] dark:border-white/10 dark:bg-white/[0.06] dark:hover:border-white/20 dark:hover:bg-white/[0.08]"
     >
       <div className="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100">
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#045b96]/10 to-transparent blur-xl" />

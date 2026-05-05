@@ -49,8 +49,8 @@ export function Navbar() {
         className={cn(
           "inline-flex items-center gap-1 rounded-full border px-2 py-[1px] transition-all duration-300 backdrop-blur-xl",
           scrolled
-            ? "border-white/35 bg-white/85 shadow-[0_18px_55px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(255,255,255,0.6)] dark:border-white/10 dark:bg-[#0b1220]/85 dark:shadow-[0_18px_55px_rgba(0,0,0,0.65)]"
-            : "border-white/25 bg-white/65 shadow-[0_18px_55px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(255,255,255,0.6)] dark:border-white/10 dark:bg-[#0b1220]/70 dark:shadow-[0_18px_55px_rgba(0,0,0,0.65)]"
+            ? "border-white/35 bg-white shadow-[0_18px_55px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(255,255,255,0.6)] dark:border-white/10 dark:bg-[#0b1220]/85 dark:shadow-[0_18px_55px_rgba(0,0,0,0.65)]"
+            : "border-white/25 bg-white shadow-[0_18px_55px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(255,255,255,0.6)] dark:border-white/10 dark:bg-[#0b1220]/70 dark:shadow-[0_18px_55px_rgba(0,0,0,0.65)]"
         )}
       >
         <Link
@@ -66,7 +66,7 @@ export function Navbar() {
           <Home className="h-3.5 w-3.5" />
         </Link>
 
-        <span className="mx-1 h-4 w-px bg-slate-300/70 dark:bg-white/10" />
+        <span className="mx-1 h-4 w-px bg-white dark:bg-white/10" />
 
         <nav className="hidden items-center gap-0.5 md:flex">
           {navItems.map((item) => {

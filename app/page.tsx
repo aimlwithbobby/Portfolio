@@ -161,7 +161,7 @@ function SkillSnapshot() {
               delay: 0.2 + index * 0.08,
               ease: "easeOut",
             }}
-            className="flex min-h-[255px] flex-col justify-between rounded-[14px] border border-white/30 bg-[#e9edf2]/70 p-4 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-sm dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_14px_40px_rgba(15,23,42,0.45)]"
+            className="flex min-h-[255px] flex-col justify-between rounded-[14px] border border-white bg-white p-4 backdrop-blur-6xl transition-all duration-300 hover:-translate-y-1 hover:shadow-sm dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_14px_40px_rgba(15,23,42,0.45)]"
           >
             <div>
               <h3 className="text-sm font-semibold text-[#045b96] dark:text-slate-100">

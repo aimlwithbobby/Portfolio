@@ -44,7 +44,7 @@ export function ProjectGrid({
   return (
     <>
       {showFilters && (
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-5 border-b border-neutral-200/60 pb-2 dark:border-white">
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-5 border-b border-white pb-2 dark:border-white">
           {categories.map((category) => {
             const isActive = activeCategory === category;
 

@@ -27,7 +27,7 @@ export default function AboutPage() {
             >
               <div className="absolute -inset-5 -z-10 rounded-full bg-slate-300/30 blur-2xl transition group-hover:bg-slate-400/40 dark:bg-white/10 dark:group-hover:bg-white/15" />
 
-              <div className="h-[280px] w-[280px] overflow-hidden rounded-full border-2 border-black shadow-[0_0_30px_rgba(255,255,255,0.6)] dark:border-white/20 dark:shadow-[0_0_35px_rgba(148,163,184,0.18)]">
+              <div className="h-[280px] w-[280px] overflow-hidden rounded-full border-2 border-white shadow-[0_0_30px_rgba(255,255,255,0.6)] dark:border-white/20 dark:shadow-[0_0_35px_rgba(148,163,184,0.18)]">
                 <Image
                   src="/profile.png"
                   alt="Bobby profile"
@@ -148,7 +148,7 @@ export default function AboutPage() {
                           ? "noopener noreferrer"
                           : undefined
                       }
-                      className="group relative inline-flex h-10 items-center gap-2 overflow-hidden rounded-full border border-white/30 bg-white/60 px-4 text-sm font-medium text-slate-800 shadow-[0_6px_18px_rgba(0,0,0,0.06)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(0,0,0,0.1)] dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-100 dark:shadow-none dark:hover:bg-white/[0.1]"
+                      className="group relative inline-flex h-10 items-center gap-2 overflow-hidden rounded-full border border-white bg-white px-4 text-sm font-medium text-slate-800 shadow-[0_6px_18px_rgba(0,0,0,0.06)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(0,0,0,0.1)] dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-100 dark:shadow-none dark:hover:bg-white/[0.1]"
                     >
                       <span className="pointer-events-none absolute inset-y-0 left-[-60%] w-[40%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-[320%]" />
                       <Icon className="h-4 w-4 text-[#045b96] dark:text-slate-300" />
@@ -165,7 +165,7 @@ export default function AboutPage() {
               Projects & Experience
             </h2>
 
-            <div className="mt-1 rounded-[14px] border border-white/30 bg-[#e9edf2]/70 p-5 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06]">
+            <div className="mt-1 rounded-[14px] border border-white bg-white p-5 backdrop-blur-3xl dark:border-white/10 dark:bg-white/[0.06]">
               <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
                 AI & ML Engineer · Full Stack Developer
               </h3>
@@ -250,7 +250,7 @@ export default function AboutPage() {
               Education
             </h2>
 
-            <div className="mt-1 rounded-[14px] border border-white/30 bg-[#e9edf2]/70 p-5 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06]">
+            <div className="mt-1 rounded-[14px] border border-white bg-white p-5 backdrop-blur-3xl dark:border-white/10 dark:bg-white/[0.06]">
               <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
                 Bachelor of Technology (B.Tech) in CSE with AI and Machine
                 learning specialization
@@ -300,7 +300,7 @@ export default function AboutPage() {
               Technical Skills
             </h2>
 
-            <div className="mt-1 rounded-[14px] border border-white/30 bg-[#e9edf2]/70 p-5 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06]">
+            <div className="mt-1 rounded-[14px] border border-white bg-white p-5 backdrop-blur-3xl dark:border-white/10 dark:bg-white/[0.06]">
               <div className="space-y-4 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 <p>
                   <span className="font-semibold text-[#045b96] dark:text-slate-100">
