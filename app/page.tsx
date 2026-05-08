@@ -48,7 +48,7 @@ const skillSnapshot = [
     ],
   },
   {
-    title: "Vision",
+    title: "Computer Vision",
     badge: "6+ module",
     skills: [
       ["YOLOv8", 80],
@@ -59,7 +59,7 @@ const skillSnapshot = [
     ],
   },
   {
-    title: "Data",
+    title: "Data Analytics",
     badge: "5+ tools",
     skills: [
       ["Pandas", 90],
@@ -81,7 +81,7 @@ const skillSnapshot = [
     ],
   },
   {
-    title: "Cloud",
+    title: "Cloud & DevOps",
     badge: "Cloud Ready",
     skills: [
       ["AWS", 60],
