@@ -22,7 +22,7 @@ export function LocationClock() {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 py-2 text-base text-black font-semibold pointer-events-none">
+    <div className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 py-2 text-base text-white dark: text-white font-medium pointer-events-none">
       <span>Rajasthan/India</span>
       <span className="font-mono">{time}</span>
     </div>

@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@icons-pack/react-simple-icons": "^13.11.1",
     "framer-motion": "^11.18.2",
     "html2canvas": "^1.4.1",
     "lucide-react": "^0.511.0",
