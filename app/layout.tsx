@@ -27,7 +27,7 @@ export default function RootLayout({
               className="fixed inset-0 -z-10 dark:hidden backdrop-blur-[6px]"
               style={{
                 background:
-                  "radial-gradient(ellipse 75% 55% at 0% 0%, #387bad 10%, transparent 60%), radial-gradient(ellipse 60% 50% at 100% 10%, #387bad 10%, transparent 55%), radial-gradient(ellipse 70% 60% at 50% 20%, #f5eaea 0%, transparent 60%), linear-gradient(to bottom, transparent 60%, #387bad 100%), #f1f1f1",
+                  "radial-gradient(ellipse 75% 55% at 0% 0%, #c5f3ff 10%, transparent 60%), radial-gradient(ellipse 60% 50% at 100% 10%, #b2e7f5 10%, transparent 55%), radial-gradient(ellipse 70% 60% at 50% 20%, #c5f3ff 0%, transparent 60%), linear-gradient(to bottom, transparent 60%, #ffffffff 100%), #ffffff",
               }}
             />
 

@@ -46,12 +46,12 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 flex justify-center px-4 pt-2 sm:px-6 sm:pt-3">
       <div
-        className={cn(
-          "inline-flex items-center gap-1 rounded-full border px-2 py-[1px] transition-all duration-300 backdrop-blur-xl",
-          scrolled
-            ? "border-white/35 bg-white shadow-[0_18px_55px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(255,255,255,0.6)] dark:border-white/10 dark:bg-[#0b1220]/85 dark:shadow-[0_18px_55px_rgba(0,0,0,0.65)]"
-            : "border-white/25 bg-white shadow-[0_18px_55px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(255,255,255,0.6)] dark:border-white/10 dark:bg-[#0b1220]/70 dark:shadow-[0_18px_55px_rgba(0,0,0,0.65)]"
-        )}
+       className={cn(
+  "inline-flex items-center gap-1 rounded-full border px-2 py-[1px] transition-all duration-300 backdrop-blur-xl",
+  scrolled
+    ? "border-white/35 bg-white shadow-[0_8px_25px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.6)] dark:border-white/10 dark:bg-[#0b1220]/85 dark:shadow-[0_8px_25px_rgba(0,0,0,0.45)]"
+    : "border-white/25 bg-white shadow-[0_8px_25px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.6)] dark:border-white/10 dark:bg-[#0b1220]/70 dark:shadow-[0_8px_25px_rgba(0,0,0,0.45)]"
+)}
       >
         <Link
           href="/"

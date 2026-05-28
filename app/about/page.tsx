@@ -102,13 +102,13 @@ export default function AboutPage() {
               transition={{ duration: 0.55, delay: 0.15 }}
               className="mt-1 text-center"
             >
-              <h2 className="text-xl font-semibold text-[#045b96] dark:text-slate-100">
+              <h2 className="text-xl font-semibold text-[#2d6f9f] dark:text-slate-100">
                 Bobby Balyan
               </h2>
               <p className="mt-0.2 text-sm font-semibold leading-6 text-[#045c97] dark:text-slate-300">
                 AI/ML Engineer · Full Stack Builder
               </p>
-              <div className="mt-0.2 flex items-center justify-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-400">
+              <div className="mt-0.2 flex items-center justify-center gap-1.5 text-sm font-semibold text-slate-700 dark:text-slate-400">
                 Punjab, India
               </div>
             </motion.div>
@@ -145,11 +145,12 @@ export default function AboutPage() {
 
           {/*  INTRODUCTION  */}
           <section id="introduction" className="scroll-mt-28">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#045D97] dark:text-slate-400">
+            <p className="text-2xl font-semibold text-[#2d6f9f] dark:text-slate-100">
               About Me
             </p>
-
-            <div className="mt-2 space-y-2 text-[1rem] font-semibold leading-6 text-[#475569] dark:text-slate-300">
+            <div className="mt-3 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
+            <div className="space-y-3 text-[4rem] font-semibold leading-7 text-black dark:text-white">
+  </div>
               <p>
                 I'm Bobby, computer science student working across machine
                 learning and full stack development, with a strong interest in
@@ -203,24 +204,24 @@ export default function AboutPage() {
 
           {/*  EXPERIENCE  */}
           <section id="experience" className="mt-3 scroll-mt-28">
-            <h2 className="text-2xl font-semibold text-[#045b96] dark:text-slate-100">
+            <h2 className="text-2xl font-semibold text-[#2d6f9f] dark:text-slate-100">
               Projects &amp; Experience
             </h2>
 
-            <div className="mt-1 rounded-[14px] border border-white bg-white p-5 backdrop-blur-3xl dark:border-white/10 dark:bg-white/[0.06]">
+            <div className="mt-3 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
               <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
                 AI &amp; ML Engineer · Full Stack Developer
               </h3>
               <p className="text-sm text-muted-foreground dark:text-slate-400">
                 Self-driven Projects · 2024 — Present
               </p>
-              <p className="mt-1 text-sm leading-7 text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-sm leading-7 text-slate-700 dark:text-slate-300">
                 Working across Artificial Intelligence, Machine Learning,
                 Computer Vision, and Full Stack Development. Built multiple
                 real-world projects focusing on practical applications, system
                 design, and performance-driven solutions.
               </p>
-              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-600 dark:text-slate-300">
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
                 <li>Developed computer vision systems using YOLO and OpenCV</li>
                 <li>Built ML models for predictive analysis and data-driven insights</li>
                 <li>Created full stack applications using React, FastAPI, and JavaScript</li>
@@ -239,10 +240,10 @@ export default function AboutPage() {
               </div>
 
               <div className="mt-4">
-                <h4 className="text-base font-semibold text-[#045b96] dark:text-slate-100">
+                <h4 className="text-base font-semibold text-[#2d6f9f] dark:text-slate-100">
                   Local RAG System (Offline AI Assistant)
                 </h4>
-                <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                <p className="mt-1 text-sm leading-6 text-slate-700 dark:text-slate-300">
                   Developed a fully offline Retrieval-Augmented Generation (RAG)
                   system for document understanding and question answering.
                   Implemented hybrid retrieval using BM25 and vector embeddings,
@@ -250,17 +251,17 @@ export default function AboutPage() {
                 </p>
                 <Link
                   href="/projects"
-                  className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#045b96] hover:underline dark:text-slate-200"
+                  className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#2d6f9f] hover:underline dark:text-slate-200"
                 >
                   View Project →
                 </Link>
               </div>
 
               <div className="mt-4">
-                <h4 className="text-base font-semibold text-[#045b96] dark:text-slate-100">
+                <h4 className="text-base font-semibold text-[#2d6f9f] dark:text-slate-100">
                   Pothole-Detection CV
                 </h4>
-                <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                <p className="mt-1 text-sm leading-6 text-slate-700 dark:text-slate-300">
                   A real-time pothole detection system leveraging deep learning
                   and YOLOv8 object detection, trained on annotated datasets,
                   enabling automated inference on images, videos, and live
@@ -268,7 +269,7 @@ export default function AboutPage() {
                 </p>
                 <Link
                   href="/projects/gesture-recognition-app"
-                  className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#045b96] hover:underline dark:text-slate-200"
+                  className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#2d6f9f] hover:underline dark:text-slate-200"
                 >
                   View Project →
                 </Link>
@@ -278,11 +279,11 @@ export default function AboutPage() {
 
           {/*  EDUCATION  */}
           <section id="education" className="mt-1 scroll-mt-28">
-            <h2 className="text-2xl font-semibold text-[#045b96] dark:text-slate-100">
+            <h2 className="text-2xl font-semibold text-[#2d6f9f] dark:text-slate-100">
               Education
             </h2>
 
-            <div className="mt-1 rounded-[14px] border border-white bg-white p-5 backdrop-blur-3xl dark:border-white/10 dark:bg-white/[0.06]">
+            <div className="mt-3 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
               <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
                 Bachelor of Technology (B.Tech) in CSE with AI and Machine Learning Specialization
               </h3>
@@ -290,7 +291,7 @@ export default function AboutPage() {
                 I.K. GUJRAL PUNJAB TECHNICAL UNIVERSITY
               </p>
               <p className="text-sm text-muted-foreground dark:text-slate-400">2023 — Present</p>
-              <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-sm leading-6 text-slate-700 dark:text-slate-300">
                 Focused on machine learning, full stack development, data science,
                 computer networks, and practical software engineering.
               </p>
@@ -319,44 +320,44 @@ export default function AboutPage() {
 
           {/*  SKILLS  */}
           <section id="skills" className="mt-1 scroll-mt-28">
-            <h2 className="text-2xl font-semibold text-[#045b96] dark:text-slate-100">
+            <h2 className="text-2xl font-semibold text-[#2d6f9f] dark:text-slate-100">
               Technical Skills
             </h2>
 
-            <div className="mt-1 rounded-[14px] border border-white bg-white p-5 backdrop-blur-3xl dark:border-white/10 dark:bg-white/[0.06]">
-              <div className="space-y-4 text-sm leading-6 text-slate-600 dark:text-slate-300">
+            <div className="mt-3 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
+              <div className="space-y-4 text-sm leading-6 text-slate-700 dark:text-slate-300">
                 <p>
-                  <span className="font-semibold text-[#045b96] dark:text-slate-100">Programming Languages: </span>
+                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Programming Languages: </span>
                   Java, Python, C, C++, Kotlin, BASH Scripting, SQL, HTML, CSS,
                   JavaScript, PHP (Basics), MATLAB, R, Linux Scripting
                 </p>
                 <p>
-                  <span className="font-semibold text-[#045b96] dark:text-slate-100">Artificial Intelligence &amp; Machine Learning: </span>
+                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Artificial Intelligence &amp; Machine Learning: </span>
                   NumPy, Pandas, Matplotlib, Seaborn, TensorFlow, Scikit-learn, Computer Vision
                 </p>
                 <p>
-                  <span className="font-semibold text-[#045b96] dark:text-slate-100">Data Structures &amp; Algorithms: </span>
+                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Data Structures &amp; Algorithms: </span>
                   Competitive Programming, Optimized Algorithm Design
                 </p>
                 <p>
-                  <span className="font-semibold text-[#045b96] dark:text-slate-100">Cloud &amp; DevOps: </span>
+                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Cloud &amp; DevOps: </span>
                   AWS (Basics), Firebase, Streamlit
                 </p>
                 <p>
-                  <span className="font-semibold text-[#045b96] dark:text-slate-100">Version Control &amp; Collaboration: </span>
+                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Version Control &amp; Collaboration: </span>
                   Git, GitHub
                 </p>
                 <p>
-                  <span className="font-semibold text-[#045b96] dark:text-slate-100">Mathematical &amp; Computational Skills: </span>
+                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Mathematical &amp; Computational Skills: </span>
                   Linear Algebra, Probability &amp; Statistics, Calculus,
                   Discrete Mathematics, Differential Equations, Complex Mathematics
                 </p>
                 <p>
-                  <span className="font-semibold text-[#045b96] dark:text-slate-100">Software Architecture &amp; Design: </span>
+                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Software Architecture &amp; Design: </span>
                   OOP, System Design, API Integration
                 </p>
                 <p>
-                  <span className="font-semibold text-[#045b96] dark:text-slate-100">Cybersecurity &amp; Authentication: </span>
+                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Cybersecurity &amp; Authentication: </span>
                   Secure Data Handling, Encryption Basics
                 </p>
                 <p className="pt-2 text-slate-500 dark:text-slate-400">
@@ -370,7 +371,7 @@ export default function AboutPage() {
 
           {/*  CONTACT  */}
           <section id="contact" className="mt-1 scroll-mt-28 pb-8">
-            <div className="mt-2 rounded-[20px] bg-[#ddeef9] p-7 dark:bg-[#0f1f2e]">
+            <div className="mt-2 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
               <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
                 Let's build something
               </h2>
