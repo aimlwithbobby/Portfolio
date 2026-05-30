@@ -371,7 +371,7 @@ export default function AboutPage() {
 
           {/*  CONTACT  */}
           <section id="contact" className="mt-1 scroll-mt-28 pb-8">
-            <div className="mt-2 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
+            <div className="mt-2 rounded-[20px] border border-[#00e1ff]/40 bg-[#DAF1FB]/100 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
               <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
                 Let's build something
               </h2>

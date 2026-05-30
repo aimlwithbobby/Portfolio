@@ -27,7 +27,7 @@ export default function RootLayout({
               className="fixed inset-0 -z-10 dark:hidden backdrop-blur-[6px]"
               style={{
                 background:
-                  "radial-gradient(ellipse 75% 55% at 0% 0%, #c5f3ff 10%, transparent 60%), radial-gradient(ellipse 60% 50% at 100% 10%, #b2e7f5 10%, transparent 55%), radial-gradient(ellipse 70% 60% at 50% 20%, #c5f3ff 0%, transparent 60%), linear-gradient(to bottom, transparent 60%, #ffffffff 100%), #ffffff",
+                  "radial-gradient(ellipse 75% 55% at 0% 0%, #83e1e7 10%, transparent 60%), radial-gradient(ellipse 60% 50% at 100% 10%, #83e1e7 10%, transparent 55%), radial-gradient(ellipse 70% 60% at 50% 20%, #bcf6fd 0%, transparent 60%), linear-gradient(to bottom, transparent 60%, rgb(255, 255, 255) 100%), #ffffff",
               }}
             />
 
@@ -36,7 +36,7 @@ export default function RootLayout({
               className="fixed inset-0 -z-10 hidden dark:block backdrop-blur-[6px]"
               style={{
                 background:
-                  "radial-gradient(circle at 20% 30%, rgba(255,255,255,0.16) 1px, transparent 1.5px), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.10) 1px, transparent 1.5px), radial-gradient(circle at 60% 20%, rgba(255,255,255,0.12) 1px, transparent 1.5px), linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px), #020617",
+                  "radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.16) 1px, transparent 1.5px), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.10) 1px, transparent 1.5px), radial-gradient(circle at 60% 20%, rgba(255,255,255,0.12) 1px, transparent 1.5px), linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px), #020617",
                 backgroundSize:
                   "220px 220px, 320px 320px, 260px 260px, 42px 42px, 42px 42px, auto",
               }}

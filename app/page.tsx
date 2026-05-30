@@ -82,7 +82,7 @@ const skillSnapshot = [
   },
   {
     title: "Cloud & DevOps",
-    badge: "Cloud Ready",
+    badge: "5+ tool",
     skills: [
       ["AWS", 60],
       ["GitHub", 90],
