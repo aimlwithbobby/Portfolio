@@ -92,9 +92,16 @@ export function Navbar() {
 
         <span className="mx-1 hidden h-4 w-px bg-slate-300/70 dark:bg-white/10 md:block" />
 
-        <div className="hidden items-center md:flex">
-          <ThemeToggle />
-        </div>
+        <div className="hidden items-center gap-0.5 md:flex">
+  <ThemeToggle />
+  <a
+    href="/resume"
+    target="_blank"
+    className="inline-flex h-8 items-center gap-2 rounded-full px-2.5 text-sm text-slate-600 transition-all duration-200 hover:bg-slate-200/70 hover:text-[#045b96] dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-cyan-300"
+  >
+    Resume
+  </a>
+</div>
 
         <div className="flex items-center gap-[2px] md:hidden">
           <ThemeToggle />

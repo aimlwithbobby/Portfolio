@@ -202,81 +202,221 @@ export default function AboutPage() {
             </div>
           </section>
 
-          {/*  EXPERIENCE  */}
-          <section id="experience" className="mt-3 scroll-mt-28">
-            <h2 className="text-2xl font-semibold text-[#2d6f9f] dark:text-slate-100">
-              Projects &amp; Experience
-            </h2>
+{/* EXPERIENCE */}
+<section id="experience" className="mt-3 scroll-mt-28">
+  <h2 className="text-2xl font-semibold text-[#2d6f9f] dark:text-slate-100">
+    Projects &amp; Experience
+  </h2>
 
-            <div className="mt-3 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                AI &amp; ML Engineer · Full Stack Developer
-              </h3>
-              <p className="text-sm text-muted-foreground dark:text-slate-400">
-                Self-driven Projects · 2024 — Present
-              </p>
-              <p className="mt-1 text-sm leading-7 text-slate-700 dark:text-slate-300">
-                Working across Artificial Intelligence, Machine Learning,
-                Computer Vision, and Full Stack Development. Built multiple
-                real-world projects focusing on practical applications, system
-                design, and performance-driven solutions.
-              </p>
-              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
-                <li>Developed computer vision systems using YOLO and OpenCV</li>
-                <li>Built ML models for predictive analysis and data-driven insights</li>
-                <li>Created full stack applications using React, FastAPI, and JavaScript</li>
-                <li>Worked with real-world datasets for training and evaluation</li>
-                <li>Focused on pattern recognition and practical AI problem solving</li>
-              </ul>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {["Python", "React", "JavaScript", "YOLO", "Computer Vision", "AI/ML"].map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-slate-300 bg-white/40 px-2 py-1 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+  {/* IBM SkillsBuild */}
+  <div className="mt-3 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
+    <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+      Data Analytics with AI Intern · IBM SkillsBuild
+    </h3>
+    <p className="text-sm text-muted-foreground dark:text-slate-400">
+      AICTE · BharatCares · Virtual · Aug 2026 — Sep 2026
+    </p>
 
-              <div className="mt-4">
-                <h4 className="text-base font-semibold text-[#2d6f9f] dark:text-slate-100">
-                  Local RAG System (Offline AI Assistant)
-                </h4>
-                <p className="mt-1 text-sm leading-6 text-slate-700 dark:text-slate-300">
-                  Developed a fully offline Retrieval-Augmented Generation (RAG)
-                  system for document understanding and question answering.
-                  Implemented hybrid retrieval using BM25 and vector embeddings,
-                  and integrated local LLMs to ensure private, low-latency inference.
-                </p>
-                <Link
-                  href="/projects"
-                  className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#2d6f9f] hover:underline dark:text-slate-200"
-                >
-                  View Project →
-                </Link>
-              </div>
+    <p className="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-300">
+      Participating in a 6-week industry-focused internship covering Data
+      Analytics, Predictive Analytics, Machine Learning, AI tools, and
+      data-driven problem solving through IBM SkillsBuild.
+    </p>
 
-              <div className="mt-4">
-                <h4 className="text-base font-semibold text-[#2d6f9f] dark:text-slate-100">
-                  Pothole-Detection CV
-                </h4>
-                <p className="mt-1 text-sm leading-6 text-slate-700 dark:text-slate-300">
-                  A real-time pothole detection system leveraging deep learning
-                  and YOLOv8 object detection, trained on annotated datasets,
-                  enabling automated inference on images, videos, and live
-                  streams via a scalable web interface.
-                </p>
-                <Link
-                  href="/projects/gesture-recognition-app"
-                  className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#2d6f9f] hover:underline dark:text-slate-200"
-                >
-                  View Project →
-                </Link>
-              </div>
-            </div>
-          </section>
+    <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
+      <li>
+        Worked with data cleaning, data wrangling, preprocessing, and
+        exploratory data analysis (EDA).
+      </li>
+      <li>
+        Applied predictive analytics and supervised learning concepts including
+        regression, classification, and decision trees.
+      </li>
+      <li>
+        Built a Customer Churn Analysis project by analyzing customer,
+        subscription, support, escalation, and satisfaction data to identify
+        patterns associated with customer churn.
+      </li>
+      <li>
+        Analyzed cancellation drivers including competitor switching, pricing
+        sensitivity, and content dissatisfaction to generate data-driven
+        business insights.
+      </li>
+      <li>
+        Worked with data visualization and AI-driven insights as part of the
+        project-based internship curriculum.
+      </li>
+    </ul>
 
+    <div className="mt-4 flex flex-wrap gap-2">
+      {[
+        "Python",
+        "Data Analytics",
+        "EDA",
+        "Machine Learning",
+        "Predictive Analytics",
+        "Data Visualization",
+        "Customer Churn",
+        "AI"
+      ].map((tag) => (
+        <span
+          key={tag}
+          className="rounded-full border border-slate-300 bg-white/40 px-2 py-1 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300"
+        >
+          {tag}
+        </span>
+      ))}
+    </div>
+  </div>
+
+  {/* Pantech Prolabs */}
+  <div className="mt-4 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
+    <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+      AI/ML Intern · Pantech Prolabs India
+    </h3>
+    <p className="text-sm text-muted-foreground dark:text-slate-400">
+      Remote · Jun 2025 — Sep 2025
+    </p>
+
+    <p className="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-300">
+      Completed a hands-on 3-month AI/ML internship focused on Machine
+      Learning, Deep Learning, Computer Vision, Data Science, and Data
+      Analytics.
+    </p>
+
+    <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
+      <li>
+        Worked on 30+ practical AI/ML projects using Python, SQL, MongoDB,
+        TensorFlow, PyTorch, OpenCV, and YOLO.
+      </li>
+      <li>
+        Implemented supervised and unsupervised learning, CNNs, RNNs, LSTMs,
+        NLP, OCR, statistics, and data analytics techniques.
+      </li>
+      <li>
+        Developed solutions including disease detection, house and stock price
+        prediction, customer segmentation, recommendation systems, and
+        face-recognition attendance.
+      </li>
+      <li>
+        Built chatbot and computer vision applications using Dialogflow and
+        modern AI development tools.
+      </li>
+    </ul>
+
+    <div className="mt-4 flex flex-wrap gap-2">
+      {[
+        "Python",
+        "Machine Learning",
+        "Deep Learning",
+        "TensorFlow",
+        "PyTorch",
+        "OpenCV",
+        "YOLO",
+        "SQL",
+        "NLP"
+      ].map((tag) => (
+        <span
+          key={tag}
+          className="rounded-full border border-slate-300 bg-white/40 px-2 py-1 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300"
+        >
+          {tag}
+        </span>
+      ))}
+    </div>
+  </div>
+
+  {/* Newus.ai */}
+  <div className="mt-4 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
+    <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+      Machine Learning Trainee · Newus.ai
+    </h3>
+    <p className="text-sm text-muted-foreground dark:text-slate-400">
+      On-Site · Jul 2025 — Aug 2025
+    </p>
+
+    <p className="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-300">
+      Completed a 45-day practical training program focused on Machine Learning
+      and Deep Learning fundamentals using Python.
+    </p>
+
+    <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
+      <li>
+        Worked with NumPy, Pandas, Matplotlib, and Scikit-learn for data
+        analysis and machine learning.
+      </li>
+      <li>
+        Applied data preprocessing, supervised and unsupervised learning, model
+        training, evaluation, and visualization.
+      </li>
+    </ul>
+
+    <div className="mt-4 flex flex-wrap gap-2">
+      {[
+        "Python",
+        "NumPy",
+        "Pandas",
+        "Scikit-learn",
+        "Matplotlib",
+        "Machine Learning",
+        "Deep Learning"
+      ].map((tag) => (
+        <span
+          key={tag}
+          className="rounded-full border border-slate-300 bg-white/40 px-2 py-1 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300"
+        >
+          {tag}
+        </span>
+      ))}
+    </div>
+  </div>
+
+  {/* Project Experience */}
+  <div className="mt-4 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
+    <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+      AI/ML Engineer · Project Experience
+    </h3>
+    <p className="text-sm text-muted-foreground dark:text-slate-400">
+      Personal &amp; Academic Projects · 2024 — Present
+    </p>
+
+    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
+      <li>
+        Built an offline RAG-based AI document study assistant using LangChain,
+        ChromaDB, BM25, Ollama, and Llama 3.2.
+      </li>
+      <li>
+        Optimized retrieval, caching, context size, and background processing,
+        reducing response time from 8+ minutes to approximately 5–7 seconds on
+        an 8GB RAM CPU-only system.
+      </li>
+      <li>
+        Developed a real-time pothole detection system using YOLOv8, Python,
+        OpenCV, and Gradio for image, video, and webcam-based detection.
+      </li>
+    </ul>
+
+    <div className="mt-4 flex flex-wrap gap-2">
+      {[
+        "Python",
+        "RAG",
+        "LangChain",
+        "ChromaDB",
+        "Ollama",
+        "YOLOv8",
+        "OpenCV",
+        "Gradio"
+      ].map((tag) => (
+        <span
+          key={tag}
+          className="rounded-full border border-slate-300 bg-white/40 px-2 py-1 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300"
+        >
+          {tag}
+        </span>
+      ))}
+    </div>
+  </div>
+</section>
           {/*  EDUCATION  */}
           <section id="education" className="mt-1 scroll-mt-28">
             <h2 className="text-2xl font-semibold text-[#2d6f9f] dark:text-slate-100">
@@ -285,39 +425,20 @@ export default function AboutPage() {
 
             <div className="mt-3 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
               <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                Bachelor of Technology (B.Tech) in CSE with AI and Machine Learning Specialization
+                Bachelor of Technology (B.Tech) in Computer Science and Engineering
               </h3>
               <p className="mt-1 text-sm text-muted-foreground dark:text-slate-400">
-                I.K. GUJRAL PUNJAB TECHNICAL UNIVERSITY
+                Specialization in Artificial Intelligence and Machine Learning
               </p>
-              <p className="text-sm text-muted-foreground dark:text-slate-400">2023 — Present</p>
-              <p className="mt-1 text-sm leading-6 text-slate-700 dark:text-slate-300">
-                Focused on machine learning, full stack development, data science,
-                computer networks, and practical software engineering.
-              </p>
-
-              <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-slate-100">
-                Senior Secondary Education (Class XII)
-              </h3>
               <p className="mt-1 text-sm text-muted-foreground dark:text-slate-400">
-                Dayanand Model Senior Secondary School
+                CT Group of Institutions, Jalandhar, Punjab
               </p>
               <p className="text-sm text-muted-foreground dark:text-slate-400">
-                2021 — 2023 · PCM · HPBOSE
+                Affiliated to I.K. Gujral Punjab Technical University (IKGPTU)
               </p>
-
-              <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-slate-100">
-                Secondary Education (Class X)
-              </h3>
-              <p className="mt-1 text-sm text-muted-foreground dark:text-slate-400">
-                Dayanand Model Senior Secondary School
-              </p>
-              <p className="text-sm text-muted-foreground dark:text-slate-400">
-                2020 — 2021 · HPBOSE
-              </p>
+              <p className="text-sm text-muted-foreground dark:text-slate-400">Expected 2027</p>
             </div>
           </section>
-
           {/*  SKILLS  */}
           <section id="skills" className="mt-1 scroll-mt-28">
             <h2 className="text-2xl font-semibold text-[#2d6f9f] dark:text-slate-100">

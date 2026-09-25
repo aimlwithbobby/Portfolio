@@ -19,6 +19,17 @@ export type SkillGroup = {
 export const skillGroups: SkillGroup[] = [];
 
 export const projects = [
+       {
+    title: "Customer-Churn-Analysis & Intelligence",
+    slug: "Churn-Analysis",
+    description: "A data analytics project focused on analyzing customer churn and understanding why customers leave a service. It uses customer, subscription, and support data with **Python and SQL** to identify churn patterns and business insights.",
+    longDescription:
+      "eveloped a multi-dimensional churn risk scoring model by synthesising subscription tenure, plan type, and support escalation signals across three relational tables (20+ KPIs), segmented the customer base into risk tiers using composite churn scores, exposed a significant lifetime value gap between churned and retained cohorts, and recommended prioritising Premium annual-plan retention over Basic monthly acquisition to maximise long-term revenue yield.",
+    stack: ["SQL", "Python", "NumPy", "Pandas", "SQLite3", "Matplotlib", "Seaborn", "Data Cleaning",],
+    github: "https://github.com/bobby-balyan/Customer-Churn-Analysis",
+    stars: 1,
+    category: ["AI", "Data Science"],
+  },
   {
     title: "Local RAG System",
     slug: "local-rag",
@@ -38,7 +49,7 @@ export const projects = [
   },
   {
     title: "Realtime Pothole-Detection",
-    slug: "gesture-recognition-app",
+    slug: "Realtime Pothole-Detection",
     description:
       "A real-time pothole detection system leveraging deep learning and YOLOv8 object detection, trained on annotated datasets, enabling automated inference on images, videos, and live streams via a scalable web interface",
     longDescription:

@@ -17,13 +17,13 @@ export default function ContactPage() {
               href="mailto:your@email.com"
               className="inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition hover:-translate-y-0.5"
             >
-              <Mail className="h-4 w-4" /> your@email.com
+              <Mail className="h-4 w-4" /> bobbybalyanaiml@email.com
             </a>
 
             <div className="flex items-center gap-3">
               <a href="#" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card transition hover:shadow-soft"><Github className="h-4 w-4" /></a>
               <a href="#" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card transition hover:shadow-soft"><Linkedin className="h-4 w-4" /></a>
-              <a href="mailto:your@email.com" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card transition hover:shadow-soft"><Mail className="h-4 w-4" /></a>
+              <a href="mailto:bobbybalyanaiml@email.com" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card transition hover:shadow-soft"><Mail className="h-4 w-4" /></a>
             </div>
           </div>
         </div>
