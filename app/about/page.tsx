@@ -148,7 +148,7 @@ export default function AboutPage() {
             <p className="text-2xl font-semibold text-[#2d6f9f] dark:text-slate-100">
               About Me
             </p>
-            <div className="mt-3 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
+            <div className="mt-3 rounded-[20px] border border-white/70 bg-[#e9eef1]/80 p-7 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]">
             <div className="space-y-3 text-[4rem] font-semibold leading-7 text-black dark:text-white">
   </div>
               <p>
@@ -209,7 +209,7 @@ export default function AboutPage() {
   </h2>
 
   {/* IBM SkillsBuild */}
-  <div className="mt-3 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
+  <div className="mt-3 rounded-[20px] border border-white/70 bg-[#e9eef1]/80 p-7 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]">
     <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
       Data Analytics with AI Intern · IBM SkillsBuild
     </h3>
@@ -270,7 +270,7 @@ export default function AboutPage() {
   </div>
 
   {/* Pantech Prolabs */}
-  <div className="mt-4 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
+  <div className="mt-4 rounded-[20px] border border-white/70 bg-[#e9eef1]/80 p-7 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]">
     <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
       AI/ML Intern · Pantech Prolabs India
     </h3>
@@ -327,7 +327,7 @@ export default function AboutPage() {
   </div>
 
   {/* Newus.ai */}
-  <div className="mt-4 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
+  <div className="mt-4 rounded-[20px] border border-white/70 bg-[#e9eef1]/80 p-7 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]">
     <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
       Machine Learning Trainee · Newus.ai
     </h3>
@@ -372,7 +372,7 @@ export default function AboutPage() {
   </div>
 
   {/* Project Experience */}
-  <div className="mt-4 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
+  <div className="mt-4 rounded-[20px] border border-white/70 bg-[#e9eef1]/80 p-7 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]">
     <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
       AI/ML Engineer · Project Experience
     </h3>
@@ -423,7 +423,7 @@ export default function AboutPage() {
               Education
             </h2>
 
-            <div className="mt-3 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
+            <div className="mt-3 rounded-[20px] border border-white/70 bg-[#e9eef1]/80 p-7 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]">
               <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
                 Bachelor of Technology (B.Tech) in Computer Science and Engineering
               </h3>
@@ -445,7 +445,7 @@ export default function AboutPage() {
               Technical Skills
             </h2>
 
-            <div className="mt-3 rounded-[20px] border border-white/40 bg-white/45 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
+            <div className="mt-3 rounded-[20px] border border-white/70 bg-[#e9eef1]/80 p-7 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]">
               <div className="space-y-4 text-sm leading-6 text-slate-700 dark:text-slate-300">
                 <p>
                   <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Programming Languages: </span>

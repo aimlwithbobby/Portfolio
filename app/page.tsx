@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Hero } from "@/components/hero";
@@ -21,77 +20,6 @@ type NoteItem = { title: string; desc: string };
 
 const researchItems: ResearchItem[] = [];
 const notes: NoteItem[] = [];
-
-const skillSnapshot = [
-  {
-    title: "Programming",
-    badge: "5+ Languages",
-    skills: [
-      ["Python", 90],
-      ["Java", 70],
-      ["C/C++", 75],
-      ["MATLAB", 70],
-      ["R", 78],
-      ["SQL", 75],
-    ],
-  },
-  {
-    title: "AI & ML",
-    badge: "8+ Models",
-    skills: [
-      ["Machine Learning", 80],
-      ["XGBoost", 80],
-      ["Random Forest", 80],
-      ["RAG", 82],
-      ["Scikit-learn", 90],
-      ["PyTorch", 70],
-    ],
-  },
-  {
-    title: "Computer Vision",
-    badge: "6+ module",
-    skills: [
-      ["YOLOv8", 80],
-      ["OpenCV", 80],
-      ["Detection", 90],
-      ["Image Processing", 80],
-      ["Real-time", 80],
-    ],
-  },
-  {
-    title: "Data Analytics",
-    badge: "5+ tools",
-    skills: [
-      ["Pandas", 90],
-      ["NumPy", 90],
-      ["Matplotlib", 90],
-      ["Plotly", 80],
-      ["Power BI", 80],
-    ],
-  },
-  {
-    title: "Full Stack",
-    badge: "5+ tools",
-    skills: [
-      ["React", 70],
-      ["FastAPI", 70],
-      ["Flask", 78],
-      ["Node.js", 60],
-      ["REST APIs", 80],
-    ],
-  },
-  {
-    title: "Cloud & DevOps",
-    badge: "5+ tool",
-    skills: [
-      ["AWS", 60],
-      ["GitHub", 90],
-      ["Docker", 55],
-      ["CI/CD", 60],
-      ["Firebase", 60],
-    ],
-  },
-];
 
 function SectionTitle({ title }: { title: string }) {
   return (
@@ -116,6 +44,7 @@ function SectionTitle({ title }: { title: string }) {
     </motion.div>
   );
 }
+
 function PreviewGrid({
   items,
 }: {
@@ -134,73 +63,12 @@ function PreviewGrid({
           <h3 className="text-base font-semibold text-[#045b96] dark:text-slate-100">
             {item.title}
           </h3>
+
           <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
             {item.desc}
           </p>
         </article>
       ))}
-    </div>
-  );
-}
-
-function SkillSnapshot() {
-  const [allOpen, setAllOpen] = useState(false);
-
-  return (
-    <div className="group/skills grid gap-3 lg:grid-cols-6">
-      {skillSnapshot.map((group, index) => {
-        const visibleSkills = allOpen ? group.skills : group.skills.slice(0, 4);
-
-        return (
-          <motion.article
-            key={group.title}
-            initial={{ opacity: 0, x: 70 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{
-              duration: 0.55,
-              delay: 0.2 + index * 0.08,
-              ease: "easeOut",
-            }}
-            className="flex min-h-[255px] flex-col justify-between rounded-[14px] border border-white bg-white p-4 backdrop-blur-6xl transition-all duration-300 hover:-translate-y-1 hover:shadow-sm dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_14px_40px_rgba(15,23,42,0.45)]"
-          >
-            <div>
-              <h3 className="text-sm font-semibold text-[#045b96] dark:text-slate-100">
-                {group.title}
-              </h3>
-
-              <div className="mt-4 space-y-3">
-                {visibleSkills.map(([name, value]) => (
-                  <div key={name}>
-                    <div className="mb-1 flex justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
-                      <span className="truncate">{name}</span>
-                      <span className="font-semibold text-[#045b96] dark:text-slate-100">
-                        {value}%
-                      </span>
-                    </div>
-
-                    <div className="h-2 overflow-hidden rounded-full bg-white/70 dark:bg-white/[0.08]">
-                      <div
-                        className="h-full origin-left scale-x-0 rounded-full bg-[#045b96] transition-transform duration-700 group-hover/skills:scale-x-100 dark:bg-slate-200"
-                        style={{ width: `${value}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setAllOpen((prev) => !prev)}
-              className="group relative mt-4 w-fit overflow-hidden rounded-full border border-blue-400/40 bg-blue-400/10 px-3 py-1 text-[11px] font-semibold text-[#045b96] backdrop-blur-sm transition-all duration-300 hover:border-blue-400/60 hover:bg-blue-400/20 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-100 dark:hover:border-white/20 dark:hover:bg-white/[0.1]"
-            >
-              <span className="relative z-10">
-                {allOpen ? "Show less" : group.badge}
-              </span>
-            </button>
-          </motion.article>
-        );
-      })}
     </div>
   );
 }
@@ -211,17 +79,19 @@ export default function HomePage() {
       <Hero />
 
       <section className="mt-2 px-4 pt-4 pb-20 sm:px-6 sm:pt-6">
-        <div id="skills-preview" className="container max-w-[1320px] scroll-mt-24">
-          <SectionTitle title="Skills Snapshot" />
-          <SkillSnapshot />
-        </div>
 
-        <div id="latest-projects" className="container mt-12 max-w-[1000px] scroll-mt-24">
+        <div
+          id="latest-projects"
+          className="container mt-1 max-w-[1000px] scroll-mt-24"
+        >
           <SectionTitle title="Latest Projects" />
-          <ProjectGrid limit={2} columns={2} />
+          <ProjectGrid limit={2} columns={3} />
         </div>
 
-        <div id="latest-blog" className="container mt-12 max-w-[500px] scroll-mt-24">
+        <div
+          id="latest-blog"
+          className="container mt-12 max-w-[500px] scroll-mt-24"
+        >
           <SectionTitle title="Latest from Blog" />
 
           <div className="space-y-5">
@@ -251,15 +121,22 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div id="latest-research" className="container mt-12 max-w-[1000px] scroll-mt-24">
+        <div
+          id="latest-research"
+          className="container mt-12 max-w-[1000px] scroll-mt-24"
+        >
           <SectionTitle title="Latest from Research" />
           <PreviewGrid items={researchItems} />
         </div>
 
-        <div id="latest-notes" className="container mt-12 max-w-[1000px] scroll-mt-24">
+        <div
+          id="latest-notes"
+          className="container mt-12 max-w-[1000px] scroll-mt-24"
+        >
           <SectionTitle title="Latest from Notes" />
           <PreviewGrid items={notes} />
         </div>
+
       </section>
     </main>
   );

@@ -147,12 +147,12 @@ function SkillCard({
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.04, ease: "easeOut" }}
-      className="group relative overflow-hidden rounded-xl border border-[#045b96]/30 bg-white p-4 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(4,91,150,0.15)] dark:border-white/10 dark:bg-white/[0.06] dark:hover:border-white/20 dark:hover:bg-white/[0.08]"
-    >
+  initial={{ opacity: 0, y: 18 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.4, delay: index * 0.04, ease: "easeOut" }}
+  className="group relative overflow-hidden rounded-[16px] border border-white/70 bg-[#e9eef1]/80 p-4 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]"
+>
       <div className="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100">
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#045b96]/10 to-transparent blur-xl" />
       </div>
@@ -232,15 +232,9 @@ export default function SkillsPage() {
           <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
             Tech & Skills
           </h1>
-
-          <p className="mx-auto mt-1 max-w-[700px] text-sm leading-6 text-black dark:text-slate-300">
-            A focused overview of the tools and technologies I use while
-            building projects, solving practical problems, and improving my work
-            across AI, data, and full-stack development.
-          </p>
         </motion.header>
 
-        <section className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, index) => (
             <SkillCard
               key={group.title}

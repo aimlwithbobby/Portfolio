@@ -45,7 +45,7 @@ export function Footer() {
         />
         <defs>
           <linearGradient id="waveGradient2" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#A4EBF9" stopOpacity="0.35" />
+            <stop offset="0%" stopColor="#a4def9bb" stopOpacity="0.35" />
             <stop offset="100%" stopColor="#045b96" stopOpacity="0.5" />
           </linearGradient>
         </defs>

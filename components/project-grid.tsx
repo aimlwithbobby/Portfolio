@@ -44,34 +44,34 @@ export function ProjectGrid({
   return (
     <>
       {showFilters && (
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-5 border-b border-white pb-2 dark:border-white">
-          {categories.map((category) => {
-            const isActive = activeCategory === category;
+  <div className="mt-3 flex flex-wrap items-center justify-start gap-5 pb-2">
+    {categories.map((category) => {
+      const isActive = activeCategory === category;
 
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setActiveCategory(category)}
-                className={`relative pb-2 text-sm font-semibold transition ${
-                  isActive
-                    ? "text-[#0a5ea8] dark:text-slate-100"
-                    : "text-neutral-500 hover:text-[#0a5ea8] dark:text-slate-400 dark:hover:text-slate-100"
-                }`}
-              >
-                {category}
+      return (
+        <button
+          key={category}
+          type="button"
+          onClick={() => setActiveCategory(category)}
+          className={`relative pb-2 text-sm font-semibold transition ${
+            isActive
+              ? "text-[#0a5ea8] dark:text-slate-100"
+              : "text-neutral-500 hover:text-[#0a5ea8] dark:text-slate-400 dark:hover:text-slate-100"
+          }`}
+        >
+          {category}
 
-                {isActive && (
-                  <motion.span
-                    layoutId="project-filter-underline"
-                    className="absolute bottom-0 left-0 h-[2px] w-full rounded-full bg-[#0a5ea8] dark:bg-slate-200"
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
-      )}
+          {isActive && (
+            <motion.span
+              layoutId="project-filter-underline"
+              className="absolute bottom-0 left-0 h-[2px] w-full rounded-full bg-[#0a5ea8] dark:bg-slate-200"
+            />
+          )}
+        </button>
+      );
+    })}
+  </div>
+)}
 
       <div
         className={`mt-4 grid gap-4 ${
@@ -86,7 +86,7 @@ export function ProjectGrid({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: index * 0.05 }}
-              className="flex min-h-[260px] w-full flex-col justify-between rounded-[16px] border border-[#14abf1]/50 bg-white p-4 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#14abf1] hover:bg-[#14abf1]/15 hover:shadow-[0_8px_30px_rgba(20,171,241,0.18)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]"
+              className="flex min-h-[260px] w-full flex-col justify-between rounded-[16px] border border-white/70 bg-[#e9eef1]/80 p-4 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
