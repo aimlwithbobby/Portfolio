@@ -193,8 +193,8 @@ export function Hero() {
             className="flex shrink-0 flex-col items-center gap-5"
           >
             <div className="relative group">
-              <div className="absolute -inset-6 -z-10 rounded-3xl bg-white blur-2xl transition group-hover:blur-xl" />
-              <div className="h-[280px] w-[280px] overflow-hidden rounded-full border-2 border-white shadow-[0_0_30px_rgba(255,255,255,0.6)]">
+              <div className="absolute -inset-6 -z-10 rounded-3xl " />
+              <div className="h-[280px] w-[280px] overflow-hidden rounded-full border-2 border-white]">
                 <Image
                   src="/profile.png"
                   alt="profile"
@@ -232,17 +232,7 @@ export function Hero() {
                   href="/about"
                   className="group relative inline-flex h-10 items-center gap-2.5 overflow-hidden rounded-full border border-[#ffffff] bg-[#0E6199] pl-3 pr-4 text-sm font-medium text-[#ffffff] backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-[#0E6199] group-hover:pr-8"
                 >
-                  <span className="pointer-events-none absolute inset-y-0 left-[-60%] w-[45%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent animate-[shine_2.5s_ease-in-out_infinite]" />
 
-                  <div className="h-7 w-7 shrink-0 overflow-hidden rounded-full ring-1 ring-blue-400/30">
-                    <Image
-                      src="/profile.png"
-                      alt="Bobby profile"
-                      width={28}
-                      height={28}
-                      className="h-full w-full rounded-full object-cover object-[center_0%]"
-                    />
-                  </div>
 
                   <span className="relative z-10 text-sm font-semibold  transition-all duration-300 group-hover:-translate-x-0.5">
                     About Bobby
