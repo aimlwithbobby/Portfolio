@@ -31,6 +31,10 @@ const roles = [
     title: "AI Enthusiast",
     tagline: "Exploring what intelligent systems can become.",
   },
+   {
+    title: "Machine Learnng Engineer",
+    tagline: "Building intelligent systems that scale from notebook to production..",
+  },
 ];
 
 function randomNextIndex(current: number) {
