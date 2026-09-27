@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Mail, FileText } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
@@ -174,6 +174,15 @@ export default function AboutPage() {
               <a href="#contact" className={pillBase}>
                 <Mail className="h-4 w-4" />
                 Contact Details
+              </a>
+              <a
+                href="https://drive.google.com/file/d/1iuchjVYGo4SUW6IYGZjfwdq1OkZIIA6k/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={pillBase}
+              >
+                <FileText className="h-4 w-4" />
+                Resume
               </a>
               <a
                 href="https://github.com/aimlwithbobbybalyan"
@@ -507,6 +516,15 @@ export default function AboutPage() {
                 <a href="mailto:bobbybalyanaiml@gmail.com" className={pillBase}>
                   <Mail className="h-4 w-4" />
                   bobbybalyanaiml@gmail.com
+                </a>
+                <a
+                  href="https://drive.google.com/file/d/1iuchjVYGo4SUW6IYGZjfwdq1OkZIIA6k/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={pillBase}
+                >
+                  <FileText className="h-4 w-4" />
+                  Resume
                 </a>
                 <a
                   href="https://github.com/aimlwithbobbybalyan"

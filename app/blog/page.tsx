@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight, Link2 } from "lucide-react";
+import { motion } from "framer-motion";
 
 const posts = [
   {
@@ -21,49 +23,60 @@ export default function BlogPage() {
           <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
             Blog
           </h1>
-
-          <p className="mx-auto mt-2 max-w-[760px] text-sm leading-6 text-black dark:text-slate-300">
-            On this page, I share blogs that help me learn and grow. I write
-            about ideas I explore, things I try, and lessons I pick up along the
-            way. It’s a space where I think through problems, break them down,
-            and understand them better by writing about them. Each post is part
-            of my journey of learning something new and turning it into
-            something useful.
-          </p>
         </header>
 
         {/* Blog Grid */}
-        <section className="mx-auto max-w-[500px] animate-card-in">
-          {posts.map((post) => (
-            <Link
+        <section className="mx-auto grid max-w-[1000px] gap-4 animate-card-in md:grid-cols-2">
+          {posts.map((post, index) => (
+            <motion.article
               key={post.slug}
-              href={`/blog/${post.slug}`}
-              className="group relative block h-[250px] overflow-hidden rounded-2xl bg-neutral-100 shadow-[0_8px_28px_rgba(0,0,0,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border dark:border-white/10 dark:bg-white/[0.06] dark:shadow-none dark:hover:border-white/20 dark:hover:shadow-[0_14px_40px_rgba(15,23,42,0.45)]"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: index * 0.05 }}
+              className="flex min-h-[180px] w-full overflow-hidden rounded-[16px] border border-[#DEDEDE] bg-[#EBEEEF] shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#d8dcdd] hover:bg-[#e3e7e8] hover:shadow-[0_10px_30px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]"
             >
-              <img
-                src={post.image}
-                alt={post.title}
-                className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-              />
+              {/* Left: photo */}
+              <div className="relative w-[38%] shrink-0 sm:w-[160px]">
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  className="h-full w-full object-cover"
+                />
+              </div>
 
-              <div className="absolute inset-0 bg-black/35 backdrop-blur-[0.2px] transition duration-300 group-hover:bg-black/45 dark:bg-black/45 dark:group-hover:bg-black/55" />
+              {/* Right: content */}
+              <div className="flex flex-1 flex-col justify-between p-4">
+                <div>
+                  <div className="flex items-start gap-2.5">
+                    <Link2 className="mt-1 h-4 w-4 shrink-0 text-[#0a5ea8] dark:text-slate-400" />
+                    <h3 className="text-base font-semibold leading-snug tracking-tight text-[#0a5ea8] dark:text-slate-100">
+                      {post.title}
+                    </h3>
+                  </div>
 
-              <div className="absolute inset-0 flex flex-col justify-end p-6 text-white">
-                <div className="mb-3 flex items-center gap-3 text-xs text-white/80">
-                  <span>Bobby Balyan</span>
-                  <span>•</span>
-                  <span>{post.date}</span>
+                  <p className="mt-2 text-[13.5px] leading-6 text-neutral-700 dark:text-slate-300">
+                    {post.date}
+                  </p>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    <span className="rounded-full border border-white/60 bg-white/70 px-2.5 py-0.5 text-xs text-[#0a5ea8] dark:border-white/10 dark:bg-white/[0.055] dark:text-slate-300">
+                      {post.tag}
+                    </span>
+                  </div>
                 </div>
 
-                <h2 className="max-w-2xl text-2xl font-semibold leading-snug">
-                  {post.title}
-                </h2>
-
-                <p className="mt-2 text-xs font-medium uppercase tracking-wide text-white/80">
-                  {post.tag}
-                </p>
+                <div className="mt-4">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="group inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-900 transition hover:text-[#0a5ea8] dark:text-slate-100 dark:hover:text-white"
+                  >
+                    Read post
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </div>
               </div>
-            </Link>
+            </motion.article>
           ))}
         </section>
 

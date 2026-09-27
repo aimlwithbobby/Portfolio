@@ -27,6 +27,18 @@ const navItems = [
   { label: "Research", href: "/research", icon: Rocket },
 ];
 
+// Shared style: light black text/icon by default, very light grey
+// background on hover, solid black text/icon when this is the active route.
+function navItemClasses(isActive: boolean, extra?: string) {
+  return cn(
+    "inline-flex items-center gap-2 rounded-full transition-all duration-200",
+    isActive
+      ? "text-black dark:text-white"
+      : "text-black/60 hover:bg-neutral-100 hover:text-black dark:text-white/60 dark:hover:bg-white/[0.08] dark:hover:text-white",
+    extra
+  );
+}
+
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -47,20 +59,15 @@ export function Navbar() {
     <header className="sticky top-0 z-50 flex justify-center px-4 pt-2 sm:px-6 sm:pt-3">
       <div
        className={cn(
-  "inline-flex items-center gap-1 rounded-full border px-2 py-[1px] transition-all duration-300 backdrop-blur-xl",
+  "inline-flex items-center gap-1 rounded-full border border-black/40 px-2 py-[1px] transition-all duration-300 backdrop-blur-xl",
   scrolled
-    ? "border-white/35 bg-white shadow-[0_8px_25px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.6)] dark:border-white/10 dark:bg-[#0b1220]/85 dark:shadow-[0_8px_25px_rgba(0,0,0,0.45)]"
-    : "border-white/25 bg-white shadow-[0_8px_25px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.6)] dark:border-white/10 dark:bg-[#0b1220]/70 dark:shadow-[0_8px_25px_rgba(0,0,0,0.45)]"
+    ? "bg-white shadow-[0_8px_25px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.6)] dark:border-white/40 dark:bg-[#0b1220]/85 dark:shadow-[0_8px_25px_rgba(0,0,0,0.45)]"
+    : "bg-white shadow-[0_8px_25px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.6)] dark:border-white/40 dark:bg-[#0b1220]/70 dark:shadow-[0_8px_25px_rgba(0,0,0,0.45)]"
 )}
       >
         <Link
           href="/"
-          className={cn(
-            "inline-flex h-7 w-8 items-center justify-center rounded-full transition-all duration-200",
-            pathname === "/"
-              ? "bg-slate-200/80 text-[#045b96] dark:bg-white/[0.1] dark:text-cyan-300"
-              : "text-slate-600 hover:bg-slate-200/70 hover:text-[#045b96] dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-cyan-300"
-          )}
+          className={navItemClasses(pathname === "/", "h-7 w-8 justify-center")}
           aria-label="Home"
         >
           <Home className="h-3.5 w-3.5" />
@@ -76,12 +83,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={cn(
-                  "inline-flex h-8 items-center gap-2 rounded-full px-2.5 text-sm transition-all duration-200",
-                  pathname === item.href
-                    ? "bg-slate-200/80 text-[#045b96] dark:bg-white/[0.1] dark:text-cyan-300"
-                    : "text-slate-600 hover:bg-slate-200/70 hover:text-[#045b96] dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-cyan-300"
-                )}
+                className={navItemClasses(pathname === item.href, "h-8 px-2.5 text-sm")}
               >
                 <Icon className="h-3.5 w-3.5 opacity-75" />
                 {item.label}
@@ -90,17 +92,10 @@ export function Navbar() {
           })}
         </nav>
 
-        <span className="mx-1 hidden h-4 w-px bg-slate-300/70 dark:bg-white/10 md:block" />
 
         <div className="hidden items-center gap-0.5 md:flex">
   <ThemeToggle />
-  <a
-    href="/resume"
-    target="_blank"
-    className="inline-flex h-8 items-center gap-2 rounded-full px-2.5 text-sm text-slate-600 transition-all duration-200 hover:bg-slate-200/70 hover:text-[#045b96] dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-cyan-300"
-  >
-    Resume
-  </a>
+  
 </div>
 
         <div className="flex items-center gap-[2px] md:hidden">
@@ -108,7 +103,7 @@ export function Navbar() {
           <button
             aria-label="Toggle menu"
             onClick={() => setOpen((prev) => !prev)}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-600 transition-all duration-200 hover:bg-slate-200/70 hover:text-[#045b96] dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-cyan-300"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-black/60 transition-all duration-200 hover:bg-neutral-100 hover:text-black dark:text-white/60 dark:hover:bg-white/[0.08] dark:hover:text-white"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -126,12 +121,7 @@ export function Navbar() {
             <div className="flex flex-col gap-1">
               <Link
                 href="/"
-                className={cn(
-                  "inline-flex h-9 items-center gap-2 rounded-xl px-3 text-sm transition-all duration-200",
-                  pathname === "/"
-                    ? "bg-slate-200/80 text-[#045b96] dark:bg-white/[0.1] dark:text-cyan-300"
-                    : "text-slate-600 hover:bg-slate-200/70 hover:text-[#045b96] dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-cyan-300"
-                )}
+                className={navItemClasses(pathname === "/", "h-9 px-3 text-sm rounded-xl")}
               >
                 <Home className="h-3.5 w-3.5 opacity-75" />
                 Home
@@ -144,12 +134,7 @@ export function Navbar() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={cn(
-                      "inline-flex h-9 items-center gap-2 rounded-xl px-3 text-sm transition-all duration-200",
-                      pathname === item.href
-                        ? "bg-slate-200/80 text-[#045b96] dark:bg-white/[0.1] dark:text-cyan-300"
-                        : "text-slate-600 hover:bg-slate-200/70 hover:text-[#045b96] dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-cyan-300"
-                    )}
+                    className={navItemClasses(pathname === item.href, "h-9 px-3 text-sm rounded-xl")}
                   >
                     <Icon className="h-3.5 w-3.5 opacity-75" />
                     {item.label}
