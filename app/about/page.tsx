@@ -106,10 +106,10 @@ export default function AboutPage() {
                 Bobby Balyan
               </h2>
               <p className="mt-0.2 text-sm font-semibold leading-6 text-[#045c97] dark:text-slate-300">
-                AI/ML Engineer · Full Stack Builder
+                AI/ML Engineer · Data Analyst
               </p>
               <div className="mt-0.2 flex items-center justify-center gap-1.5 text-sm font-semibold text-slate-700 dark:text-slate-400">
-                Punjab, India
+                Rajasthan, India
               </div>
             </motion.div>
 

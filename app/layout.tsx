@@ -22,7 +22,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <div className="relative min-h-screen text-foreground">
 
-            {/*  Light Mode Background */}
+            {/* Light Mode Background */}
             <div
               className="fixed inset-0 -z-10 dark:hidden backdrop-blur-[6px]"
               style={{
@@ -31,17 +31,16 @@ export default function RootLayout({
               }}
             />
 
-            {/*  Dark Mode Background */}
+           
+
+            {/* Subtle dark-mode ambient glow */}
             <div
-              className="fixed inset-0 -z-10 hidden dark:block backdrop-blur-[6px]"
+              className="fixed inset-0 -z-10 hidden dark:block pointer-events-none"
               style={{
                 background:
-                  "radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.16) 1px, transparent 1.5px), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.10) 1px, transparent 1.5px), radial-gradient(circle at 60% 20%, rgba(255,255,255,0.12) 1px, transparent 1.5px), linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px), #020617",
-                backgroundSize:
-                  "220px 220px, 320px 320px, 260px 260px, 42px 42px, 42px 42px, auto",
+                  "radial-gradient(circle at 50% 35%, rgba(255,255,255,0.025), transparent 45%)",
               }}
             />
-
 
             {/* UI */}
             <LocationClock />

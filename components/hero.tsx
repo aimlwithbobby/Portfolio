@@ -170,19 +170,20 @@ export function Hero() {
             </div>
 
             <motion.p
-              initial={{ opacity: 0, x: -30, color: "#3b82f6" }}
+              initial={{ opacity: 0, x: -30, color: "#0E6199" }}
               animate={{ opacity: 1, x: 0, color: "currentColor" }}
               transition={{ duration: 0.8, delay: 0.2 }}
               className="mt-1 max-w-2xl text-base/relaxed text-[#475569] outlined-text sm:text-lg/relaxed"
             >
-              I&apos;m Bobby, AI/ML engineer, full-stack . Models,
-              pipelines, APIs, interfaces: I work across the whole thing and I
-              care that it actually runs. Currently, working on{" "}
-              <span className="font-medium text-[#045b96]">LocalRAG</span>{" "}
-              desktop application. a fully offline, open-source AI assistant.
-              No cloud, 100% private. Upload PDFs, Word docs, CSVs, financial
-              reports ask anything regarding, get answers in seconds. All on
-              your own machine.
+              I'm Bobby, I build machines that understand, respond, and do things. From local AI systems to experimental 
+              human-computer interfaces, I like turning strange ideas into software that actually works. I'm Researching for 
+                <br/><span className="font-bold text-[#045b96]"> Hand</span>
+                <span className="font-bold text-gray">Cursor </span> 
+<span className="italic">
+  a touchpad-based interface that lets you write with your hand when your keyboard isn&apos;t there.
+</span>
+
+
             </motion.p>
           </motion.div>
 
