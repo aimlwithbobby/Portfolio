@@ -1,51 +1,94 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, BrainCircuit, Database, Server } from "lucide-react";
+import {
+  Code2,
+  BrainCircuit,
+  Database,
+  Eye,
+  Workflow,
+  Server,
+} from "lucide-react";
 
 const skillCards = [
   {
-    title: "Programming Languages",
+    title: "Programming & Data",
+    subtitle: "Core technical foundations",
     icon: Code2,
-    color: "cyan",
     skills: [
-      { name: "Python", level: 95 },
-      { name: "JavaScript", level: 85 },
-      { name: "C/C++", level: 75 },
-      { name: "SQL", level: 80 },
+      "Python",
+      "SQL",
+      "NumPy",
+      "Pandas",
+      "Data Preprocessing",
+      "Exploratory Data Analysis",
     ],
   },
   {
-    title: "AI & Machine Learning",
+    title: "Machine Learning",
+    subtitle: "Building and evaluating models",
     icon: BrainCircuit,
-    color: "sky",
     skills: [
-      { name: "Machine Learning", level: 90 },
-      { name: "OpenCV", level: 85 },
-      { name: "NumPy", level: 92 },
-      { name: "Pandas", level: 88 },
+      "Scikit-learn",
+      "Supervised Learning",
+      "Unsupervised Learning",
+      "Feature Engineering",
+      "Model Evaluation",
+      "Model Selection",
     ],
   },
   {
-    title: "Backend & APIs",
-    icon: Server,
-    color: "teal",
+    title: "Deep Learning",
+    subtitle: "Neural networks and training",
+    icon: BrainCircuit,
     skills: [
-      { name: "FastAPI", level: 85 },
-      { name: "REST APIs", level: 90 },
-      { name: "Node.js", level: 75 },
-      { name: "Auth Systems", level: 70 },
+      "PyTorch",
+      "TensorFlow",
+      "Neural Networks",
+      "CNNs",
+      "Transfer Learning",
+      "Model Training",
     ],
   },
   {
-    title: "Data & Analytics",
+    title: "Generative AI & RAG",
+    subtitle: "LLM-powered applications",
     icon: Database,
-    color: "emerald",
     skills: [
-      { name: "Data Analysis", level: 90 },
-      { name: "Matplotlib", level: 85 },
-      { name: "Visualization", level: 88 },
-      { name: "Cleaning", level: 92 },
+      "LLMs",
+      "Retrieval-Augmented Generation",
+      "Text Embeddings",
+      "Vector Search",
+      "ChromaDB",
+      "Ollama",
+      "Hybrid Retrieval",
+    ],
+  },
+  {
+    title: "Computer Vision",
+    subtitle: "Image and video intelligence",
+    icon: Eye,
+    skills: [
+      "OpenCV",
+      "YOLOv8",
+      "Object Detection",
+      "Image Processing",
+      "OCR",
+      "Image Classification",
+    ],
+  },
+  {
+    title: "Deployment & MLOps",
+    subtitle: "Taking models into applications",
+    icon: Server,
+    skills: [
+      "FastAPI",
+      "Flask",
+      "REST APIs",
+      "Git & GitHub",
+      "Docker",
+      "Gradio",
+      "Model Deployment",
     ],
   },
 ];
@@ -53,78 +96,75 @@ const skillCards = [
 export function SkillsShowcase() {
   return (
     <section className="section-padding px-4 sm:px-6">
-      <div className="container max-w-6xl">
+      <div className="container mx-auto max-w-6xl">
+        {/* Section heading */}
         <div className="max-w-3xl">
-          <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground">
-          Skills
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#045b96] dark:text-blue-300">
+            Skills & Technologies
           </p>
-          <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">
-            Tools, technologies, and strengths I use.
+
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+            The tools behind what I build.
           </h2>
-          <p className="mt-4 text-muted-foreground">
-            A breakdown of my technical skills across programming, AI, backend,
-            and data systems.
+
+          <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+            Machine learning, deep learning, generative AI, and computer
+            vision — the tools I use to turn data and models into practical
+            AI applications.
           </p>
         </div>
 
-        {/* CARDS */}
-        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        {/* Skills grid */}
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {skillCards.map((card, index) => {
             const Icon = card.icon;
 
             return (
-              <motion.div
+              <motion.article
                 key={card.title}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-                viewport={{ once: true }}
-                className="group rounded-3xl border border-cyan-400/20 bg-gradient-to-b from-cyan-400/5 via-background/90 to-background p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(34,211,238,0.12)]"
+                transition={{
+                  duration: 0.35,
+                  delay: (index % 3) * 0.06,
+                }}
+                viewport={{ once: true, amount: 0.15 }}
+                className="group rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#4188F6]/50 hover:shadow-[0_10px_30px_rgba(15,23,42,0.06)] dark:border-white/10 dark:bg-slate-900/50 dark:hover:border-blue-400/40 sm:p-5"
               >
-                {/* ICON */}
-                <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10">
-                    <Icon className="h-6 w-6 text-cyan-400" />
+                <div className="flex items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#4188F6]/20 bg-[#4188F6]/10 text-[#045b96] dark:text-blue-300">
+                    <Icon size={21} strokeWidth={1.8} />
+                  </div>
+
+                  <div className="min-w-0 pt-0.5">
+                    <h3 className="text-base font-semibold tracking-tight">
+                      {card.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {card.subtitle}
+                    </p>
                   </div>
                 </div>
 
-                {/* TITLE */}
-                <h3 className="mt-6 text-xl font-semibold text-cyan-400">
-                  {card.title}
-                </h3>
-
-                {/* SKILLS */}
-                <div className="mt-6 space-y-4">
+                <div className="mt-4 flex flex-wrap gap-2">
                   {card.skills.map((skill) => (
-                    <div key={skill.name}>
-                      <div className="flex justify-between text-sm">
-                        <span>{skill.name}</span>
-                        <span className="text-muted-foreground">
-                          {skill.level}%
-                        </span>
-                      </div>
-
-                      {/* BAR */}
-                      <div className="mt-2 h-2 w-full rounded-full bg-muted">
-                        <div
-                          className="h-2 rounded-full bg-cyan-400 transition-all duration-700"
-                          style={{ width: `${skill.level}%` }}
-                        />
-                      </div>
-                    </div>
+                    <span
+                      key={skill}
+                      className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-700 transition-colors hover:border-[#4188F6]/40 hover:bg-[#4188F6]/5 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300"
+                    >
+                      {skill}
+                    </span>
                   ))}
                 </div>
-
-                {/* CTA */}
-                <div className="mt-6">
-                  <button className="w-full rounded-full border border-cyan-400/30 bg-cyan-400/10 py-2 text-sm text-cyan-400 transition hover:bg-cyan-400/20">
-                    Explore Skills
-                  </button>
-                </div>
-              </motion.div>
+              </motion.article>
             );
           })}
         </div>
+
+        <p className="mt-6 text-sm leading-6 text-muted-foreground">
+          Focused on building reliable models, explainable AI systems, and
+          deployable machine learning applications.
+        </p>
       </div>
     </section>
   );

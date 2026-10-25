@@ -1,0 +1,138 @@
+/* =====================================================================
+   HERO EFFECTS  ·  app/hero-fx.css
+   Pixel heading + computer-vision detection subtitle.
+   Everything is scoped under .hfx so it can't touch the rest of the site.
+   Colours follow your theme: light mode = deep blues, dark mode = light blues.
+   (Fonts are loaded with <link> tags in layout.tsx.)
+   ===================================================================== */
+
+:root{
+  --fx-a:4,91,150;            /* heading gradient start (r,g,b) */
+  --fx-b:59,130,246;          /* heading gradient end   (r,g,b) */
+  --fx-fly:#3b82f6;           /* pixels while they fly in */
+  --hfx-fg:#0f172a;           /* heading text */
+  --hfx-sub:#334155;          /* subtitle text */
+  --hfx-hot:#0a5ea8;          /* letter inside the box */
+  --hfx-k:#3b82f6;            /* box corners + outline */
+  --hfx-label:#045b96;        /* label above the box */
+  --hfx-glow:rgba(59,130,246,.35);
+  --hfx-g1:#045b96; --hfx-g2:#3b82f6; --hfx-g3:#60a5fa;   /* moving shine on "intelligent systems" */
+}
+.dark{
+  --fx-a:96,165,250;
+  --fx-b:191,219,254;
+  --fx-fly:#dbeafe;
+  --hfx-fg:#f1f5f9;
+  --hfx-sub:#e2e8f0;
+  --hfx-hot:#93c5fd;
+  --hfx-k:#60a5fa;
+  --hfx-label:#93c5fd;
+  --hfx-glow:rgba(96,165,250,.45);
+  --hfx-g1:#3b82f6; --hfx-g2:#60a5fa; --hfx-g3:#dbeafe;
+}
+
+.hfx .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+
+/* ===== HEADLINE (pixel effect) ====================================== */
+.hfx h1{
+  position:relative;width:100%;max-width:14em;
+  margin:clamp(20px,3vw,36px) auto 0;
+  font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;
+  font-size:clamp(40px,6.6vw,92px);text-align:center;text-wrap:balance;color:var(--hfx-fg);
+  animation:hfxIn .9s cubic-bezier(.2,.7,.2,1) .3s backwards;
+}
+@keyframes hfxIn{from{opacity:0;transform:translateY(18px)}}
+
+.hfx h1 .g{ /* "intelligent systems": moving blue shine */
+  background:linear-gradient(100deg,var(--hfx-g1) 0%,var(--hfx-g2) 25%,var(--hfx-g3) 50%,var(--hfx-g2) 75%,var(--hfx-g1) 100%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:hfxShine 6s linear infinite;
+}
+@keyframes hfxShine{to{background-position:-250% 0}}
+
+/* while the pixels fly in, the real text is hidden and a canvas draws it */
+.hfx .ht{transition:opacity .4s}
+.hfx h1.fx .ht{opacity:0;transition:none}
+.hfx .fxc{position:absolute;pointer-events:none;transition:opacity .4s}
+.hfx .fxc.off{opacity:0}
+
+
+/* ===== SUBTITLE + DETECTION BOX ===================================== */
+.hfx .sub{
+  position:relative;max-width:100%;margin:clamp(22px,2.8vw,34px) auto 0;
+  font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:clamp(16px,2.3vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.4;
+  color:var(--hfx-sub);text-align:center;cursor:crosshair;opacity:0;
+}
+.hfx .sub.in{animation:hfxSubIn .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes hfxSubIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.hfx .sub .w{display:inline-block;white-space:nowrap}
+.hfx .sub .dt{opacity:.55}
+.hfx .sub .c{ /* a normal letter: fixed width (set by the component) so nothing shifts */
+  display:inline-block;text-align:center;white-space:pre;font-stretch:100%;
+  transition:color .3s ease,font-weight .35s ease,font-stretch .35s ease,text-shadow .35s ease,transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.hfx .sub .c.hot{ /* the letter inside the box: lighter + wider + glow */
+  font-family:inherit;font-weight:300;font-stretch:108%;color:var(--hfx-hot);
+  text-shadow:0 0 14px var(--hfx-glow);transform:scale(1.1);
+}
+
+.hfx .det{ /* the box: 4 corners + soft fill + thin outline; glides between letters */
+  position:absolute;pointer-events:none;z-index:3;opacity:0;
+  background:
+    linear-gradient(var(--hfx-k),var(--hfx-k)) 0 0/5px 5px,linear-gradient(var(--hfx-k),var(--hfx-k)) 100% 0/5px 5px,
+    linear-gradient(var(--hfx-k),var(--hfx-k)) 0 100%/5px 5px,linear-gradient(var(--hfx-k),var(--hfx-k)) 100% 100%/5px 5px,
+    linear-gradient(color-mix(in srgb,var(--hfx-k) 12%,transparent),color-mix(in srgb,var(--hfx-k) 12%,transparent)) 0 0/100% 100%;
+  background-repeat:no-repeat;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hfx-k) 80%,transparent);
+  transition:left .2s cubic-bezier(.2,.7,.2,1),top .2s cubic-bezier(.2,.7,.2,1),width .2s cubic-bezier(.2,.7,.2,1),height .2s cubic-bezier(.2,.7,.2,1),opacity .2s;
+}
+.hfx .det.on{opacity:1}
+.hfx .det.pulse{animation:hfxLock .2s ease-out}
+@keyframes hfxLock{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hfx .det i{ /* label above the box: letter + width × height */
+  position:absolute;left:0;bottom:100%;margin-bottom:6px;
+  font:600 10px/1 'Archivo',system-ui,sans-serif;letter-spacing:.12em;white-space:nowrap;font-style:normal;
+  color:var(--hfx-label);
+}
+.hfx .det b{ /* tiny tag under the box: W = word, A = letter */
+  position:absolute;left:0;top:100%;margin-top:5px;width:12px;height:12px;
+  border:1px solid color-mix(in srgb,var(--hfx-k) 60%,transparent);
+  font:600 8px/10px 'Archivo',system-ui,sans-serif;text-align:center;color:var(--hfx-k);
+}
+
+
+/* ===== REDUCED MOTION =============================================== */
+@media(prefers-reduced-motion:reduce){
+  .hfx h1,.hfx h1 .g{animation:none}
+  .hfx h1.fx .ht{opacity:1}
+  .hfx .sub{opacity:1}
+}
+
+
+/* =====================================================================
+   REST OF THE PAGE  ·  same look as the hero
+   .fx-label  small detection-style tag text
+   .fx-title  serif section heading (Instrument Serif)
+   .fx-card   card that gets 4 detection-box corners on hover
+   ===================================================================== */
+.fx-label{
+  display:inline-block;font:600 11px/1 'Archivo',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--hfx-label);
+}
+.fx-title{
+  font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.05;
+  font-size:clamp(26px,3.5vw,36px);color:var(--hfx-fg);text-wrap:balance;
+}
+.fx-card{position:relative}
+.fx-card::after{ /* four corner brackets, like the detection box */
+  content:"";position:absolute;inset:6px;pointer-events:none;z-index:3;opacity:0;transform:scale(1.03);
+  transition:opacity .3s,transform .3s;background-repeat:no-repeat;
+  background-image:
+    linear-gradient(var(--hfx-k),var(--hfx-k)),linear-gradient(var(--hfx-k),var(--hfx-k)),linear-gradient(var(--hfx-k),var(--hfx-k)),linear-gradient(var(--hfx-k),var(--hfx-k)),
+    linear-gradient(var(--hfx-k),var(--hfx-k)),linear-gradient(var(--hfx-k),var(--hfx-k)),linear-gradient(var(--hfx-k),var(--hfx-k)),linear-gradient(var(--hfx-k),var(--hfx-k));
+  background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;
+  background-size:18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px;
+}
+.fx-card:hover::after{opacity:1;transform:none}

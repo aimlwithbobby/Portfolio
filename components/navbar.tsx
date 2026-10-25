@@ -20,11 +20,9 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { label: "About", href: "/about", icon: UserCircle2 },
-  { label: "Projects", href: "/projects", icon: LayoutGrid },
+  { label: "Case Files", href: "/projects", icon: LayoutGrid },
   { label: "Tech", href: "/skills", icon: Wrench },
-  { label: "Blog", href: "/blog", icon: FileText },
-  { label: "Notes", href: "/notes", icon: NotebookPen },
-  { label: "Research", href: "/research", icon: Rocket },
+  { label: "Blogs & Reasearch", href: "/blog", icon: NotebookPen },
 ];
 
 // Shared style: light black text/icon by default, very light grey

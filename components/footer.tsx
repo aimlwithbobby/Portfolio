@@ -1,63 +1,139 @@
-
 "use client";
 
-import { motion } from "framer-motion";
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  ArrowUp,
+  Github,
+  Linkedin,
+  Mail,
+} from "lucide-react";
+
+const navigation = [
+  { label: "About", href: "/about" },
+  { label: "Projects", href: "/projects" },
+  { label: "Blog & Research", href: "/blog" },
+  { label: "Contact", href: "/#contact" },
+];
+
+const socialLinks = [
+  {
+    label: "GitHub",
+    href: "https://github.com/aimlwithbobbybalyan",
+    Icon: Github,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/bobby-balyan-9b1b1127a",
+    Icon: Linkedin,
+  },
+  {
+    label: "Email",
+    href: "mailto:bobbybalyanaiml@gmail.com",
+    Icon: Mail,
+  },
+];
 
 export function Footer() {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="relative mt-20 overflow-hidden">
-    
-      
+    <footer className="mt-16 w-full border-t border-slate-200 bg-white px-5 pb-7 pt-11 text-slate-800 dark:border-white/10 dark:bg-[#15191e] dark:text-slate-100 sm:px-8 sm:pt-14">
+      <div className="mx-auto max-w-6xl">
+        {/* Logo and back-to-top */}
+        <div className="flex items-start justify-between gap-5">
+          <div>
+            <Link
+              href="/"
+              className="inline-flex items-center text-3xl font-bold tracking-tight text-slate-950 transition-colors hover:text-[#045b96] dark:text-white dark:hover:text-blue-300"
+            >
+              Bobby
+              <span className="ml-1 text-[#045b96] dark:text-[#65b7f5]">
+                Balyan.
+              </span>
+            </Link>
 
-      {/* Evolution graphic */}
-      <div className="relative mx-auto mt-8 flex max-w-6xl justify-center px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="relative w-full max-w-[850px]"
-        >
-          <Image
-            src="/evolution-transparent.png"
-            alt="Human evolution from early ancestors to modern human"
-            width={850}
-            height={478}
-            className="mx-auto h-auto w-full object-contain drop-shadow-[0_15px_25px_rgba(0,50,80,0.18)]"
-            priority={false}
-          />
+            <p className="mt-2 text-base font-medium text-slate-600 dark:text-slate-400">
+              AI/ML Engineer · Full Stack Builder
+            </p>
+          </div>
 
-          {/* Subtle AI glow around the final figure */}
-          <motion.div
-            animate={{
-              opacity: [0.15, 0.35, 0.15],
-              scale: [0.95, 1.05, 0.95],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="pointer-events-none absolute right-[8%] top-[15%] -z-10 h-28 w-28 rounded-full bg-cyan-300/40 blur-3xl"
-          />
-        </motion.div>
-      </div>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-300 transition-all hover:border-[#4188F6] hover:bg-[#4188F6] hover:text-white dark:border-white/15"
+          >
+            <ArrowUp size={20} />
+          </button>
+        </div>
 
-      {/* Small evolution line */}
-      <div className="mx-auto mt-[-5px] h-px w-[70%] max-w-3xl bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+        {/* Navigation and social links */}
+        <div className="mt-9 grid grid-cols-2 gap-x-8 gap-y-9 border-t border-slate-200 py-8 dark:border-white/10 sm:grid-cols-2 md:grid-cols-3">
+          <div>
+            <p className="mb-5 text-sm font-bold uppercase tracking-[0.16em] text-[#045b96] dark:text-blue-300">
+              Explore
+            </p>
 
-      {/* Footer content */}
-      <div className="relative px-4 pb-12 pt-8 text-center">
-        <p className="text-sm font-medium text-black dark:text-slate-200">
-          © {new Date().getFullYear()} Coded & Crafted by BOBBY
-        </p>
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-col items-start gap-3.5"
+            >
+              {navigation.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="text-base text-slate-700 transition-colors hover:text-[#045b96] dark:text-slate-300 dark:hover:text-blue-300"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
 
-        <p className="mt-3 text-xs tracking-wide text-black dark:text-slate-500">
-         Open to Opportunities: AI · Machine Learning · Computer Vision · Full Stack Development
-        </p>
+          <div>
+            <p className="mb-5 text-sm font-bold uppercase tracking-[0.16em] text-[#045b96] dark:text-blue-300">
+              Connect
+            </p>
+
+            <div className="flex flex-col items-start gap-3.5">
+              {socialLinks.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={label === "Email" ? undefined : "_blank"}
+                  rel={label === "Email" ? undefined : "noreferrer"}
+                  className="inline-flex items-center gap-2.5 text-base text-slate-700 transition-colors hover:text-[#045b96] dark:text-slate-300 dark:hover:text-blue-300"
+                >
+                  <Icon size={17} strokeWidth={1.8} />
+                  {label}
+                  {label !== "Email" && <ArrowUpRight size={14} />}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="col-span-2 md:col-span-1">
+            <p className="mb-5 text-sm font-bold uppercase tracking-[0.16em] text-[#045b96] dark:text-blue-300">
+              A little note
+            </p>
+
+            <p className="max-w-xs text-base leading-7 text-slate-700 dark:text-slate-300">
+              Curious about how things work, always learning, and building
+              ideas into useful things.
+            </p>
+          </div>
+        </div>
+
+        {/* Copyright */}
+        <div className="flex flex-col gap-3 border-t border-slate-200 pt-6 text-sm text-slate-600 dark:border-white/10 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Bobby Balyan. All rights reserved.</p>
+
+         
+        </div>
       </div>
     </footer>
   );
 }
-
