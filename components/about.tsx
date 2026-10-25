@@ -81,7 +81,7 @@ export function About() {
             </p>
 
             <p>
-              One day, sitting under a mango tree, I started connecting
+              One day, sitting under a tree, I started connecting
               mathematical concepts to the world around me. Linear algebra
               began to feel different. Vectors and matrices could represent
               information, relationships, and patterns instead of just

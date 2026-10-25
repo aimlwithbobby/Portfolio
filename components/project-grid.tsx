@@ -16,7 +16,7 @@ type ProjectGridProps = {
 
 const categories = ["All", "AI", "ML", "Data Science", "ML OPS", "Stars"];
 
-const ACCENT = "#4188F6";
+const ACCENT = "#045B96";
 const PREVIEW_WIDTH = 560;
 const PREVIEW_HEIGHT = 350;
 const EDGE = 20;
@@ -51,9 +51,7 @@ export function ProjectGrid({
       );
     }
 
-    return typeof limit === "number"
-      ? result.slice(0, limit)
-      : result;
+    return typeof limit === "number" ? result.slice(0, limit) : result;
   }, [activeFilter, limit]);
 
   const hoveredProject = filteredProjects.find(
@@ -70,14 +68,11 @@ export function ProjectGrid({
   ) {
     const { clientX, clientY } = event;
 
-    // Hide the thumbnail only in the far-right area.
     if (clientX >= window.innerWidth - RIGHT_RESERVED) {
       hidePreview();
       return;
     }
 
-    // Centre the thumbnail around the pointer.
-    // Clamp it to the viewport boundaries.
     const maxLeft = Math.max(
       EDGE,
       window.innerWidth - PREVIEW_WIDTH - EDGE
@@ -102,7 +97,6 @@ export function ProjectGrid({
 
   return (
     <section className="relative w-full">
-      {/* Category filters */}
       {showFilters && (
         <div className="mb-8 flex flex-wrap items-center gap-2">
           {categories.map((category) => {
@@ -125,10 +119,10 @@ export function ProjectGrid({
                       }
                     : undefined
                 }
-                className={`rounded-full border px-4 py-2 font-sans text-sm transition-colors ${
+                className={`border px-4 py-2 font-sans text-sm transition-colors ${
                   selected
                     ? "text-white"
-                    : "border-black/15 bg-transparent text-black hover:border-[#4188F6] hover:text-[#4188F6] dark:border-white/20 dark:text-white"
+                    : "border-black/15 bg-transparent text-black hover:border-[#045B96] hover:text-[#045B96] dark:border-white/20 dark:text-white"
                 }`}
               >
                 {category}
@@ -138,7 +132,6 @@ export function ProjectGrid({
         </div>
       )}
 
-      {/* Project rows */}
       <div
         className="divide-y divide-black/15 dark:divide-white/15"
         onMouseLeave={hidePreview}
@@ -155,12 +148,10 @@ export function ProjectGrid({
               className="group relative"
             >
               <div className="grid grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-x-3 py-6 sm:grid-cols-[42px_minmax(0,1fr)_minmax(130px,auto)_auto] sm:gap-x-5 sm:py-7">
-                {/* Project index */}
                 <span className="self-start pt-1.5 font-sans text-sm tabular-nums text-black/50 dark:text-white/50">
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
-                {/* Title and description */}
                 <div className="min-w-0">
                   <button
                     type="button"
@@ -171,7 +162,7 @@ export function ProjectGrid({
                     }
                     className="text-left sm:pointer-events-none"
                   >
-                    <h3 className="font-sans text-xl font-semibold tracking-tight text-black transition-colors group-hover:text-[#4188F6] dark:text-white dark:group-hover:text-[#4188F6] sm:text-2xl">
+                    <h3 className="font-sans text-xl font-semibold tracking-tight text-black transition-colors group-hover:text-[#045B96] dark:text-white dark:group-hover:text-[#045B96] sm:text-2xl">
                       {project.title}
                     </h3>
                   </button>
@@ -180,12 +171,11 @@ export function ProjectGrid({
                     {project.description}
                   </p>
 
-                  {/* Mobile thumbnail */}
                   {isMobileOpen && (
                     <div className="mt-4 sm:hidden">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="group/mobile relative block overflow-hidden rounded-xl border border-[#4188F6]/35 bg-white shadow-lg dark:bg-slate-950"
+                        className="group/mobile relative block overflow-hidden border border-black/15 bg-white dark:border-white/15 dark:bg-neutral-950"
                       >
                         <div className="relative aspect-[16/10] w-full">
                           <Image
@@ -196,18 +186,14 @@ export function ProjectGrid({
                             className="object-cover"
                           />
 
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-blue-950/10" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
 
-                          <div className="absolute inset-x-0 bottom-0 p-5">
-                            <p className="font-sans text-xs uppercase tracking-[0.18em] text-[#4188F6]">
-                              Featured project
-                            </p>
-
-                            <p className="mt-2 font-sans text-xl font-semibold text-white">
+                          <div className="absolute inset-x-0 bottom-0 p-4">
+                            <p className="font-sans text-xl font-semibold tracking-tight text-white">
                               {project.title}
                             </p>
 
-                            <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#4188F6] px-4 py-2.5 font-sans text-sm font-semibold text-white transition-colors hover:bg-blue-600">
+                            <span className="mt-3 inline-flex items-center gap-1.5 bg-[#045B96] px-3 py-2 font-sans text-sm font-medium text-white transition-colors hover:bg-[#034775]">
                               View case file
                               <ArrowUpRight size={16} />
                             </span>
@@ -218,7 +204,6 @@ export function ProjectGrid({
                   )}
                 </div>
 
-                {/* Technologies — plain text, no pills */}
                 <div className="hidden min-w-0 flex-wrap justify-end gap-x-3 gap-y-1 sm:flex">
                   {project.stack.slice(0, 3).map((tech) => (
                     <span
@@ -236,21 +221,17 @@ export function ProjectGrid({
                   )}
                 </div>
 
-                {/* Right-side View case file button */}
                 <Link
                   href={`/projects/${project.slug}`}
                   onMouseEnter={hidePreview}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#4188F6]/40 px-3 py-2.5 font-sans text-xs text-black transition-colors hover:border-[#4188F6] hover:bg-[#4188F6] hover:text-white dark:text-white sm:px-4 sm:text-sm"
+                  className="inline-flex shrink-0 items-center gap-1.5 font-sans text-xs font-medium text-[#045B96] underline decoration-[#045B96] underline-offset-4 transition-opacity hover:opacity-75 sm:text-sm"
                 >
-                  <span className="hidden sm:inline">
-                    View case file
-                  </span>
+                  <span className="hidden sm:inline">View case file</span>
                   <span className="sm:hidden">View</span>
                   <ArrowUpRight size={16} />
                 </Link>
               </div>
 
-              {/* Mobile technologies */}
               <div className="flex flex-wrap gap-x-3 gap-y-1 pb-5 sm:hidden">
                 {project.stack.slice(0, 3).map((tech) => (
                   <span
@@ -266,17 +247,15 @@ export function ProjectGrid({
         })}
       </div>
 
-      {/* Empty state */}
       {filteredProjects.length === 0 && (
         <div className="py-12 text-center font-sans text-base text-black/60 dark:text-white/60">
           No projects found in this category.
         </div>
       )}
 
-      {/* Desktop floating thumbnail */}
       {hoveredProject && (
         <div
-          className="pointer-events-none fixed z-50 hidden overflow-hidden rounded-xl border border-[#4188F6]/40 bg-white shadow-[0_16px_50px_rgba(0,0,0,0.18)] sm:block dark:bg-slate-950"
+          className="pointer-events-none fixed z-50 hidden overflow-hidden border border-black/15 bg-white shadow-[0_12px_40px_rgba(0,0,0,0.16)] sm:block dark:border-white/15 dark:bg-neutral-950"
           style={{
             left: previewPosition.x,
             top: previewPosition.y,
@@ -293,25 +272,15 @@ export function ProjectGrid({
               className="object-cover"
             />
 
-            {/* Dark overlay for readable text */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-blue-950/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
-            {/* Thumbnail information */}
             <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-              <p className="font-sans text-xs uppercase tracking-[0.18em] text-[#4188F6]">
-                Featured project
-              </p>
-
-              <p className="mt-2 font-sans text-2xl font-semibold tracking-tight text-white">
+              <p className="font-sans text-2xl font-semibold tracking-tight text-white">
                 {hoveredProject.title}
               </p>
 
-              <p className="mt-2 line-clamp-2 max-w-lg font-sans text-sm leading-6 text-white/85">
-                {hoveredProject.description}
-              </p>
-
-              <div className="mt-4 h-px w-full bg-white/20">
-                <div className="h-px w-1/4 bg-[#4188F6]" />
+              <div className="mt-4 h-px w-full bg-white/30">
+                <div className="h-px w-1/4 bg-[#045B96]" />
               </div>
             </div>
           </div>

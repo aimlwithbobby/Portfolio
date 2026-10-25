@@ -1,13 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  ArrowUp,
-  Github,
-  Linkedin,
-  Mail,
-} from "lucide-react";
+import { ArrowUpRight, ArrowUp, Github, Linkedin, Mail } from "lucide-react";
 
 const navigation = [
   { label: "About", href: "/about" },
@@ -34,104 +28,110 @@ const socialLinks = [
   },
 ];
 
+const headingClass =
+  "mb-4 text-xs font-medium uppercase tracking-[0.16em] text-neutral-500";
+
+const linkClass =
+  "inline-flex items-center gap-1.5 text-sm text-neutral-600 transition-colors hover:text-[#045B96]";
+
 export function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <footer className="mt-16 w-full border-t border-slate-200 bg-white px-5 pb-7 pt-11 text-slate-800 dark:border-white/10 dark:bg-[#15191e] dark:text-slate-100 sm:px-8 sm:pt-14">
+    <footer className="mt-16 w-full border-t border-neutral-200 bg-white px-5 pb-6 pt-10 text-neutral-900 sm:px-8 sm:pt-12">
       <div className="mx-auto max-w-6xl">
-        {/* Logo and back-to-top */}
+        {/* Brand */}
         <div className="flex items-start justify-between gap-5">
           <div>
             <Link
               href="/"
-              className="inline-flex items-center text-3xl font-bold tracking-tight text-slate-950 transition-colors hover:text-[#045b96] dark:text-white dark:hover:text-blue-300"
+              className="inline-flex items-center font-['Archivo',sans-serif] text-2xl font-semibold tracking-tight text-neutral-900 transition-colors hover:text-[#045B96] sm:text-3xl"
             >
-              Bobby
-              <span className="ml-1 text-[#045b96] dark:text-[#65b7f5]">
-                Balyan.
-              </span>
+              Bobby Balyan
+              <span className="ml-1 text-[#045B96]">.</span>
             </Link>
 
-            <p className="mt-2 text-base font-medium text-slate-600 dark:text-slate-400">
+            <p className="mt-2 text-sm text-neutral-500">
               AI/ML Engineer · Full Stack Builder
             </p>
           </div>
 
+          {/* Back to top */}
           <button
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-300 transition-all hover:border-[#4188F6] hover:bg-[#4188F6] hover:text-white dark:border-white/15"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-neutral-200 text-neutral-600 transition-colors hover:border-[#045B96] hover:text-[#045B96]"
           >
-            <ArrowUp size={20} />
+            <ArrowUp size={17} strokeWidth={1.6} />
           </button>
         </div>
 
-        {/* Navigation and social links */}
-        <div className="mt-9 grid grid-cols-2 gap-x-8 gap-y-9 border-t border-slate-200 py-8 dark:border-white/10 sm:grid-cols-2 md:grid-cols-3">
+        {/* Footer links */}
+        <div className="mt-9 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-neutral-200 py-8 md:grid-cols-3">
+          {/* Navigation */}
           <div>
-            <p className="mb-5 text-sm font-bold uppercase tracking-[0.16em] text-[#045b96] dark:text-blue-300">
-              Explore
-            </p>
+            <p className={headingClass}>Explore</p>
 
             <nav
               aria-label="Footer navigation"
-              className="flex flex-col items-start gap-3.5"
+              className="flex flex-col items-start gap-3"
             >
               {navigation.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="text-base text-slate-700 transition-colors hover:text-[#045b96] dark:text-slate-300 dark:hover:text-blue-300"
+                  className={linkClass}
                 >
                   {item.label}
+                  <ArrowUpRight size={12} className="text-[#045B96]" />
                 </Link>
               ))}
             </nav>
           </div>
 
+          {/* Social links */}
           <div>
-            <p className="mb-5 text-sm font-bold uppercase tracking-[0.16em] text-[#045b96] dark:text-blue-300">
-              Connect
-            </p>
+            <p className={headingClass}>Connect</p>
 
-            <div className="flex flex-col items-start gap-3.5">
+            <div className="flex flex-col items-start gap-3">
               {socialLinks.map(({ label, href, Icon }) => (
                 <a
                   key={label}
                   href={href}
                   target={label === "Email" ? undefined : "_blank"}
                   rel={label === "Email" ? undefined : "noreferrer"}
-                  className="inline-flex items-center gap-2.5 text-base text-slate-700 transition-colors hover:text-[#045b96] dark:text-slate-300 dark:hover:text-blue-300"
+                  className={linkClass}
                 >
-                  <Icon size={17} strokeWidth={1.8} />
+                  <Icon size={15} strokeWidth={1.6} />
                   {label}
-                  {label !== "Email" && <ArrowUpRight size={14} />}
+                  {label !== "Email" && (
+                    <ArrowUpRight size={12} className="text-[#045B96]" />
+                  )}
                 </a>
               ))}
             </div>
           </div>
 
-          <div className="col-span-2 md:col-span-1">
-            <p className="mb-5 text-sm font-bold uppercase tracking-[0.16em] text-[#045b96] dark:text-blue-300">
-              A little note
-            </p>
-
-            <p className="max-w-xs text-base leading-7 text-slate-700 dark:text-slate-300">
-              Curious about how things work, always learning, and building
-              ideas into useful things.
-            </p>
-          </div>
+          {/* Short note */}
+          
         </div>
 
         {/* Copyright */}
-        <div className="flex flex-col gap-3 border-t border-slate-200 pt-6 text-sm text-slate-600 dark:border-white/10 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Bobby Balyan. All rights reserved.</p>
+        <div className="flex flex-col gap-2 border-t border-neutral-200 pt-5 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} Bobby Balyan. All rights reserved.
+          </p>
 
-         
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-1 text-neutral-500 transition-colors hover:text-[#045B96]"
+          >
+            Get in touch
+            <ArrowUpRight size={12} />
+          </Link>
         </div>
       </div>
     </footer>

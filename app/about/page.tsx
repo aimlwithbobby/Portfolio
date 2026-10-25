@@ -2,559 +2,675 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, FileText } from "lucide-react";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  BriefcaseBusiness,
+  Code2,
+  FileText,
+  GraduationCap,
+  Mail,
+  MapPin,
+  MessageCircle,
+  UserRound,
+} from "lucide-react";
 
-const sideLinks = [
-  { label: "Introduction", href: "#introduction" },
-  { label: "Project & Experience", href: "#experience" },
-  { label: "Education", href: "#education" },
-  { label: "Technical Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
+const resumeUrl =
+  "https://drive.google.com/file/d/1Lg46jZ9nSFIbWJE5h0HwLz_D8VUG8pRL/view?usp=sharing";
+
+const email = "bobbybalyanaiml@gmail.com";
+const githubUrl = "https://github.com/bobby-balyan";
+const linkedinUrl =
+  "https://www.linkedin.com/in/bobbybalyan";
+const xUrl = "https://x.com/_bobbybalyan";
+
+// Replace 91XXXXXXXXXX with your WhatsApp number.
+// Include country code 91, without +, spaces, or dashes.
+const whatsappUrl = "https://wa.me/919256792631";
+
+const navigation = [
+  { label: "Introduction", href: "#introduction", icon: UserRound },
+  { label: "Experience", href: "#experience", icon: BriefcaseBusiness },
+  { label: "Education", href: "#education", icon: GraduationCap },
+  { label: "Technical Skills", href: "#skills", icon: Code2 },
+  { label: "Contact", href: "#contact", icon: Mail },
 ];
 
-/*  Brand SVG Icons  */
-function GithubIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-      <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-    </svg>
-  );
-}
+const experiences = [
+  {
+    role: "Data Analytics with AI Intern",
+    company: "IBM SkillsBuild",
+    organization: "AICTE · BharatCares",
+    location: "Virtual",
+    period: "Aug 2026 – Sep 2026",
+    description:
+      "Worked through an industry-focused learning experience covering data analytics and AI, including data preparation, exploratory analysis, and customer churn analysis.",
+    tags: ["Data Analytics", "Python", "AI", "Customer Churn"],
+  },
+  {
+    role: "AI/ML Intern",
+    company: "Pantech Prolabs India",
+    organization: "Pantech.AI",
+    location: "Remote",
+    period: "Jun 2025 – Sep 2025",
+    description:
+      "Completed a three-month internship focused on artificial intelligence, machine learning, deep learning, computer vision, and data science through practical project work.",
+    tags: ["Python", "Machine Learning", "Deep Learning", "Computer Vision"],
+  },
+  {
+    role: "AI/ML Trainee",
+    company: "Newus.ai",
+    organization: "Training Program",
+    location: "On-site",
+    period: "Jul 2025 – Aug 2025",
+    description:
+      "Participated in a practical training program focused on developing AI/ML knowledge and applying technical concepts to project-based tasks.",
+    tags: ["AI/ML", "Python", "Project-Based Learning"],
+  },
+];
 
-function LinkedinIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-    </svg>
-  );
-}
+const projects = [
+  {
+    title: "LocalRAG — Local AI Knowledge Assistant",
+    description:
+      "A locally running retrieval-augmented generation system that searches personal documents and generates answers with relevant citations.",
+    stack: ["Python", "Flask", "Ollama", "ChromaDB", "BM25"],
+    href: "https://github.com/aimlwithbobbybalyan/Local-RAG-system",
+  },
+  {
+    title: "Real-Time Pothole Detection System",
+    description:
+      "A computer vision application using YOLOv8 to detect potholes from images, videos, and webcam input.",
+    stack: ["Python", "YOLOv8", "OpenCV", "PyTorch", "Gradio"],
+    href: "https://huggingface.co/spaces/bobbybalyanaiml/pothole-detection",
+  },
+];
 
-function XIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
+const education = [
+  {
+    degree: "B.Tech in Computer Science and Engineering",
+    specialization: "Artificial Intelligence and Machine Learning",
+    institution: "CT Group of Institutions, Jalandhar",
+    affiliation: "I.K. Gujral Punjab Technical University",
+    period: "2023 – Expected 2027",
+  },
+];
 
-/*  Shared pill classes  */
+const skillGroups = [
+  {
+    title: "Programming & Databases",
+    skills: ["Python", "SQL", "MongoDB", "SQLite"],
+  },
+  {
+    title: "AI & Machine Learning",
+    skills: [
+      "Machine Learning",
+      "Deep Learning",
+      "TensorFlow",
+      "PyTorch",
+      "Scikit-learn",
+    ],
+  },
+  {
+    title: "Computer Vision & NLP",
+    skills: ["OpenCV", "YOLO", "OCR", "NLP", "CNN", "RNN", "LSTM"],
+  },
+  {
+    title: "Data Analytics & Visualization",
+    skills: ["Pandas", "NumPy", "Power BI", "Tableau", "Matplotlib"],
+  },
+  {
+    title: "Development & Tools",
+    skills: ["Flask", "Git", "GitHub", "REST APIs", "Streamlit", "Gradio"],
+  },
+];
+
 const pillBase =
-  "inline-flex items-center gap-1 rounded-full bg-white px-2 py-2 text-sm font-medium text-black transition hover:text-white hover:bg-[#045B96] dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200";
-const iconPill =
-  "inline-flex items-center gap-1 rounded-full bg-slate-900 px-2 py-2 text-sm font-medium text-white transition hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200";
+  "inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-[#045B96] hover:text-[#045B96] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-400 dark:hover:text-blue-300";
+
+const sectionCard =
+  "scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 dark:border-slate-800 dark:bg-slate-950";
+
+function SectionHeading({
+  icon: Icon,
+  title,
+}: {
+  icon: React.ElementType;
+  title: string;
+}) {
+  return (
+    <div className="mb-6 flex items-center gap-3">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#045B96] dark:bg-blue-950/50 dark:text-blue-300">
+        <Icon size={19} />
+      </div>
+
+      <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
+        {title}
+      </h2>
+    </div>
+  );
+}
+
+function SocialLinks() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <a
+        href={githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={pillBase}
+        aria-label="GitHub profile"
+      >
+        <GithubIcon />
+        GitHub
+        <ArrowUpRight size={14} />
+      </a>
+
+      <a
+        href={linkedinUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={pillBase}
+        aria-label="LinkedIn profile"
+      >
+        <LinkedinIcon />
+        LinkedIn
+        <ArrowUpRight size={14} />
+      </a>
+
+      <a
+        href={xUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={pillBase}
+        aria-label="X profile"
+      >
+        <XIcon />
+        X
+        <ArrowUpRight size={14} />
+      </a>
+    </div>
+  );
+}
+
+function GithubIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="17"
+      height="17"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.92.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.51.4.35.75 1.03.75 2.08V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z" />
+    </svg>
+  );
+}
+
+function LinkedinIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="17"
+      height="17"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.6H4.98V9.1h2.95v9.5ZM6.45 7.8a1.71 1.71 0 1 1 .02-3.42 1.71 1.71 0 0 1-.02 3.42ZM19 18.6h-2.95v-4.62c0-1.1-.02-2.52-1.54-2.52-1.55 0-1.79 1.2-1.79 2.44v4.7H9.77V9.1h2.83v1.3h.04c.39-.74 1.36-1.52 2.8-1.52 3 0 3.56 1.97 3.56 4.53v5.19Z" />
+    </svg>
+  );
+}
+
+function XIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.4L5.58 22H2.45l7.25-8.28L1.8 2h6.4l4.43 6.76L18.9 2Zm-1.1 18h1.73L7.27 3.88H5.42L17.8 20Z" />
+    </svg>
+  );
+}
 
 export default function AboutPage() {
-  const [formState, setFormState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-
-  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  }
-
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setFormState("sending");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      if (!res.ok) throw new Error("Failed");
-      setFormState("sent");
-      setFormData({ name: "", email: "", message: "" });
-    } catch {
-      setFormState("error");
-    }
-  }
-
   return (
-    <main className="min-h-screen px-4 pt-8 pb-20 sm:px-6 sm:pt-10">
-      <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[300px_minmax(0,1fr)]">
-
-        {/*  LEFT SIDE  */}
+    <main className="min-h-screen bg-white px-4 pb-20 pt-8 text-slate-800 dark:bg-slate-950 dark:text-slate-200 sm:px-6 lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-10">
+        {/* Sidebar — profile image position preserved */}
         <aside className="hidden h-[calc(100vh-6rem)] lg:sticky lg:top-24 lg:block">
           <div className="flex flex-col items-center">
             <motion.div
-              initial={{ opacity: 0, x: -35, scale: 0.94 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              transition={{ duration: 0.65, ease: "easeOut" }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
               className="group relative"
             >
-              <div className="absolute -inset-5 -z-10 rounded-full bg-slate-300/30 blur-2xl transition group-hover:bg-slate-400/40 dark:bg-white/10 dark:group-hover:bg-white/15" />
-              <div className="h-[280px] w-[280px] overflow-hidden rounded-full border-2 border-white shadow-[0_0_30px_rgba(255,255,255,0.6)] dark:border-white/20 dark:shadow-[0_0_35px_rgba(148,163,184,0.18)]">
+              <div className="absolute -inset-5 rounded-full bg-blue-100/60 blur-2xl transition duration-500 group-hover:bg-blue-200/70 dark:bg-blue-950/40 dark:group-hover:bg-blue-900/50" />
+
+              <div className="relative h-[280px] w-[280px] overflow-hidden rounded-full border border-slate-200 bg-slate-100 shadow-sm dark:border-slate-700 dark:bg-slate-900">
                 <Image
                   src="/profile.png"
-                  alt="Bobby profile"
+                  alt="Bobby Balyan"
                   width={300}
                   height={300}
-                  className="h-full w-full translate-y-2 scale-105 rounded-full object-cover object-top transition-transform duration-300 group-hover:scale-110"
                   priority
+                  className="h-full w-full translate-y-2 scale-105 rounded-full object-cover object-top transition-transform duration-300 group-hover:scale-110"
                 />
               </div>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.55, delay: 0.15 }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
               className="mt-1 text-center"
             >
-              <h2 className="text-xl font-semibold text-[#2d6f9f] dark:text-slate-100">
+              <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                 Bobby Balyan
-              </h2>
-              <p className="mt-0.2 text-sm font-semibold leading-6 text-[#045c97] dark:text-slate-300">
+              </h1>
+
+              <p className="mt-1 text-sm font-medium text-slate-600 dark:text-slate-300">
                 AI/ML Engineer · Data Analyst
               </p>
-              <div className="mt-0.2 flex items-center justify-center gap-1.5 text-sm font-semibold text-slate-700 dark:text-slate-400">
+
+              <div className="mt-2 flex items-center justify-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
+                <MapPin size={14} />
                 Rajasthan, India
               </div>
+
+              {/* Resume button directly below profile details */}
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center justify-center gap-2 rounded-md bg-red-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
+              >
+                <FileText size={16} />
+                View Resume
+                <ArrowUpRight size={14} />
+              </a>
             </motion.div>
 
             <motion.nav
-              initial={{ opacity: 0, x: -25 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.55, delay: 0.25 }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
               className="mt-8 hidden w-full lg:block"
+              aria-label="About page navigation"
             >
-              <ul className="space-y-3">
-                {sideLinks.map((item) => (
-                  <li key={item.href}>
+              <div className="space-y-1">
+                {navigation.map((item) => {
+                  const Icon = item.icon;
+
+                  return (
                     <a
+                      key={item.href}
                       href={item.href}
-                      className="block rounded-full bg-white px-4 py-2 text-sm font-medium text-black shadow-[0_6px_18px_rgba(0,0,0,0.08)] transition-all duration-300 hover:translate-x-1 hover:shadow-[0_10px_24px_rgba(0,0,0,0.12)] dark:border dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200 dark:shadow-none dark:backdrop-blur-xl dark:hover:bg-white/[0.1]"
+                      className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-[#045B96] dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-blue-300"
                     >
+                      <Icon size={17} />
                       {item.label}
                     </a>
-                  </li>
-                ))}
-              </ul>
+                  );
+                })}
+              </div>
             </motion.nav>
           </div>
         </aside>
 
-        {/*  RIGHT SIDE  */}
-        <motion.section
-          initial={{ opacity: 0, x: 35 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.65, ease: "easeOut" }}
-          className="min-w-0 pr-2 lg:h-[calc(100vh-6rem)] lg:overflow-y-auto"
-        >
+        {/* Main content */}
+        <div className="min-w-0 space-y-6">
+          {/* Mobile profile */}
+          <div className="flex items-center gap-4 lg:hidden">
+            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border border-slate-200 dark:border-slate-700">
+              <Image
+                src="/profile.png"
+                alt="Bobby Balyan"
+                width={100}
+                height={100}
+                priority
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
 
-          {/*  INTRODUCTION  */}
-          <section id="introduction" className="scroll-mt-28">
-            <p className="text-2xl font-semibold text-[#2d6f9f] dark:text-slate-100">
-              About Me
-            </p>
-            <div className="mt-3 rounded-[20px] border border-white/70 bg-[#e9eef1]/80 p-7 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]">
-            <div className="space-y-3 text-[4rem] font-semibold leading-7 text-black dark:text-white">
-  </div>
-              <p>
-                I'm Bobby, computer science student working across machine
-                learning and full stack development, with a strong interest in
-                pattern recognition and practical AI applications.
+            <div className="min-w-0">
+              <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+                Bobby Balyan
+              </h1>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                AI/ML Engineer · Data Analyst
               </p>
-              <p>
-                I enjoy building AI and machine learning projects that solve
-                real-world problems. What interests me most is understanding how
-                systems learn from data, recognize meaningful patterns, and turn
-                that into something useful for people.
+              <p className="mt-1 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+                <MapPin size={12} />
+                Rajasthan, India
               </p>
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-2 rounded-md bg-red-700 px-3 py-2 text-xs font-semibold text-white transition hover:bg-red-800"
+              >
+                <FileText size={14} />
+                View Resume
+              </a>
+            </div>
+          </div>
+
+          {/* Mobile navigation */}
+          <nav
+            className="flex gap-2 overflow-x-auto pb-1 lg:hidden"
+            aria-label="Mobile page navigation"
+          >
+            {navigation.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="shrink-0 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-[#045B96] hover:text-[#045B96] dark:border-slate-800 dark:text-slate-300"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Introduction */}
+          <motion.section
+            id="introduction"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className={`${sectionCard} bg-slate-100 dark:bg-slate-900`}
+          >
+            <SectionHeading icon={UserRound} title="Introduction" />
+
+            <div className="space-y-4 text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-base">
               <p>
-                I also like working across the full stack, from designing clean
-                interfaces to building backend systems and APIs that make
-                applications smarter and more useful.
+                I’m Bobby Balyan, a Computer Science engineering student
+                specializing in Artificial Intelligence and Machine Learning.
+                I enjoy building practical systems that combine AI, software
+                development, and data-driven problem-solving.
+              </p>
+
+              <p>
+                My interests include machine learning, computer vision,
+                retrieval-augmented generation, and data analytics. I like
+                taking an idea from experimentation to a working application
+                that people can actually use.
+              </p>
+
+              <p>
+                I’m continuously improving my technical skills by building
+                projects, exploring new tools, and learning how real-world
+                systems are designed and deployed.
               </p>
             </div>
 
-            {/*  Intro pills — same style as contact  */}
-            <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              <a href="#contact" className={pillBase}>
-                <Mail className="h-4 w-4" />
-                Contact Details
+            <div className="mt-6 flex flex-wrap gap-2">
+              <a href={`mailto:${email}`} className={pillBase}>
+                <Mail size={16} />
+                Email
+                <ArrowUpRight size={14} />
               </a>
+
               <a
-                href="https://drive.google.com/file/d/1iuchjVYGo4SUW6IYGZjfwdq1OkZIIA6k/view?usp=sharing"
+                href={resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={pillBase}
               >
-                <FileText className="h-4 w-4" />
+                <FileText size={16} />
                 Resume
+                <ArrowUpRight size={14} />
               </a>
-              <a
-                href="https://github.com/aimlwithbobbybalyan"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={iconPill}
-              >
-                <GithubIcon className="h-4 w-4" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/bobby-balyan-9b1b1127a"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={iconPill}
-              >
-                <LinkedinIcon className="h-4 w-4" />
-              </a>
-              <a
-                href="https://x.com/_bobbybalyan"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={iconPill}
-              >
-                <XIcon className="h-4 w-4" />
-              </a>
+
+              <SocialLinks />
             </div>
-          </section>
+          </motion.section>
 
-{/* EXPERIENCE */}
-<section id="experience" className="mt-3 scroll-mt-28">
-  <h2 className="text-2xl font-semibold text-[#2d6f9f] dark:text-slate-100">
-    Projects &amp; Experience
-  </h2>
+          {/* Experience */}
+          <motion.section
+            id="experience"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.45 }}
+            className={`${sectionCard} bg-slate-100 dark:bg-slate-900`}
+          >
+            <SectionHeading
+              icon={BriefcaseBusiness}
+              title="Project & Experience"
+            />
 
-  {/* IBM SkillsBuild */}
-  <div className="mt-3 rounded-[20px] border border-white/70 bg-[#e9eef1]/80 p-7 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]">
-    <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-      Data Analytics with AI Intern · IBM SkillsBuild
-    </h3>
-    <p className="text-sm text-muted-foreground dark:text-slate-400">
-      AICTE · BharatCares · Virtual · Aug 2026 — Sep 2026
-    </p>
+            <div className="space-y-7">
+              {experiences.map((experience, index) => (
+                <div
+                  key={experience.company}
+                  className={
+                    index !== experiences.length - 1
+                      ? "border-b border-slate-100 pb-7 dark:border-slate-800"
+                      : ""
+                  }
+                >
+                  <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                    <div>
+                      <h3 className="font-semibold text-slate-900 dark:text-white">
+                        {experience.role}
+                      </h3>
+                      <p className="mt-1 text-sm font-medium text-[#045B96] dark:text-blue-300">
+                        {experience.company}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                        {experience.organization} · {experience.location}
+                      </p>
+                    </div>
 
-    <p className="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-300">
-      Participating in a 6-week industry-focused internship covering Data
-      Analytics, Predictive Analytics, Machine Learning, AI tools, and
-      data-driven problem solving through IBM SkillsBuild.
-    </p>
+                    <span className="w-fit shrink-0 rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-slate-900 dark:text-slate-300">
+                      {experience.period}
+                    </span>
+                  </div>
 
-    <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
-      <li>
-        Worked with data cleaning, data wrangling, preprocessing, and
-        exploratory data analysis (EDA).
-      </li>
-      <li>
-        Applied predictive analytics and supervised learning concepts including
-        regression, classification, and decision trees.
-      </li>
-      <li>
-        Built a Customer Churn Analysis project by analyzing customer,
-        subscription, support, escalation, and satisfaction data to identify
-        patterns associated with customer churn.
-      </li>
-      <li>
-        Analyzed cancellation drivers including competitor switching, pricing
-        sensitivity, and content dissatisfaction to generate data-driven
-        business insights.
-      </li>
-      <li>
-        Worked with data visualization and AI-driven insights as part of the
-        project-based internship curriculum.
-      </li>
-    </ul>
+                  <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                    {experience.description}
+                  </p>
 
-    <div className="mt-4 flex flex-wrap gap-2">
-      {[
-        "Python",
-        "Data Analytics",
-        "EDA",
-        "Machine Learning",
-        "Predictive Analytics",
-        "Data Visualization",
-        "Customer Churn",
-        "AI"
-      ].map((tag) => (
-        <span
-          key={tag}
-          className="rounded-full border border-slate-300 bg-white/40 px-2 py-1 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300"
-        >
-          {tag}
-        </span>
-      ))}
-    </div>
-  </div>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {experience.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-300"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
 
-  {/* Pantech Prolabs */}
-  <div className="mt-4 rounded-[20px] border border-white/70 bg-[#e9eef1]/80 p-7 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]">
-    <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-      AI/ML Intern · Pantech Prolabs India
-    </h3>
-    <p className="text-sm text-muted-foreground dark:text-slate-400">
-      Remote · Jun 2025 — Sep 2025
-    </p>
-
-    <p className="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-300">
-      Completed a hands-on 3-month AI/ML internship focused on Machine
-      Learning, Deep Learning, Computer Vision, Data Science, and Data
-      Analytics.
-    </p>
-
-    <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
-      <li>
-        Worked on 30+ practical AI/ML projects using Python, SQL, MongoDB,
-        TensorFlow, PyTorch, OpenCV, and YOLO.
-      </li>
-      <li>
-        Implemented supervised and unsupervised learning, CNNs, RNNs, LSTMs,
-        NLP, OCR, statistics, and data analytics techniques.
-      </li>
-      <li>
-        Developed solutions including disease detection, house and stock price
-        prediction, customer segmentation, recommendation systems, and
-        face-recognition attendance.
-      </li>
-      <li>
-        Built chatbot and computer vision applications using Dialogflow and
-        modern AI development tools.
-      </li>
-    </ul>
-
-    <div className="mt-4 flex flex-wrap gap-2">
-      {[
-        "Python",
-        "Machine Learning",
-        "Deep Learning",
-        "TensorFlow",
-        "PyTorch",
-        "OpenCV",
-        "YOLO",
-        "SQL",
-        "NLP"
-      ].map((tag) => (
-        <span
-          key={tag}
-          className="rounded-full border border-slate-300 bg-white/40 px-2 py-1 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300"
-        >
-          {tag}
-        </span>
-      ))}
-    </div>
-  </div>
-
-  {/* Newus.ai */}
-  <div className="mt-4 rounded-[20px] border border-white/70 bg-[#e9eef1]/80 p-7 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]">
-    <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-      Machine Learning Trainee · Newus.ai
-    </h3>
-    <p className="text-sm text-muted-foreground dark:text-slate-400">
-      On-Site · Jul 2025 — Aug 2025
-    </p>
-
-    <p className="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-300">
-      Completed a 45-day practical training program focused on Machine Learning
-      and Deep Learning fundamentals using Python.
-    </p>
-
-    <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
-      <li>
-        Worked with NumPy, Pandas, Matplotlib, and Scikit-learn for data
-        analysis and machine learning.
-      </li>
-      <li>
-        Applied data preprocessing, supervised and unsupervised learning, model
-        training, evaluation, and visualization.
-      </li>
-    </ul>
-
-    <div className="mt-4 flex flex-wrap gap-2">
-      {[
-        "Python",
-        "NumPy",
-        "Pandas",
-        "Scikit-learn",
-        "Matplotlib",
-        "Machine Learning",
-        "Deep Learning"
-      ].map((tag) => (
-        <span
-          key={tag}
-          className="rounded-full border border-slate-300 bg-white/40 px-2 py-1 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300"
-        >
-          {tag}
-        </span>
-      ))}
-    </div>
-  </div>
-
-  {/* Project Experience */}
-  <div className="mt-4 rounded-[20px] border border-white/70 bg-[#e9eef1]/80 p-7 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]">
-    <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-      AI/ML Engineer · Project Experience
-    </h3>
-    <p className="text-sm text-muted-foreground dark:text-slate-400">
-      Personal &amp; Academic Projects · 2024 — Present
-    </p>
-
-    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
-      <li>
-        Built an offline RAG-based AI document study assistant using LangChain,
-        ChromaDB, BM25, Ollama, and Llama 3.2.
-      </li>
-      <li>
-        Optimized retrieval, caching, context size, and background processing,
-        reducing response time from 8+ minutes to approximately 5–7 seconds on
-        an 8GB RAM CPU-only system.
-      </li>
-      <li>
-        Developed a real-time pothole detection system using YOLOv8, Python,
-        OpenCV, and Gradio for image, video, and webcam-based detection.
-      </li>
-    </ul>
-
-    <div className="mt-4 flex flex-wrap gap-2">
-      {[
-        "Python",
-        "RAG",
-        "LangChain",
-        "ChromaDB",
-        "Ollama",
-        "YOLOv8",
-        "OpenCV",
-        "Gradio"
-      ].map((tag) => (
-        <span
-          key={tag}
-          className="rounded-full border border-slate-300 bg-white/40 px-2 py-1 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300"
-        >
-          {tag}
-        </span>
-      ))}
-    </div>
-  </div>
-</section>
-          {/*  EDUCATION  */}
-          <section id="education" className="mt-1 scroll-mt-28">
-            <h2 className="text-2xl font-semibold text-[#2d6f9f] dark:text-slate-100">
-              Education
-            </h2>
-
-            <div className="mt-3 rounded-[20px] border border-white/70 bg-[#e9eef1]/80 p-7 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]">
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                Bachelor of Technology (B.Tech) in Computer Science and Engineering
+            <div className="mt-8 border-t border-slate-100 pt-6 dark:border-slate-800">
+              <h3 className="mb-4 font-semibold text-slate-900 dark:text-white">
+                Selected Projects
               </h3>
-              <p className="mt-1 text-sm text-muted-foreground dark:text-slate-400">
-                Specialization in Artificial Intelligence and Machine Learning
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground dark:text-slate-400">
-                CT Group of Institutions, Jalandhar, Punjab
-              </p>
-              <p className="text-sm text-muted-foreground dark:text-slate-400">
-                Affiliated to I.K. Gujral Punjab Technical University (IKGPTU)
-              </p>
-              <p className="text-sm text-muted-foreground dark:text-slate-400">Expected 2027</p>
-            </div>
-          </section>
-          {/*  SKILLS  */}
-          <section id="skills" className="mt-1 scroll-mt-28">
-            <h2 className="text-2xl font-semibold text-[#2d6f9f] dark:text-slate-100">
-              Technical Skills
-            </h2>
 
-            <div className="mt-3 rounded-[20px] border border-white/70 bg-[#e9eef1]/80 p-7 backdrop-blur-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-[#e4ebee]/90 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-white/[0.055] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.085] dark:hover:shadow-[0_12px_35px_rgba(15,23,42,0.45)]">
-              <div className="space-y-4 text-sm leading-6 text-slate-700 dark:text-slate-300">
-                <p>
-                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Programming Languages: </span>
-                  Java, Python, C, C++, Kotlin, BASH Scripting, SQL, HTML, CSS,
-                  JavaScript, PHP (Basics), MATLAB, R, Linux Scripting
-                </p>
-                <p>
-                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Artificial Intelligence &amp; Machine Learning: </span>
-                  NumPy, Pandas, Matplotlib, Seaborn, TensorFlow, Scikit-learn, Computer Vision
-                </p>
-                <p>
-                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Data Structures &amp; Algorithms: </span>
-                  Competitive Programming, Optimized Algorithm Design
-                </p>
-                <p>
-                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Cloud &amp; DevOps: </span>
-                  AWS (Basics), Firebase, Streamlit
-                </p>
-                <p>
-                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Version Control &amp; Collaboration: </span>
-                  Git, GitHub
-                </p>
-                <p>
-                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Mathematical &amp; Computational Skills: </span>
-                  Linear Algebra, Probability &amp; Statistics, Calculus,
-                  Discrete Mathematics, Differential Equations, Complex Mathematics
-                </p>
-                <p>
-                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Software Architecture &amp; Design: </span>
-                  OOP, System Design, API Integration
-                </p>
-                <p>
-                  <span className="font-semibold text-[#2d6f9f] dark:text-slate-100">Cybersecurity &amp; Authentication: </span>
-                  Secure Data Handling, Encryption Basics
-                </p>
-                <p className="pt-2 text-slate-500 dark:text-slate-400">
-                  Problem-Solving &amp; Analytical Thinking · Leadership &amp; Teamwork ·
-                  Communication &amp; Public Speaking · Time Management &amp; Multitasking ·
-                  Creativity &amp; Innovation · Attention to Detail
-                </p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {projects.map((project) => (
+                  <article
+                    key={project.title}
+                    className="flex h-full flex-col rounded-xl border border-slate-200 p-4 transition hover:border-blue-300 dark:border-slate-800 dark:hover:border-blue-900"
+                  >
+                    <h4 className="text-sm font-semibold leading-6 text-slate-900 dark:text-white">
+                      {project.title}
+                    </h4>
+
+                    <p className="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                      {project.description}
+                    </p>
+
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {project.stack.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded bg-slate-100 px-2 py-1 text-[11px] text-slate-600 dark:bg-slate-900 dark:text-slate-300"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-[#045B96] hover:underline dark:text-blue-300"
+                    >
+                      View project
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </article>
+                ))}
               </div>
             </div>
-          </section>
+          </motion.section>
 
-          {/*  CONTACT  */}
-          <section id="contact" className="mt-1 scroll-mt-28 pb-8">
-            <div className="mt-2 rounded-[20px] border border-[#00e1ff]/40 bg-[#DAF1FB]/100 p-7 backdrop-blur-xl shadow-[0_10px_40px_rgba(56,123,173,0.10)] dark:border-white/10 dark:bg-[#0f1f2e]/80">
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
-                Let's build something
-              </h2>
-              <p className="mt-2 max-w-sm text-sm leading-6 text-black dark:text-slate-400">
-                The fastest way to reach me is email, I read everything.
-                <br />
-                Otherwise GitHub, LinkedIn, or X all work.
-              </p>
+          {/* Education */}
+          <motion.section
+            id="education"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.45 }}
+            className={`${sectionCard} bg-slate-100 dark:bg-slate-900`}
+          >
+            <SectionHeading icon={GraduationCap} title="Education" />
 
-              {/*  Contact pills — exact match to user's code  */}
-              <div className="mt-5 flex flex-wrap items-center gap-1.5">
-                <a href="mailto:bobbybalyanaiml@gmail.com" className={pillBase}>
-                  <Mail className="h-4 w-4" />
-                  bobbybalyanaiml@gmail.com
-                </a>
-                <a
-                  href="https://drive.google.com/file/d/1iuchjVYGo4SUW6IYGZjfwdq1OkZIIA6k/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={pillBase}
-                >
-                  <FileText className="h-4 w-4" />
-                  Resume
-                </a>
-                <a
-                  href="https://github.com/aimlwithbobbybalyan"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={iconPill}
-                >
-                  <GithubIcon className="h-4 w-4" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/bobby-balyan-9b1b1127a"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={iconPill}
-                >
-                  <LinkedinIcon className="h-4 w-4" />
-                </a>
-                <a
-                  href="https://x.com/_bobbybalyan"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={iconPill}
-                >
-                  <XIcon className="h-4 w-4" />
-                </a>
-              </div>
+            <div className="space-y-5">
+              {education.map((item) => (
+                <div key={item.degree}>
+                  <h3 className="font-semibold leading-6 text-slate-900 dark:text-white">
+                    {item.degree}
+                  </h3>
+
+                  <p className="mt-1 text-sm text-[#045B96] dark:text-blue-300">
+                    {item.specialization}
+                  </p>
+
+                  <p className="mt-3 text-sm text-slate-700 dark:text-slate-200">
+                    {item.institution}
+                  </p>
+
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    {item.affiliation}
+                  </p>
+
+                  <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                    {item.period}
+                  </p>
+                </div>
+              ))}
             </div>
-          </section>
+          </motion.section>
 
-        </motion.section>
+          {/* Technical Skills */}
+          <motion.section
+            id="skills"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.45 }}
+            className={`${sectionCard} bg-slate-100 dark:bg-slate-900`}
+          >
+            <SectionHeading icon={Code2} title="Technical Skills" />
+
+            <div className="space-y-5">
+              {skillGroups.map((group) => (
+                <div key={group.title}>
+                  <h3 className="mb-3 text-sm font-semibold text-slate-800 dark:text-slate-200">
+                    {group.title}
+                  </h3>
+
+                  <div className="flex flex-wrap gap-2">
+                    {group.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+
+          {/* Contact */}
+          <motion.section
+            id="contact"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.45 }}
+            className={`${sectionCard} bg-slate-100 dark:bg-slate-900`}
+          >
+            <SectionHeading icon={Mail} title="Contact Details" />
+
+            <p className="mb-5 text-sm leading-6 text-slate-600 dark:text-slate-300">
+              Have a project idea, collaboration opportunity, or a question?
+              Feel free to reach out.
+            </p>
+
+            <div className="flex flex-wrap gap-2">
+              <a href={`mailto:${email}`} className={pillBase}>
+                <Mail size={16} />
+                Email
+                <ArrowUpRight size={14} />
+              </a>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={pillBase}
+              >
+                <MessageCircle size={16} />
+                WhatsApp
+                <ArrowUpRight size={14} />
+              </a>
+
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={pillBase}
+              >
+                <FileText size={16} />
+                View Resume
+                <ArrowUpRight size={14} />
+              </a>
+
+              <SocialLinks />
+            </div>
+
+            <div className="mt-6 rounded-xl bg-slate-50 p-4 dark:bg-slate-900">
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                Email address
+              </p>
+              <a
+                href={`mailto:${email}`}
+                className="mt-1 inline-block break-all text-sm font-medium text-slate-800 hover:text-[#045B96] dark:text-slate-200 dark:hover:text-blue-300"
+              >
+                {email}
+              </a>
+            </div>
+          </motion.section>
+
+          <footer className="pb-4 pt-2 text-center text-xs text-slate-400 dark:text-slate-500">
+            <p>Designed and built by Bobby Balyan.</p>
+          </footer>
+        </div>
       </div>
     </main>
   );
