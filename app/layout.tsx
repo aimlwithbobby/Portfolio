@@ -7,9 +7,9 @@ import { Footer } from "@/components/footer";
 import { LocationClock } from "@/components/location-clock";
 
 export const metadata: Metadata = {
-  title: "Bobby - AIML Engineer",
+  title: "Bobby Balyan",
   description:
-    "Premium portfolio of Bobby, an AI Engineer, Full Stack Developer, and CS student building practical AI tools and modern web applications.",
+    "Premium portfolio of Bobby Balyan , an AI Engineer, Full Stack Developer, and CS student building practical AI tools and modern web applications.",
 };
 
 export default function RootLayout({
@@ -37,7 +37,7 @@ export default function RootLayout({
               className="fixed inset-0 -z-10 dark:hidden backdrop-blur-[6px]"
               style={{
                 background:
-                  "radial-gradient(ellipse 75% 55% at 0% 0%, #ffffff 10%, transparent 60%), radial-gradient(ellipse 60% 50% at 100% 10%, #ffffff 10%, transparent 55%), radial-gradient(ellipse 70% 60% at 50% 20%, #EBEEEF 0%, transparent 60%), linear-gradient(to bottom, transparent 60%, rgba(209, 213, 214, 0.65) 100%), #ffffff",
+                  "radial-gradient(ellipse 75% 55% at 0% 0%, #f7f7f7 10%, transparent 60%), radial-gradient(ellipse 60% 50% at 100% 10%, #f7f7f7 10%, transparent 55%), radial-gradient(ellipse 70% 60% at 50% 20%, #f7f7f7 0%, transparent 60%), linear-gradient(to bottom, transparent 60%, rgba(209, 213, 214, 0.65) 100%), #f7f7f7",
               }}
             />
 

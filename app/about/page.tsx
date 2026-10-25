@@ -1,11 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  BookOpen,
   BriefcaseBusiness,
   Code2,
   FileText,
@@ -21,21 +19,15 @@ const resumeUrl =
 
 const email = "bobbybalyanaiml@gmail.com";
 const githubUrl = "https://github.com/bobby-balyan";
-const linkedinUrl =
-  "https://www.linkedin.com/in/bobbybalyan";
+const linkedinUrl = "https://www.linkedin.com/in/bobbybalyan";
 const xUrl = "https://x.com/_bobbybalyan";
-
-// Replace 91XXXXXXXXXX with your WhatsApp number.
-// Include country code 91, without +, spaces, or dashes.
 const whatsappUrl = "https://wa.me/919256792631";
 
-const navigation = [
-  { label: "Introduction", href: "#introduction", icon: UserRound },
-  { label: "Experience", href: "#experience", icon: BriefcaseBusiness },
-  { label: "Education", href: "#education", icon: GraduationCap },
-  { label: "Technical Skills", href: "#skills", icon: Code2 },
-  { label: "Contact", href: "#contact", icon: Mail },
-];
+const navigation: {
+  label: string;
+  href: string;
+  icon: React.ElementType;
+}[] = [];
 
 const experiences = [
   {
@@ -43,9 +35,9 @@ const experiences = [
     company: "IBM SkillsBuild",
     organization: "AICTE · BharatCares",
     location: "Virtual",
-    period: "Aug 2026 – Sep 2026",
+    period: "Aug – Sep 2026",
     description:
-      "Worked through an industry-focused learning experience covering data analytics and AI, including data preparation, exploratory analysis, and customer churn analysis.",
+      "Industry-focused program covering data analytics and AI, including data preparation, exploratory analysis, and customer churn analysis.",
     tags: ["Data Analytics", "Python", "AI", "Customer Churn"],
   },
   {
@@ -53,9 +45,9 @@ const experiences = [
     company: "Pantech Prolabs India",
     organization: "Pantech.AI",
     location: "Remote",
-    period: "Jun 2025 – Sep 2025",
+    period: "Jun – Sep 2025",
     description:
-      "Completed a three-month internship focused on artificial intelligence, machine learning, deep learning, computer vision, and data science through practical project work.",
+      "Three-month internship covering AI, machine learning, deep learning, computer vision, and data science through practical project work.",
     tags: ["Python", "Machine Learning", "Deep Learning", "Computer Vision"],
   },
   {
@@ -63,9 +55,9 @@ const experiences = [
     company: "Newus.ai",
     organization: "Training Program",
     location: "On-site",
-    period: "Jul 2025 – Aug 2025",
+    period: "Jul – Aug 2025",
     description:
-      "Participated in a practical training program focused on developing AI/ML knowledge and applying technical concepts to project-based tasks.",
+      "Practical training program focused on building AI/ML knowledge and applying it to project-based tasks.",
     tags: ["AI/ML", "Python", "Project-Based Learning"],
   },
 ];
@@ -74,14 +66,14 @@ const projects = [
   {
     title: "LocalRAG — Local AI Knowledge Assistant",
     description:
-      "A locally running retrieval-augmented generation system that searches personal documents and generates answers with relevant citations.",
+      "A locally running RAG system that searches personal documents and answers with citations.",
     stack: ["Python", "Flask", "Ollama", "ChromaDB", "BM25"],
     href: "https://github.com/aimlwithbobbybalyan/Local-RAG-system",
   },
   {
     title: "Real-Time Pothole Detection System",
     description:
-      "A computer vision application using YOLOv8 to detect potholes from images, videos, and webcam input.",
+      "A YOLOv8 computer vision app that detects potholes from images, videos, and webcam input.",
     stack: ["Python", "YOLOv8", "OpenCV", "PyTorch", "Gradio"],
     href: "https://huggingface.co/spaces/bobbybalyanaiml/pothole-detection",
   },
@@ -127,10 +119,13 @@ const skillGroups = [
 ];
 
 const pillBase =
-  "inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-[#045B96] hover:text-[#045B96] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-400 dark:hover:text-blue-300";
+  "inline-flex items-center gap-1.5 border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:border-[#045B96] hover:text-[#045B96] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-400 dark:hover:text-blue-300";
 
-const sectionCard =
-  "scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 dark:border-slate-800 dark:bg-slate-950";
+const card =
+  "scroll-mt-24 border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-950 sm:p-4";
+
+const chip =
+  "border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300";
 
 function SectionHeading({
   icon: Icon,
@@ -140,21 +135,19 @@ function SectionHeading({
   title: string;
 }) {
   return (
-    <div className="mb-6 flex items-center gap-3">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#045B96] dark:bg-blue-950/50 dark:text-blue-300">
-        <Icon size={19} />
-      </div>
-
-      <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
+    <div className="mb-3 flex items-center gap-2">
+      <Icon size={16} className="text-[#045B96] dark:text-blue-300" />
+      <h2 className="text-base font-semibold tracking-tight text-slate-900 dark:text-white">
         {title}
       </h2>
+      <div className="ml-2 h-px flex-1 bg-slate-200 dark:bg-slate-800" />
     </div>
   );
 }
 
 function SocialLinks() {
   return (
-    <div className="flex flex-wrap gap-2">
+    <>
       <a
         href={githubUrl}
         target="_blank"
@@ -164,7 +157,6 @@ function SocialLinks() {
       >
         <GithubIcon />
         GitHub
-        <ArrowUpRight size={14} />
       </a>
 
       <a
@@ -176,7 +168,6 @@ function SocialLinks() {
       >
         <LinkedinIcon />
         LinkedIn
-        <ArrowUpRight size={14} />
       </a>
 
       <a
@@ -186,11 +177,9 @@ function SocialLinks() {
         className={pillBase}
         aria-label="X profile"
       >
-        <XIcon />
-        X
-        <ArrowUpRight size={14} />
+        <XIcon />X
       </a>
-    </div>
+    </>
   );
 }
 
@@ -198,8 +187,8 @@ function GithubIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      width="17"
-      height="17"
+      width="14"
+      height="14"
       fill="currentColor"
       aria-hidden="true"
     >
@@ -212,8 +201,8 @@ function LinkedinIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      width="17"
-      height="17"
+      width="14"
+      height="14"
       fill="currentColor"
       aria-hidden="true"
     >
@@ -226,8 +215,8 @@ function XIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      width="16"
-      height="16"
+      width="13"
+      height="13"
       fill="currentColor"
       aria-hidden="true"
     >
@@ -240,7 +229,7 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen bg-white px-4 pb-20 pt-8 text-slate-800 dark:bg-slate-950 dark:text-slate-200 sm:px-6 lg:px-8">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-10">
-        {/* Sidebar — profile image position preserved */}
+        {/* Sidebar — unchanged */}
         <aside className="hidden h-[calc(100vh-6rem)] lg:sticky lg:top-24 lg:block">
           <div className="flex flex-col items-center">
             <motion.div
@@ -253,7 +242,7 @@ export default function AboutPage() {
 
               <div className="relative h-[280px] w-[280px] overflow-hidden rounded-full border border-slate-200 bg-slate-100 shadow-sm dark:border-slate-700 dark:bg-slate-900">
                 <Image
-                  src="/profile.png"
+                  src="/profile4.png"
                   alt="Bobby Balyan"
                   width={300}
                   height={300}
@@ -282,7 +271,6 @@ export default function AboutPage() {
                 Rajasthan, India
               </div>
 
-              {/* Resume button directly below profile details */}
               <a
                 href={resumeUrl}
                 target="_blank"
@@ -322,8 +310,8 @@ export default function AboutPage() {
           </div>
         </aside>
 
-        {/* Main content */}
-        <div className="min-w-0 space-y-6">
+        {/* Main content — compact, square corners */}
+        <div className="min-w-0 space-y-3">
           {/* Mobile profile */}
           <div className="flex items-center gap-4 lg:hidden">
             <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border border-slate-200 dark:border-slate-700">
@@ -361,36 +349,38 @@ export default function AboutPage() {
           </div>
 
           {/* Mobile navigation */}
-          <nav
-            className="flex gap-2 overflow-x-auto pb-1 lg:hidden"
-            aria-label="Mobile page navigation"
-          >
-            {navigation.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="shrink-0 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-[#045B96] hover:text-[#045B96] dark:border-slate-800 dark:text-slate-300"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
+          {navigation.length > 0 && (
+            <nav
+              className="flex gap-2 overflow-x-auto pb-1 lg:hidden"
+              aria-label="Mobile page navigation"
+            >
+              {navigation.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="shrink-0 border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-[#045B96] hover:text-[#045B96] dark:border-slate-800 dark:text-slate-300"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          )}
 
           {/* Introduction */}
           <motion.section
             id="introduction"
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className={`${sectionCard} bg-slate-100 dark:bg-slate-900`}
+            transition={{ duration: 0.4 }}
+            className={card}
           >
-            <SectionHeading icon={UserRound} title="Introduction" />
+            <SectionHeading icon={UserRound} title="About" />
 
-            <div className="space-y-4 text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-base">
+            <div className="space-y-2.5 text-sm leading-6 text-slate-600 dark:text-slate-300">
               <p>
                 I’m Bobby Balyan, a Computer Science engineering student
-                specializing in Artificial Intelligence and Machine Learning.
-                I enjoy building practical systems that combine AI, software
+                specializing in Artificial Intelligence and Machine Learning. I
+                enjoy building practical systems that combine AI, software
                 development, and data-driven problem-solving.
               </p>
 
@@ -398,21 +388,15 @@ export default function AboutPage() {
                 My interests include machine learning, computer vision,
                 retrieval-augmented generation, and data analytics. I like
                 taking an idea from experimentation to a working application
-                that people can actually use.
-              </p>
-
-              <p>
-                I’m continuously improving my technical skills by building
-                projects, exploring new tools, and learning how real-world
-                systems are designed and deployed.
+                that people can actually use, and I’m continuously improving by
+                building projects and exploring new tools.
               </p>
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               <a href={`mailto:${email}`} className={pillBase}>
-                <Mail size={16} />
+                <Mail size={14} />
                 Email
-                <ArrowUpRight size={14} />
               </a>
 
               <a
@@ -421,9 +405,8 @@ export default function AboutPage() {
                 rel="noopener noreferrer"
                 className={pillBase}
               >
-                <FileText size={16} />
+                <FileText size={14} />
                 Resume
-                <ArrowUpRight size={14} />
               </a>
 
               <SocialLinks />
@@ -433,170 +416,160 @@ export default function AboutPage() {
           {/* Experience */}
           <motion.section
             id="experience"
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.45 }}
-            className={`${sectionCard} bg-slate-100 dark:bg-slate-900`}
+            transition={{ duration: 0.4 }}
+            className={card}
           >
-            <SectionHeading
-              icon={BriefcaseBusiness}
-              title="Project & Experience"
-            />
+            <SectionHeading icon={BriefcaseBusiness} title="Experience" />
 
-            <div className="space-y-7">
-              {experiences.map((experience, index) => (
+            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+              {experiences.map((experience) => (
                 <div
                   key={experience.company}
-                  className={
-                    index !== experiences.length - 1
-                      ? "border-b border-slate-100 pb-7 dark:border-slate-800"
-                      : ""
-                  }
+                  className="grid gap-1 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[110px_minmax(0,1fr)] sm:gap-4"
                 >
-                  <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
-                    <div>
-                      <h3 className="font-semibold text-slate-900 dark:text-white">
-                        {experience.role}
-                      </h3>
-                      <p className="mt-1 text-sm font-medium text-[#045B96] dark:text-blue-300">
-                        {experience.company}
-                      </p>
-                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                        {experience.organization} · {experience.location}
-                      </p>
-                    </div>
-
-                    <span className="w-fit shrink-0 rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-slate-900 dark:text-slate-300">
-                      {experience.period}
-                    </span>
-                  </div>
-
-                  <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                    {experience.description}
+                  <p className="pt-0.5 text-xs font-medium text-[#045B96] dark:text-blue-300">
+                    {experience.period}
                   </p>
 
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {experience.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-300"
-                      >
-                        {tag}
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                      {experience.role}
+                      <span className="font-normal text-slate-500 dark:text-slate-400">
+                        {" "}
+                        · {experience.company}
                       </span>
-                    ))}
+                    </h3>
+
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                      {experience.organization} · {experience.location}
+                    </p>
+
+                    <p className="mt-1 text-[13px] leading-5 text-slate-600 dark:text-slate-300">
+                      {experience.description}
+                    </p>
+
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {experience.tags.map((tag) => (
+                        <span key={tag} className={chip}>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
+          </motion.section>
 
-            <div className="mt-8 border-t border-slate-100 pt-6 dark:border-slate-800">
-              <h3 className="mb-4 font-semibold text-slate-900 dark:text-white">
-                Selected Projects
-              </h3>
+          {/* Projects */}
+          <motion.section
+            id="projects"
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.4 }}
+            className={card}
+          >
+            <SectionHeading icon={Code2} title="Selected Projects" />
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                {projects.map((project) => (
-                  <article
-                    key={project.title}
-                    className="flex h-full flex-col rounded-xl border border-slate-200 p-4 transition hover:border-blue-300 dark:border-slate-800 dark:hover:border-blue-900"
+            <div className="grid gap-3 sm:grid-cols-2">
+              {projects.map((project) => (
+                <article
+                  key={project.title}
+                  className="flex h-full flex-col border border-slate-200 bg-white p-3 transition hover:border-blue-300 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-blue-900"
+                >
+                  <h3 className="text-sm font-semibold leading-5 text-slate-900 dark:text-white">
+                    {project.title}
+                  </h3>
+
+                  <p className="mt-1 flex-1 text-[13px] leading-5 text-slate-600 dark:text-slate-300">
+                    {project.description}
+                  </p>
+
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {project.stack.map((item) => (
+                      <span key={item} className={chip}>
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2.5 inline-flex w-fit items-center gap-1 text-xs font-medium text-[#045B96] hover:underline dark:text-blue-300"
                   >
-                    <h4 className="text-sm font-semibold leading-6 text-slate-900 dark:text-white">
-                      {project.title}
-                    </h4>
-
-                    <p className="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                      {project.description}
-                    </p>
-
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {project.stack.map((item) => (
-                        <span
-                          key={item}
-                          className="rounded bg-slate-100 px-2 py-1 text-[11px] text-slate-600 dark:bg-slate-900 dark:text-slate-300"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-[#045B96] hover:underline dark:text-blue-300"
-                    >
-                      View project
-                      <ArrowUpRight size={14} />
-                    </a>
-                  </article>
-                ))}
-              </div>
+                    View project
+                    <ArrowUpRight size={13} />
+                  </a>
+                </article>
+              ))}
             </div>
           </motion.section>
 
           {/* Education */}
           <motion.section
             id="education"
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.45 }}
-            className={`${sectionCard} bg-slate-100 dark:bg-slate-900`}
+            transition={{ duration: 0.4 }}
+            className={card}
           >
             <SectionHeading icon={GraduationCap} title="Education" />
 
-            <div className="space-y-5">
-              {education.map((item) => (
-                <div key={item.degree}>
-                  <h3 className="font-semibold leading-6 text-slate-900 dark:text-white">
+            {education.map((item) => (
+              <div
+                key={item.degree}
+                className="grid gap-1 sm:grid-cols-[110px_minmax(0,1fr)] sm:gap-4"
+              >
+                <p className="pt-0.5 text-xs font-medium text-[#045B96] dark:text-blue-300">
+                  {item.period}
+                </p>
+
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                     {item.degree}
                   </h3>
-
-                  <p className="mt-1 text-sm text-[#045B96] dark:text-blue-300">
+                  <p className="mt-0.5 text-[13px] text-[#045B96] dark:text-blue-300">
                     {item.specialization}
                   </p>
-
-                  <p className="mt-3 text-sm text-slate-700 dark:text-slate-200">
-                    {item.institution}
-                  </p>
-
-                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    {item.affiliation}
-                  </p>
-
-                  <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                    {item.period}
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    {item.institution} · {item.affiliation}
                   </p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </motion.section>
 
           {/* Technical Skills */}
           <motion.section
             id="skills"
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.45 }}
-            className={`${sectionCard} bg-slate-100 dark:bg-slate-900`}
+            transition={{ duration: 0.4 }}
+            className={card}
           >
             <SectionHeading icon={Code2} title="Technical Skills" />
 
-            <div className="space-y-5">
+            <div className="space-y-2">
               {skillGroups.map((group) => (
-                <div key={group.title}>
-                  <h3 className="mb-3 text-sm font-semibold text-slate-800 dark:text-slate-200">
+                <div
+                  key={group.title}
+                  className="grid gap-1.5 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-4"
+                >
+                  <h3 className="pt-0.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
                     {group.title}
                   </h3>
 
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {group.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
-                      >
+                      <span key={skill} className={chip}>
                         {skill}
                       </span>
                     ))}
@@ -609,24 +582,30 @@ export default function AboutPage() {
           {/* Contact */}
           <motion.section
             id="contact"
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.45 }}
-            className={`${sectionCard} bg-slate-100 dark:bg-slate-900`}
+            transition={{ duration: 0.4 }}
+            className={card}
           >
-            <SectionHeading icon={Mail} title="Contact Details" />
+            <SectionHeading icon={Mail} title="Contact" />
 
-            <p className="mb-5 text-sm leading-6 text-slate-600 dark:text-slate-300">
+            <p className="mb-2.5 text-sm leading-6 text-slate-600 dark:text-slate-300">
               Have a project idea, collaboration opportunity, or a question?
-              Feel free to reach out.
+              Feel free to reach out at{" "}
+              <a
+                href={`mailto:${email}`}
+                className="break-all font-medium text-slate-800 hover:text-[#045B96] dark:text-slate-200 dark:hover:text-blue-300"
+              >
+                {email}
+              </a>
+              .
             </p>
 
             <div className="flex flex-wrap gap-2">
               <a href={`mailto:${email}`} className={pillBase}>
-                <Mail size={16} />
+                <Mail size={14} />
                 Email
-                <ArrowUpRight size={14} />
               </a>
 
               <a
@@ -635,9 +614,8 @@ export default function AboutPage() {
                 rel="noopener noreferrer"
                 className={pillBase}
               >
-                <MessageCircle size={16} />
+                <MessageCircle size={14} />
                 WhatsApp
-                <ArrowUpRight size={14} />
               </a>
 
               <a
@@ -646,30 +624,15 @@ export default function AboutPage() {
                 rel="noopener noreferrer"
                 className={pillBase}
               >
-                <FileText size={16} />
-                View Resume
-                <ArrowUpRight size={14} />
+                <FileText size={14} />
+                Resume
               </a>
 
               <SocialLinks />
             </div>
-
-            <div className="mt-6 rounded-xl bg-slate-50 p-4 dark:bg-slate-900">
-              <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                Email address
-              </p>
-              <a
-                href={`mailto:${email}`}
-                className="mt-1 inline-block break-all text-sm font-medium text-slate-800 hover:text-[#045B96] dark:text-slate-200 dark:hover:text-blue-300"
-              >
-                {email}
-              </a>
-            </div>
           </motion.section>
 
-          <footer className="pb-4 pt-2 text-center text-xs text-slate-400 dark:text-slate-500">
-            <p>Designed and built by Bobby Balyan.</p>
-          </footer>
+
         </div>
       </div>
     </main>

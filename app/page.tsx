@@ -35,36 +35,25 @@ const experience = [
     date: "AUG — SEP 2026",
     title: "Data Analytics with AI Intern",
     place: "IBM SkillsBuild · Virtual",
-    description:
-      "Working on customer churn analysis, predictive analytics, and data-driven insights.",
   },
   {
     date: "JUN — SEP 2025",
     title: "AI/ML Intern",
-    place: "Pantech Prolabs India · Remote",
-    description:
-      "Completed 30+ practical projects across machine learning, deep learning, and computer vision.",
+    place: "Pantech Prolabs India · Remote · Part-time",
+   
   },
   {
     date: "JUL — AUG 2025",
     title: "Machine Learning Trainee",
     place: "Newus.ai · On-site",
-    description:
-      "Practical training in Python, data analysis, and machine learning fundamentals.",
   },
-  {
-    date: "2024 — PRESENT",
-    title: "AI/ML Projects",
-    place: "Personal & Academic",
-    description:
-      "Building RAG assistants, computer vision systems, and practical AI applications.",
-  },
+
   {
     date: "EXPECTED 2027",
-    title: "B.Tech, Computer Science",
-    place: "AI & ML · CT Group of Institutions",
+    title: "B.Tech, Computer Science with specialization in Artificial Intelligence and Machine Learning",
+    place: "CT Group of Institutions, Jalandhar",
     description:
-      "Computer Science and Engineering, affiliated with IKG Punjab Technical University.",
+      "Affiliated with I.K Gujral Punjab Technical University.",
   },
 ];
 
@@ -72,10 +61,6 @@ function ExperienceTimeline() {
   return (
     <section className="min-w-0">
       <SectionTitle title="Experience & Education" />
-
-      <p className="mb-8 max-w-md text-sm leading-6 text-neutral-600 dark:text-neutral-400">
-        My journey across artificial intelligence, data, and software development.
-      </p>
 
       <div className="relative ml-1 border-l border-[#045B96]/40">
         {experience.map((item, index) => (
@@ -135,7 +120,7 @@ export default function HomePage() {
         >
           <SectionTitle title="Latest from Blog" />
 
-          <div className="flex flex-wrap justify-start gap-3.5">
+          <div className="flex flex-wrap justify-center gap-3.5">
             {posts.slice(0, 2).map((post, index) => (
               <BlogCard key={post.slug} post={post} index={index} />
             ))}
@@ -144,9 +129,9 @@ export default function HomePage() {
           <div className="mt-6">
             <Link
               href="/blog"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-neutral-700 transition-colors hover:text-[#045B96] dark:text-neutral-300"
+              className="group inline-flex items-center gap-1.5 justify-center text-sm font-medium text-neutral-700 transition-colors hover:text-[#045B96] dark:text-neutral-300"
             >
-              View all posts
+              View all Archive
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

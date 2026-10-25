@@ -78,9 +78,7 @@ export function About() {
               I used to think I wasn&apos;t particularly good at mathematics.
               Formulas felt like things to memorize, rather than ideas to
               understand.
-            </p>
-
-            <p>
+            
               One day, sitting under a tree, I started connecting
               mathematical concepts to the world around me. Linear algebra
               began to feel different. Vectors and matrices could represent

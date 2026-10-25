@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useMemo, useState } from "react";
@@ -122,7 +121,7 @@ export function ProjectGrid({
                 className={`border px-4 py-2 font-sans text-sm transition-colors ${
                   selected
                     ? "text-white"
-                    : "border-black/15 bg-transparent text-black hover:border-[#045B96] hover:text-[#045B96] dark:border-white/20 dark:text-white"
+                    : "border-black/15 bg-white text-black hover:border-[#045B96] hover:text-[#045B96] dark:border-white/20 dark:bg-neutral-950 dark:text-white"
                 }`}
               >
                 {category}
@@ -132,10 +131,7 @@ export function ProjectGrid({
         </div>
       )}
 
-      <div
-        className="divide-y divide-black/15 dark:divide-white/15"
-        onMouseLeave={hidePreview}
-      >
+      <div className="space-y-4" onMouseLeave={hidePreview}>
         {filteredProjects.map((project, index) => {
           const isMobileOpen = mobileOpenSlug === project.slug;
 
@@ -145,7 +141,7 @@ export function ProjectGrid({
               onMouseMove={(event) =>
                 handleRowMove(event, project.slug)
               }
-              className="group relative"
+              className="group relative border border-black/10 bg-white px-5 transition-colors hover:border-[#045B96]/40 dark:border-white/10 dark:bg-neutral-950 sm:px-7"
             >
               <div className="grid grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-x-3 py-6 sm:grid-cols-[42px_minmax(0,1fr)_minmax(130px,auto)_auto] sm:gap-x-5 sm:py-7">
                 <span className="self-start pt-1.5 font-sans text-sm tabular-nums text-black/50 dark:text-white/50">
@@ -248,7 +244,7 @@ export function ProjectGrid({
       </div>
 
       {filteredProjects.length === 0 && (
-        <div className="py-12 text-center font-sans text-base text-black/60 dark:text-white/60">
+        <div className="border border-black/10 bg-white py-12 text-center font-sans text-base text-black/60 dark:border-white/10 dark:bg-neutral-950 dark:text-white/60">
           No projects found in this category.
         </div>
       )}

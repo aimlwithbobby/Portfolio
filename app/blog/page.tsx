@@ -15,16 +15,11 @@ export default function BlogPage() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="mb-10 flex flex-col items-center text-center"
         >
-          <span className="fx-label">Writing</span>
-
-          <h1
-            className="fx-title mt-3"
-            style={{ fontSize: "clamp(32px, 5vw, 46px)" }}
-          >
-            Blog
+          <header className="mb-10 text-center animate-fade-up">
+          <h1 className="text-4xl font-sans tracking-tight sm:text-5xl">
+            Writing, Research & Blogs
           </h1>
-
-          <div className="mt-5 h-px w-[120px] bg-gradient-to-r from-transparent via-[#3b82f6] to-transparent" />
+        </header>
         </motion.header>
 
         {/* Two-column blog grid */}
@@ -38,17 +33,7 @@ export default function BlogPage() {
           ))}
         </section>
 
-        {/* Footer */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.35 }}
-          className="mt-12 text-center"
-        >
-          <span className="fx-label opacity-60">
-            [ earlier posts ]
-          </span>
-        </motion.div>
+       
       </div>
     </main>
   );
