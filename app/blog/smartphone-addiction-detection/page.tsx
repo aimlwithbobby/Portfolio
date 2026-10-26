@@ -6,9 +6,8 @@ import {
   BookOpen,
   BrainCircuit,
   ChartNoAxesCombined,
-  ChevronRight,
-  Code2,
   Database,
+  ExternalLink,
   FlaskConical,
   Github,
   Microscope,
@@ -26,6 +25,12 @@ const sections = [
   { id: "references", label: "References" },
 ];
 
+const models = [
+  { name: "Logistic Regression", value: 88.82 },
+  { name: "Random Forest", value: 99.39 },
+  { name: "Gradient Boosting", value: 99.48 },
+];
+
 const featureImportance = [
   { name: "Screen-to-Sleep Ratio", value: 0.147 },
   { name: "Stress Level", value: 0.124 },
@@ -37,327 +42,553 @@ const featureImportance = [
   { name: "Weekend Screen Time", value: 0.044 },
 ];
 
+const methodology = [
+  {
+    title: "Dataset preparation",
+    text: "The project describes 50,000 user records containing demographic, occupational, device, and behavioral variables. User_ID is excluded from model inputs.",
+  },
+  {
+    title: "Rule-based label construction",
+    text: "A weighted behavioral score is calculated from predefined thresholds. Records with a total score of five or more receive the Is_Addicted label.",
+  },
+  {
+    title: "Feature engineering",
+    text: "Four additional features are derived: Screen-to-Sleep Ratio, Social Media Ratio, Productivity-Stress Gap, and Total Screen Time.",
+  },
+  {
+    title: "Preprocessing and data split",
+    text: "Categorical inputs are label-encoded. The reported workflow uses an 80/20 stratified train-test split with random_state 42.",
+  },
+  {
+    title: "Model training",
+    text: "Logistic Regression serves as a baseline, alongside Random Forest with 100 trees and Gradient Boosting with 100 estimators.",
+  },
+  {
+    title: "Model interpretation",
+    text: "TreeExplainer is used to calculate SHAP values for a sample of 1,000 test records from the Random Forest model.",
+  },
+];
+
 const references = [
   {
     title: "Development and Validation of a Smartphone Addiction Scale",
-    authors: "Kwon et al. (2013)",
+    authors: "Kwon et al., 2013",
     href: "https://doi.org/10.1371/journal.pone.0056936",
   },
   {
     title: "A Unified Approach to Interpreting Model Predictions",
-    authors: "Lundberg and Lee (2017)",
+    authors: "Lundberg and Lee, 2017",
     href: "https://arxiv.org/abs/1705.07874",
   },
   {
     title: "Random Forests",
-    authors: "Breiman (2001)",
+    authors: "Breiman, 2001",
     href: "https://doi.org/10.1023/A:1010933404324",
   },
   {
     title: "Greedy Function Approximation: A Gradient Boosting Machine",
-    authors: "Friedman (2001)",
+    authors: "Friedman, 2001",
     href: "https://doi.org/10.1214/aos/1013203451",
   },
   {
     title:
       "Increases in Depressive Symptoms and Links to Increased New Media Screen Time",
-    authors: "Twenge et al. (2018)",
+    authors: "Twenge et al., 2018",
     href: "https://doi.org/10.1177/2167702617723376",
   },
 ];
 
+const sourceUrl =
+  "https://github.com/aimlwithbobbybalyan/Digital-Addiction-Detection";
+
+function Eyebrow({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#174EA6] dark:text-blue-400 sm:text-xs">
+      {children}
+    </p>
+  );
+}
+
 function SectionHeading({
   number,
-  eyebrow,
+  label,
   title,
   description,
 }: {
   number: string;
-  eyebrow: string;
+  label: string;
   title: string;
   description?: string;
 }) {
   return (
-    <div className="mb-7">
-      <div className="mb-3 flex flex-wrap items-center gap-3">
-        <span className="font-mono text-sm text-blue-600 dark:text-blue-400">
+    <header className="mb-7 sm:mb-9">
+      <div className="mb-3 flex items-center gap-3">
+        <span className="font-mono text-xs text-[#174EA6] dark:text-blue-400">
           {number}
         </span>
-        <span className="h-px w-8 bg-blue-500/60" />
-        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 sm:text-sm">
-          {eyebrow}
-        </span>
+        <Eyebrow>{label}</Eyebrow>
       </div>
 
-      <h2 className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
+      <h2 className="font-serif text-3xl font-normal leading-tight tracking-tight text-slate-950 dark:text-white sm:text-4xl">
         {title}
       </h2>
 
       {description && (
-        <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-400">
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-400 sm:text-base">
           {description}
         </p>
       )}
-    </div>
+    </header>
   );
 }
 
-function ResearchCard({
-  icon: Icon,
+function FigureCaption({
+  number,
+  children,
+}: {
+  number: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <p className="mt-5 border-t border-slate-200 pt-4 text-xs leading-6 text-slate-500 dark:border-white/10 dark:text-slate-400 sm:text-sm">
+      <span className="mr-2 font-semibold text-slate-800 dark:text-slate-200">
+        Figure {number}.
+      </span>
+      {children}
+    </p>
+  );
+}
+
+function Metric({
   label,
   value,
   detail,
 }: {
-  icon: typeof Database;
   label: string;
   value: string;
   detail: string;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md dark:border-white/10 dark:bg-white/[0.035] sm:p-6">
-      <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-400/10 dark:text-blue-400">
-        <Icon size={20} />
-      </div>
-
-      <p className="text-sm text-slate-500 dark:text-slate-400">{label}</p>
-
-      <p className="mt-1 text-2xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
+    <div className="border-l-2 border-[#174EA6]
+ py-1 pl-4 dark:border-blue-400">
+      <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
+        {label}
+      </p>
+      <p className="mt-1 font-serif text-3xl text-slate-950 dark:text-white sm:text-4xl">
         {value}
       </p>
-
-      <p className="mt-3 text-sm leading-6 text-slate-500 dark:text-slate-400">
+      <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
         {detail}
       </p>
     </div>
   );
 }
 
+function AccuracyChart() {
+  const chartWidth = 620;
+  const chartHeight = 245;
+  const left = 175;
+  const right = 52;
+  const usableWidth = chartWidth - left - right;
+
+  return (
+    <div>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold text-slate-900 dark:text-white">
+            Classification accuracy
+          </p>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            Reported test-set results
+          </p>
+        </div>
+
+        <span className="border border-blue-700/30 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-blue-800 dark:border-blue-400/30 dark:text-blue-300">
+          Scale: 0–100%
+        </span>
+      </div>
+
+      <div className="w-full">
+        <svg
+          viewBox={`0 0 ${chartWidth} ${chartHeight}`}
+          role="img"
+          aria-label="Horizontal bar chart comparing reported accuracy: Logistic Regression 88.82 percent, Random Forest 99.39 percent, Gradient Boosting 99.48 percent."
+          className="h-auto w-full overflow-visible"
+        >
+          {[0, 25, 50, 75, 100].map((tick) => {
+            const x = left + (tick / 100) * usableWidth;
+
+            return (
+              <g key={tick}>
+                <line
+                  x1={x}
+                  y1="26"
+                  x2={x}
+                  y2="195"
+                  stroke="currentColor"
+                  strokeOpacity="0.12"
+                  strokeDasharray="3 5"
+                />
+                <text
+                  x={x}
+                  y="218"
+                  textAnchor="middle"
+                  fontSize="11"
+                  fill="currentColor"
+                  opacity="0.65"
+                >
+                  {tick}
+                </text>
+              </g>
+            );
+          })}
+
+          {models.map((model, index) => {
+            const y = 43 + index * 55;
+            const width = (model.value / 100) * usableWidth;
+
+            return (
+              <g key={model.name}>
+                <text
+                  x={left - 12}
+                  y={y + 16}
+                  textAnchor="end"
+                  fontSize="12"
+                  fill="currentColor"
+                >
+                  {model.name}
+                </text>
+
+                <rect
+                  x={left}
+                  y={y}
+                  width={usableWidth}
+                  height="21"
+                  fill="currentColor"
+                  opacity="0.055"
+                />
+
+                <rect
+                  x={left}
+                  y={y}
+                  width={width}
+                  height="21"
+                  fill="#059669"
+                  opacity={index === 0 ? 0.55 : 0.92}
+                />
+
+                <text
+                  x={Math.min(left + width + 8, chartWidth - 2)}
+                  y={y + 15}
+                  fontSize="11"
+                  textAnchor={
+                    left + width + 42 > chartWidth ? "end" : "start"
+                  }
+                  fill="currentColor"
+                  fontWeight="600"
+                >
+                  {model.value.toFixed(2)}%
+                </text>
+              </g>
+            );
+          })}
+
+          <text
+            x={left + usableWidth / 2}
+            y="241"
+            textAnchor="middle"
+            fontSize="10"
+            fill="currentColor"
+            opacity="0.6"
+          >
+            Accuracy in percent
+          </text>
+        </svg>
+      </div>
+
+      <FigureCaption number="1">
+        Comparison of the three classifiers using the accuracy figures reported
+        in the project. High accuracy should be interpreted in light of the
+        rule-generated target labels and does not establish clinical validity.
+      </FigureCaption>
+    </div>
+  );
+}
+
+function FeatureChart() {
+  const maxValue = Math.max(...featureImportance.map((item) => item.value));
+
+  return (
+    <div>
+      <div className="mb-6">
+        <p className="text-sm font-semibold text-slate-900 dark:text-white">
+          Global feature importance
+        </p>
+        <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+          Mean absolute SHAP values for the reported Random Forest analysis
+        </p>
+      </div>
+
+      <div className="space-y-5">
+        {featureImportance.map((feature, index) => (
+          <div key={feature.name}>
+            <div className="mb-2 flex items-start justify-between gap-4">
+              <div className="flex min-w-0 items-start gap-3">
+                <span className="pt-0.5 font-mono text-[10px] text-slate-400">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="text-xs leading-5 text-slate-700 dark:text-slate-300 sm:text-sm">
+                  {feature.name}
+                </span>
+              </div>
+
+              <span className="shrink-0 font-mono text-xs tabular-nums text-slate-600 dark:text-slate-300">
+                {feature.value.toFixed(3)}
+              </span>
+            </div>
+
+            <div className="ml-7 h-2 w-[calc(100%-1.75rem)] bg-slate-100 dark:bg-white/[0.07]">
+              <div
+                className="h-full bg-[#2563EB]
+ dark:bg-blue-400"
+                style={{
+                  width: `${(feature.value / maxValue) * 100}%`,
+                  opacity: Math.max(0.55, 1 - index * 0.045),
+                }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <FigureCaption number="2">
+        Feature importance values transcribed from the reported analysis and
+        scaled visually against the largest listed value. These values describe
+        model attribution, not causal effects.
+      </FigureCaption>
+    </div>
+  );
+}
+
 export default function SmartphoneAddictionResearchPage() {
   return (
-    <main className="min-h-screen bg-[#fafbfc] text-slate-800 dark:bg-[#080b10] dark:text-slate-200">
-      <div className="mx-auto max-w-[1180px] px-4 pb-20 pt-6 sm:px-7 sm:pt-8 lg:px-10">
+    <main className="min-h-screen text-slate-800 dark:text-slate-200">
+      <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-8 sm:px-8 lg:px-12">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 rounded-lg py-2 text-sm font-medium text-slate-600 transition hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400"
+          className="group inline-flex items-center gap-2 text-xs font-medium text-slate-500 transition hover:text-[#174EA6] dark:text-slate-400 dark:hover:text-blue-400"
         >
-          <ArrowLeft size={17} />
-          Back to Blog
+          <ArrowLeft
+            size={15}
+            className="transition-transform group-hover:-translate-x-1"
+          />
+          Back to research and writing
         </Link>
 
-        {/* Research header */}
-        <header className="relative mt-5 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#0d121b]">
-          <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-blue-500/[0.07] blur-3xl" />
+        {/* Publication header */}
+        <header className="mt-9 border-y border-slate-300 py-7 dark:border-white/15 sm:mt-12 sm:py-10">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Eyebrow>Research / Artificial Intelligence</Eyebrow>
+            <span className="text-slate-300 dark:text-slate-600">/</span>
+            <span className="text-[10px] uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+              Machine Learning · Explainable AI
+            </span>
+          </div>
 
-          <div className="relative p-6 sm:p-9 lg:p-11">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-blue-700 dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-300">
-                <Microscope size={15} />
-                AI / ML Research
-              </span>
+          <h1 className="mt-7 max-w-5xl font-serif text-4xl font-normal leading-[1.08] tracking-tight text-slate-950 dark:text-white sm:text-5xl lg:text-7xl">
+            Smartphone Addiction Detection Using Random Forest and SHAP
+            Explainability
+          </h1>
 
-              <span className="rounded-full border border-slate-200 px-3 py-1.5 text-sm text-slate-600 dark:border-white/10 dark:text-slate-400">
-                Research paper
-              </span>
+          <p className="mt-6 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-400 sm:text-base sm:leading-8">
+            An investigation into behavioral smartphone usage patterns,
+            supervised classification, and explainable machine learning, with
+            an emphasis on interpreting model predictions responsibly.
+          </p>
+
+          <div className="mt-8 grid gap-6 border-t border-slate-200 pt-6 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-3">
+            <div>
+              <Eyebrow>Authors</Eyebrow>
+              <p className="mt-2 text-sm font-medium text-slate-950 dark:text-white">
+                Bobby Balyan · Yogesh
+              </p>
+              <p className="mt-1 text-xs leading-6 text-slate-500 dark:text-slate-400">
+                B.Tech, Computer Science Engineering
+              </p>
             </div>
 
-            <h1 className="mt-7 max-w-4xl text-3xl font-semibold leading-tight tracking-tight text-slate-950 dark:text-white sm:text-4xl lg:text-5xl">
-              Smartphone Addiction Detection Using Random Forest and SHAP
-              Explainability
-            </h1>
-
-            <p className="mt-5 max-w-3xl text-base leading-7 text-slate-600 dark:text-slate-400">
-              Exploring how behavioral smartphone usage patterns can be used
-              for machine learning classification, with explainable AI to
-              understand the factors behind model predictions.
-            </p>
-
-            <div className="mt-8 grid gap-6 border-t border-slate-200 pt-6 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-3">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  Authors
-                </p>
-                <p className="mt-2 text-base font-medium text-slate-900 dark:text-white">
-                  Bobby Balyan · Yogesh
-                </p>
-                <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                  B.Tech, Computer Science Engineering
-                </p>
-              </div>
-
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  Institution
-                </p>
-                <p className="mt-2 text-base font-medium text-slate-900 dark:text-white">
-                  CT Group of Institutions
-                </p>
-                <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                  Jalandhar, Punjab, India
-                </p>
-              </div>
-
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  Research guidance
-                </p>
-                <p className="mt-2 text-base font-medium text-slate-900 dark:text-white">
-                  Dr. Ankita Gupta
-                </p>
-                <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                  Project supervisor
-                </p>
-              </div>
+            <div>
+              <Eyebrow>Institution</Eyebrow>
+              <p className="mt-2 text-sm font-medium text-slate-950 dark:text-white">
+                CT Group of Institutions
+              </p>
+              <p className="mt-1 text-xs leading-6 text-slate-500 dark:text-slate-400">
+                Jalandhar, Punjab, India
+              </p>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="https://github.com/aimlwithbobbybalyan/Digital-Addiction-Detection"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700 hover:shadow-md"
-              >
-                <Github size={17} />
-                View source code
-                <ArrowUpRight size={16} />
-              </a>
-
-              <a
-                href="#abstract"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-medium text-slate-700 transition hover:border-blue-300 hover:text-blue-600 dark:border-white/15 dark:bg-white/[0.025] dark:text-slate-300 dark:hover:text-blue-400"
-              >
-                <BookOpen size={17} />
-                Read the research
-              </a>
+            <div>
+              <Eyebrow>Research guidance</Eyebrow>
+              <p className="mt-2 text-sm font-medium text-slate-950 dark:text-white">
+                Dr. Ankita Gupta
+              </p>
+              <p className="mt-1 text-xs leading-6 text-slate-500 dark:text-slate-400">
+                Project supervisor
+              </p>
             </div>
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 bg-[#174EA6]
+ px-5 py-3 text-xs font-medium text-white transition hover:bg-blue-800 dark:bg-[#2563EB]
+ dark:hover:bg-blue-500"
+            >
+              <Github size={16} />
+              View source code
+              <ArrowUpRight size={15} />
+            </a>
+
+            <a
+              href="#abstract"
+              className="inline-flex items-center gap-2 border border-slate-300 px-5 py-3 text-xs font-medium text-slate-700 transition hover:border-blue-700 hover:text-[#174EA6] dark:border-white/20 dark:text-slate-300 dark:hover:border-blue-400 dark:hover:text-blue-400"
+            >
+              <BookOpen size={16} />
+              Read the paper
+            </a>
           </div>
         </header>
 
-        {/* Main layout */}
-        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_250px] lg:items-start">
-          <article className="min-w-0 space-y-12 sm:space-y-16">
-            {/* Abstract */}
-            <section
-              id="abstract"
-              className="scroll-mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/[0.025] sm:p-8"
+        {/* Research metadata strip */}
+        <div className="grid grid-cols-2 border-b border-slate-200 dark:border-white/10 sm:grid-cols-4">
+          {[
+            { label: "Dataset", value: "50,000 records" },
+            { label: "Input features", value: "16 reported" },
+            { label: "Classifiers", value: "03 evaluated" },
+            { label: "Interpretability", value: "SHAP" },
+          ].map((item, index) => (
+            <div
+              key={item.label}
+              className={`py-5 pr-3 ${
+                index > 0
+                  ? "border-l border-slate-200 pl-4 dark:border-white/10 sm:pl-6"
+                  : ""
+              }`}
             >
+              <p className="text-[10px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+                {item.label}
+              </p>
+              <p className="mt-2 font-serif text-lg text-slate-900 dark:text-white sm:text-xl">
+                {item.value}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Article and table of contents */}
+        <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_230px] lg:gap-16">
+          <article className="min-w-0 space-y-16 sm:space-y-20">
+            {/* Abstract */}
+            <section id="abstract" className="scroll-mt-8">
               <SectionHeading
                 number="01"
-                eyebrow="Abstract"
+                label="Abstract"
                 title="Research overview"
               />
 
-              <p className="text-base leading-7 text-slate-600 dark:text-slate-300">
-                Smartphones are deeply integrated into everyday life, but
-                some usage patterns may indicate difficulty controlling phone
-                use. This project investigates a machine learning approach to
-                classifying behavioral patterns associated with problematic
-                smartphone use using a dataset of 50,000 users.
-              </p>
-
-              <p className="mt-4 text-base leading-7 text-slate-600 dark:text-slate-300">
-                The workflow constructs a target label using weighted
-                behavioral rules, derives additional features, and compares
-                Logistic Regression, Random Forest, and Gradient Boosting.
-                SHAP is then used to examine the contribution of individual
-                features to model predictions. In the reported analysis,
-                Screen-to-Sleep Ratio had the highest mean absolute SHAP value.
-              </p>
-
-              <div className="mt-7 rounded-r-xl border-l-2 border-blue-500 bg-blue-50/60 py-4 pl-4 pr-3 dark:bg-blue-400/[0.05]">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Keywords
+              <div className="max-w-3xl space-y-5 text-sm leading-8 text-slate-600 dark:text-slate-300 sm:text-base">
+                <p>
+                  Smartphones are deeply integrated into everyday life, but
+                  some usage patterns may indicate difficulty controlling
+                  phone use. This project investigates a machine learning
+                  approach to classifying behavioral patterns associated with
+                  problematic smartphone use using a dataset described as
+                  containing 50,000 user records.
                 </p>
-                <p className="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-300">
-                  Digital wellness, smartphone usage, Random Forest,
-                  Gradient Boosting, SHAP, feature engineering, explainable AI.
+
+                <p>
+                  The workflow constructs a target label using weighted
+                  behavioral rules, derives additional features, and compares
+                  Logistic Regression, Random Forest, and Gradient Boosting.
+                  SHAP is then used to examine the contribution of individual
+                  features to model predictions. In the reported analysis,
+                  Screen-to-Sleep Ratio has the highest mean absolute SHAP
+                  value.
                 </p>
               </div>
-            </section>
 
-            {/* At a glance */}
-            <section>
-              <SectionHeading
-                number="02"
-                eyebrow="At a glance"
-                title="The experiment in numbers"
-                description="A compact overview of the dataset and reported model results."
-              />
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <ResearchCard
-                  icon={Database}
-                  label="Dataset size"
-                  value="50,000"
-                  detail="User records described in the paper"
-                />
-                <ResearchCard
-                  icon={FlaskConical}
-                  label="Input features"
-                  value="16"
-                  detail="Features described for model training after label construction"
-                />
-                <ResearchCard
-                  icon={BrainCircuit}
-                  label="Models evaluated"
-                  value="3"
-                  detail="Logistic Regression, Random Forest, Gradient Boosting"
-                />
-                <ResearchCard
-                  icon={ChartNoAxesCombined}
-                  label="Reported RF accuracy"
-                  value="99.39%"
-                  detail="Measured against rule-generated labels; not clinical diagnostic accuracy"
-                />
+              <div className="mt-8 border-l-2 border-[#174EA6]
+ bg-blue-50/60 px-5 py-5 dark:border-blue-400 dark:bg-blue-400/[0.06] sm:px-6">
+                <Eyebrow>Keywords</Eyebrow>
+                <p className="mt-3 text-xs leading-7 text-slate-700 dark:text-slate-300 sm:text-sm">
+                  Digital wellness · Smartphone usage · Random Forest ·
+                  Gradient Boosting · SHAP · Feature engineering ·
+                  Explainable AI
+                </p>
               </div>
             </section>
 
             {/* Motivation */}
             <section id="motivation" className="scroll-mt-8">
               <SectionHeading
-                number="03"
-                eyebrow="Problem statement"
-                title="Why study smartphone behavior?"
-                description="Total screen time alone does not fully describe a person's relationship with their phone."
+                number="02"
+                label="Research motivation"
+                title="Understanding behavior beyond screen time"
+                description="Total screen time alone does not fully describe a person's relationship with a smartphone."
               />
 
-              <div className="space-y-4 text-base leading-7 text-slate-600 dark:text-slate-300">
+              <div className="max-w-3xl space-y-5 text-sm leading-8 text-slate-600 dark:text-slate-300 sm:text-base">
                 <p>
                   Heavy smartphone use and problematic use are not necessarily
                   the same. Behavioral patterns involving sleep, stress,
-                  productivity, and social media use may provide additional
-                  context for understanding a person's phone habits.
+                  productivity, and social media may provide additional context
+                  for studying phone habits.
                 </p>
+
                 <p>
-                  The project explores whether these signals can be combined
-                  into a classification pipeline, and whether explainability
-                  methods can help make the resulting predictions easier to
+                  This project explores whether these signals can be combined
+                  into a classification pipeline and whether explainability
+                  methods can make the resulting predictions easier to
                   interpret.
                 </p>
               </div>
 
-              <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              <div className="mt-8 grid gap-0 border-y border-slate-200 dark:border-white/10 sm:grid-cols-3 sm:divide-x sm:divide-slate-200 dark:sm:divide-white/10">
                 {[
                   {
+                    number: "A",
                     title: "Behavioral signals",
                     text: "Study phone use alongside sleep, stress, and productivity.",
                   },
                   {
+                    number: "B",
                     title: "Feature engineering",
                     text: "Represent relationships between measurements, not just isolated values.",
                   },
                   {
+                    number: "C",
                     title: "Interpretability",
                     text: "Explore which input features influence model predictions.",
                   },
                 ].map((item) => (
                   <div
-                    key={item.title}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.025]"
+                    key={item.number}
+                    className="border-b border-slate-200 py-5 last:border-b-0 dark:border-white/10 sm:border-b-0 sm:px-4 sm:first:pl-0 sm:last:pr-0"
                   >
-                    <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+                    <span className="font-mono text-xs text-[#174EA6] dark:text-blue-400">
+                      {item.number}
+                    </span>
+                    <h3 className="mt-3 text-sm font-semibold text-slate-900 dark:text-white">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
+                    <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">
                       {item.text}
                     </p>
                   </div>
@@ -368,61 +599,27 @@ export default function SmartphoneAddictionResearchPage() {
             {/* Methodology */}
             <section id="methodology" className="scroll-mt-8">
               <SectionHeading
-                number="04"
-                eyebrow="Methodology"
-                title="From raw data to predictions"
-                description="The pipeline described in the paper combines label engineering, feature construction, preprocessing, model training, and interpretation."
+                number="03"
+                label="Methodology"
+                title="From raw data to model interpretation"
+                description="The reported workflow combines label construction, feature engineering, preprocessing, model training, and explainability."
               />
 
-              <div className="rounded-2xl border border-slate-200 bg-white px-5 shadow-sm dark:border-white/10 dark:bg-white/[0.025] sm:px-6">
-                {[
-                  {
-                    step: "01",
-                    title: "Dataset preparation",
-                    text: "The paper describes 50,000 user records containing demographic, occupational, device, and behavioral variables. User_ID is excluded from model inputs.",
-                  },
-                  {
-                    step: "02",
-                    title: "Rule-based label construction",
-                    text: "A weighted score is calculated from behavioral thresholds. Users with a total score of five or more are assigned Is_Addicted = 1.",
-                  },
-                  {
-                    step: "03",
-                    title: "Feature engineering",
-                    text: "Four features are derived: Screen-to-Sleep Ratio, Social Media Ratio, Productivity-Stress Gap, and Total Screen Time.",
-                  },
-                  {
-                    step: "04",
-                    title: "Preprocessing and split",
-                    text: "Categorical inputs are label-encoded, and the paper describes an 80/20 stratified train-test split with random_state 42.",
-                  },
-                  {
-                    step: "05",
-                    title: "Model training",
-                    text: "Logistic Regression is used as a baseline, alongside Random Forest with 100 trees and Gradient Boosting with 100 estimators.",
-                  },
-                  {
-                    step: "06",
-                    title: "Explainability",
-                    text: "TreeExplainer is used to compute SHAP values for a sample of 1,000 test records from the Random Forest model.",
-                  },
-                ].map((item, index) => (
+              <div className="border-t border-slate-200 dark:border-white/10">
+                {methodology.map((item, index) => (
                   <div
-                    key={item.step}
-                    className={`flex gap-4 py-6 ${
-                      index !== 5
-                        ? "border-b border-slate-200 dark:border-white/10"
-                        : ""
-                    }`}
+                    key={item.title}
+                    className="grid grid-cols-[42px_minmax(0,1fr)] gap-4 border-b border-slate-200 py-5 dark:border-white/10 sm:grid-cols-[55px_minmax(0,1fr)] sm:gap-5 sm:py-6"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 font-mono text-sm text-blue-700 dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-300">
-                      {item.step}
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+                    <span className="pt-1 font-mono text-xs text-[#174EA6] dark:text-blue-400">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    <div>
+                      <h3 className="text-sm font-semibold text-slate-950 dark:text-white sm:text-base">
                         {item.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
+                      <p className="mt-2 text-xs leading-7 text-slate-600 dark:text-slate-400 sm:text-sm">
                         {item.text}
                       </p>
                     </div>
@@ -430,21 +627,29 @@ export default function SmartphoneAddictionResearchPage() {
                 ))}
               </div>
 
-              <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-100/70 p-5 dark:border-white/10 dark:bg-white/[0.035] sm:p-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Derived feature
-                </p>
-                <h3 className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">
+              <div className="mt-8 border border-slate-200 p-5 dark:border-white/15 sm:p-7">
+                <div className="flex items-center gap-2">
+                  <FlaskConical
+                    size={17}
+                    className="text-[#174EA6] dark:text-blue-400"
+                  />
+                  <Eyebrow>Derived feature</Eyebrow>
+                </div>
+
+                <h3 className="mt-4 font-serif text-2xl text-slate-950 dark:text-white">
                   Screen-to-Sleep Ratio
                 </h3>
-                <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white px-4 py-4 font-mono text-sm text-blue-700 dark:border-white/10 dark:bg-black/20 dark:text-blue-300">
+
+                <div className="mt-5 border-y border-slate-200 bg-slate-50 px-4 py-5 font-mono text-xs text-blue-800 dark:border-white/10 dark:bg-white/[0.035] dark:text-blue-300 sm:text-sm">
                   Daily_Phone_Hours / Sleep_Hours
                 </div>
-                <p className="mt-4 text-sm leading-7 text-slate-500 dark:text-slate-400">
+
+                <p className="mt-4 text-xs leading-7 text-slate-600 dark:text-slate-400 sm:text-sm">
                   This feature represents the relationship between daily phone
-                  use and sleep duration. It is a behavioral indicator used
-                  by the project's model, not a validated clinical diagnostic
-                  threshold.
+                  use and sleep duration. It is an engineered model input, not
+                  a validated clinical diagnostic threshold. Records with
+                  zero or missing sleep duration also require appropriate
+                  handling during feature construction.
                 </p>
               </div>
             </section>
@@ -452,127 +657,77 @@ export default function SmartphoneAddictionResearchPage() {
             {/* Results */}
             <section id="results" className="scroll-mt-8">
               <SectionHeading
-                number="05"
-                eyebrow="Experimental results"
+                number="04"
+                label="Experimental results"
                 title="Comparing the classifiers"
-                description="The following values are the overall accuracy figures reported in the paper."
+                description="The figures below reproduce the accuracy values reported in the supplied project code."
               />
 
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-white/[0.025]">
-                <div className="grid grid-cols-[minmax(0,1fr)_100px] gap-4 border-b border-slate-200 bg-slate-50 px-5 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:border-white/10 dark:bg-white/[0.035]">
-                  <span>Model</span>
-                  <span className="text-right">Accuracy</span>
-                </div>
-
-                {[
-                  { name: "Logistic Regression", accuracy: "88.82%", width: "88.82%" },
-                  { name: "Random Forest", accuracy: "99.39%", width: "99.39%" },
-                  { name: "Gradient Boosting", accuracy: "99.48%", width: "99.48%" },
-                ].map((model) => (
-                  <div
-                    key={model.name}
-                    className="border-b border-slate-200 p-5 last:border-b-0 dark:border-white/10"
-                  >
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="text-base font-medium text-slate-800 dark:text-slate-200">
-                        {model.name}
-                      </span>
-                      <span className="font-mono text-sm text-slate-700 dark:text-slate-300">
-                        {model.accuracy}
-                      </span>
-                    </div>
-                    <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
-                      <div
-                        className="h-full rounded-full bg-blue-600 dark:bg-blue-400"
-                        style={{ width: model.width }}
-                      />
-                    </div>
-                  </div>
-                ))}
+              <div className="grid gap-8 border-y border-slate-200 py-7 dark:border-white/10 sm:grid-cols-2 sm:gap-6">
+                <Metric
+                  label="Random Forest accuracy"
+                  value="99.39%"
+                  detail="Reported classification accuracy"
+                />
+                <Metric
+                  label="Gradient Boosting accuracy"
+                  value="99.48%"
+                  detail="Highest reported accuracy among the three models"
+                />
               </div>
 
-              <div className="mt-5 flex gap-4 rounded-2xl border border-amber-300/70 bg-amber-50/70 p-5 dark:border-amber-300/20 dark:bg-amber-300/[0.05]">
+              <figure className="mt-9 border border-slate-200 p-4 dark:border-white/15 sm:p-7">
+                <AccuracyChart />
+              </figure>
+
+              <div className="mt-7 flex items-start gap-4 border-l-2 border-amber-500 bg-amber-50/70 p-5 dark:bg-amber-400/[0.05] sm:p-6">
                 <ShieldAlert
-                  className="mt-0.5 shrink-0 text-amber-700 dark:text-amber-300"
-                  size={21}
+                  size={20}
+                  className="mt-0.5 shrink-0 text-amber-700 dark:text-amber-400"
                 />
+
                 <div>
-                  <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-                    Important interpretation note
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                    Interpretation and evaluation caveat
                   </h3>
-                  <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
+                  <p className="mt-2 text-xs leading-7 text-slate-600 dark:text-slate-400 sm:text-sm">
                     The target labels were generated from behavioral scoring
-                    rules. Tree-based models can learn those same rules,
-                    which can produce very high test accuracy. These results
-                    do not independently establish clinical validity or prove
-                    that the models can diagnose smartphone addiction.
+                    rules. Tree-based models may learn patterns closely related
+                    to those rules, resulting in very high accuracy. These
+                    figures alone do not establish clinical validity,
+                    diagnostic accuracy, or generalization to independently
+                    labeled populations.
                   </p>
                 </div>
               </div>
             </section>
 
-            {/* SHAP */}
+            {/* Explainability */}
             <section id="explainability" className="scroll-mt-8">
               <SectionHeading
-                number="06"
-                eyebrow="Explainable AI"
+                number="05"
+                label="Explainable AI"
                 title="What influenced the predictions?"
-                description="The paper reports global feature importance using mean absolute SHAP values for 1,000 test records."
+                description="SHAP values provide a framework for examining how model inputs contribute to individual predictions and global model behavior."
               />
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.025] sm:p-7">
-                <div className="mb-7">
-                  <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-                    Reported SHAP feature importance
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                    Mean absolute SHAP value · Random Forest
-                  </p>
-                </div>
+              <figure className="border border-slate-200 p-4 dark:border-white/15 sm:p-7">
+                <FeatureChart />
+              </figure>
 
-                <div className="space-y-6">
-                  {featureImportance.map((feature) => (
-                    <div key={feature.name}>
-                      <div className="mb-2 flex items-center justify-between gap-3">
-                        <span className="text-sm text-slate-600 dark:text-slate-300">
-                          {feature.name}
-                        </span>
-                        <span className="shrink-0 font-mono text-sm text-slate-500 dark:text-slate-400">
-                          {feature.value.toFixed(3)}
-                        </span>
-                      </div>
-                      <div className="h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
-                        <div
-                          className="h-full rounded-full bg-blue-600 dark:bg-blue-400"
-                          style={{
-                            width: `${(feature.value / 0.147) * 100}%`,
-                          }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <p className="mt-7 border-t border-slate-200 pt-5 text-sm leading-7 text-slate-500 dark:border-white/10 dark:text-slate-400">
-                  Bars are scaled to the largest reported value in this list.
-                  They visualize the values transcribed in the paper and are
-                  not a replacement for the original SHAP figures.
-                </p>
-              </div>
-
-              <div className="mt-6 space-y-4 text-base leading-7 text-slate-600 dark:text-slate-300">
+              <div className="mt-7 max-w-3xl space-y-5 text-sm leading-8 text-slate-600 dark:text-slate-300">
                 <p>
-                  In the reported analysis, Screen-to-Sleep Ratio ranked
-                  first, followed by Stress Level, Daily Phone Hours, and
-                  Sleep Hours. This suggests that the relationship between
-                  phone use and sleep was particularly influential in the
-                  trained model.
+                  In the reported analysis, Screen-to-Sleep Ratio ranks first,
+                  followed by Stress Level, Daily Phone Hours, and Sleep Hours.
+                  This indicates that the first feature has the largest mean
+                  absolute SHAP value among the features listed.
                 </p>
+
                 <p>
-                  SHAP describes how features contribute to the model's
-                  predictions. It does not establish that a feature causes
-                  problematic smartphone use, nor does feature importance
-                  alone validate the target label.
+                  Mean absolute SHAP values summarize the magnitude of feature
+                  contributions, not their direction. A larger value does not
+                  establish that a feature causes problematic smartphone use,
+                  nor does it validate the target labels.
                 </p>
               </div>
             </section>
@@ -580,41 +735,50 @@ export default function SmartphoneAddictionResearchPage() {
             {/* Limitations */}
             <section id="limitations" className="scroll-mt-8">
               <SectionHeading
-                number="07"
-                eyebrow="Critical evaluation"
+                number="06"
+                label="Critical evaluation"
                 title="Limitations and responsible use"
-                description="The reported results need to be understood in the context of the data and label-construction approach."
+                description="The reported performance must be considered alongside the data-generation process and evaluation design."
               />
 
-              <div className="space-y-4">
+              <div className="border-t border-slate-200 dark:border-white/10">
                 {[
                   {
-                    title: "Rule-generated labels",
-                    text: "The target is based on a weighted behavioral score rather than independently verified clinical diagnoses. The models may learn the scoring rules themselves.",
+                    title: "Rule-generated target labels",
+                    text: "The target is derived from a weighted behavioral score rather than independently verified clinical diagnoses. The models may reproduce the scoring rules used to create the labels.",
                   },
                   {
-                    title: "Cross-sectional data",
-                    text: "The dataset represents individual records rather than longitudinal histories, so changes in behavior over time are not captured.",
+                    title: "Independent validation",
+                    text: "Evaluation on independently labeled data is necessary to determine whether the observed performance generalizes beyond the target-generation rules.",
                   },
                   {
-                    title: "Self-reported measurements",
-                    text: "Stress and productivity scores may be affected by recall or reporting bias.",
+                    title: "Measurement quality",
+                    text: "Self-reported stress and productivity measurements may contain recall and reporting bias. The supplied page does not establish independent verification of these measures.",
                   },
                   {
-                    title: "External validation",
-                    text: "Performance should be evaluated against independently labeled data before making claims about real-world screening or clinical use.",
+                    title: "Temporal and population generalization",
+                    text: "The reported workflow does not by itself demonstrate that the model generalizes across different populations or captures changes in behavior over time.",
                   },
-                ].map((item) => (
+                  {
+                    title: "Evaluation transparency",
+                    text: "Accuracy should be accompanied by confusion matrices, precision, recall, F1-score, class distributions, and leakage checks for a more complete assessment.",
+                  },
+                ].map((item, index) => (
                   <div
                     key={item.title}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.025] sm:p-6"
+                    className="grid grid-cols-[34px_minmax(0,1fr)] gap-4 border-b border-slate-200 py-5 dark:border-white/10 sm:grid-cols-[42px_minmax(0,1fr)] sm:py-6"
                   >
-                    <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
-                      {item.text}
-                    </p>
+                    <span className="font-mono text-xs text-slate-400">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-xs leading-7 text-slate-600 dark:text-slate-400 sm:text-sm">
+                        {item.text}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -623,48 +787,54 @@ export default function SmartphoneAddictionResearchPage() {
             {/* Conclusion */}
             <section id="conclusion" className="scroll-mt-8">
               <SectionHeading
-                number="08"
-                eyebrow="Conclusion"
+                number="07"
+                label="Conclusion"
                 title="Prediction is only part of the story"
               />
 
-              <p className="text-base leading-7 text-slate-600 dark:text-slate-300">
-                This project brings together behavioral feature engineering,
-                supervised classification, and SHAP-based interpretation in
-                one machine learning workflow. Its reported analysis highlights
-                Screen-to-Sleep Ratio as the leading feature in the Random
-                Forest model.
-              </p>
+              <div className="max-w-3xl space-y-5 text-sm leading-8 text-slate-600 dark:text-slate-300 sm:text-base">
+                <p>
+                  This project brings together behavioral feature engineering,
+                  supervised classification, and SHAP-based interpretation in
+                  a single machine learning workflow. The reported analysis
+                  identifies Screen-to-Sleep Ratio as the leading feature by
+                  mean absolute SHAP value in the Random Forest model.
+                </p>
 
-              <p className="mt-4 text-base leading-7 text-slate-600 dark:text-slate-300">
-                The next important step is independent validation using
-                appropriately labeled data. That would help determine whether
-                the observed patterns generalize beyond the rules used to
-                construct the target variable.
-              </p>
+                <p>
+                  The next important step is independent evaluation using
+                  appropriately labeled data, additional performance metrics,
+                  and rigorous leakage checks. Such evaluation would help
+                  determine whether the observed patterns generalize beyond
+                  the rules used to construct the target variable.
+                </p>
+              </div>
 
-              <div className="mt-7 rounded-2xl bg-[#0b1220] p-6 text-white shadow-sm sm:p-7">
-                <div className="flex items-center gap-2 text-blue-300">
-                  <Code2 size={19} />
-                  <span className="text-xs font-semibold uppercase tracking-wider">
-                    Explore the implementation
-                  </span>
+              <div className="mt-9 border-y border-blue-700/40 py-7 dark:border-blue-400/30 sm:py-9">
+                <div className="flex items-center gap-3">
+                  <Code2Icon />
+                  <Eyebrow>Project implementation</Eyebrow>
                 </div>
-                <h3 className="mt-4 text-xl font-semibold">
+
+                <h3 className="mt-4 font-serif text-3xl text-slate-950 dark:text-white sm:text-4xl">
                   Digital Addiction Detection
                 </h3>
-                <p className="mt-3 text-base leading-7 text-slate-300">
-                  Explore the project's source code and implementation details
-                  in the GitHub repository.
+
+                <p className="mt-3 max-w-xl text-sm leading-7 text-slate-600 dark:text-slate-400">
+                  Explore the implementation, project files, and model
+                  workflow in the source repository.
                 </p>
+
                 <a
-                  href="https://github.com/aimlwithbobbybalyan/Digital-Addiction-Detection"
+                  href={sourceUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-slate-900 transition hover:bg-blue-50"
+                  className="mt-6 inline-flex items-center gap-2 border border-blue-700 px-5 py-3 text-xs font-medium text-blue-800 transition hover:bg-[#174EA6]
+ hover:text-white dark:border-blue-400 dark:text-blue-300 dark:hover:bg-blue-400 dark:hover:text-slate-950"
                 >
-                  Open GitHub repository
-                  <ArrowUpRight size={16} />
+                  <Github size={16} />
+                  Explore source code
+                  <ArrowUpRight size={15} />
                 </a>
               </div>
             </section>
@@ -672,85 +842,95 @@ export default function SmartphoneAddictionResearchPage() {
             {/* References */}
             <section id="references" className="scroll-mt-8">
               <SectionHeading
-                number="09"
-                eyebrow="Further reading"
-                title="Selected references"
-                description="A selection of references cited in the paper. Verify bibliographic details against the original publications before final submission."
+                number="08"
+                label="Bibliography"
+                title="References and further reading"
+                description="Selected publications relevant to smartphone-use assessment, ensemble learning, and explainable machine learning."
               />
 
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white px-5 shadow-sm dark:border-white/10 dark:bg-white/[0.025] sm:px-6">
+              <div className="border-t border-slate-200 dark:border-white/10">
                 {references.map((reference, index) => (
                   <a
                     key={reference.title}
                     href={reference.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex gap-4 border-b border-slate-200 py-5 last:border-b-0 dark:border-white/10"
+                    className="group grid grid-cols-[30px_minmax(0,1fr)_18px] gap-3 border-b border-slate-200 py-5 transition dark:border-white/10 sm:grid-cols-[40px_minmax(0,1fr)_20px] sm:gap-4 sm:py-6"
                   >
-                    <span className="pt-1 font-mono text-sm text-slate-400">
-                      {String(index + 1).padStart(2, "0")}
+                    <span className="pt-1 font-mono text-xs text-[#174EA6] dark:text-blue-400">
+                      [{index + 1}]
                     </span>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-base font-medium leading-6 text-slate-800 transition group-hover:text-blue-600 dark:text-slate-200 dark:group-hover:text-blue-400">
+
+                    <div>
+                      <h3 className="text-sm leading-6 text-slate-900 transition group-hover:text-[#174EA6] dark:text-slate-200 dark:group-hover:text-blue-400 sm:text-base">
                         {reference.title}
                       </h3>
-                      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+
+                      <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
                         {reference.authors}
                       </p>
+
+                      <p className="mt-2 break-all font-mono text-[10px] text-[#174EA6]/80 dark:text-blue-400/80">
+                        {reference.href.replace("https://", "")}
+                      </p>
                     </div>
-                    <ArrowUpRight
-                      size={17}
-                      className="mt-1 shrink-0 text-slate-400 transition group-hover:text-blue-500"
+
+                    <ExternalLink
+                      size={15}
+                      className="mt-1 text-slate-400 transition group-hover:text-[#174EA6] dark:group-hover:text-blue-400"
                     />
                   </a>
                 ))}
               </div>
+
+              <p className="mt-5 text-xs leading-6 text-slate-500 dark:text-slate-400">
+                Bibliographic details and the relationship of each publication
+                to the project should be verified against the original sources
+                before formal academic submission.
+              </p>
             </section>
 
-            <footer className="border-t border-slate-200 pt-6 dark:border-white/10">
+            <footer className="border-t border-slate-300 pt-6 dark:border-white/15">
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-2 rounded-lg py-2 text-sm font-medium text-blue-600 transition hover:text-blue-700 dark:text-blue-400"
+                className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 transition hover:text-[#174EA6] dark:text-slate-400 dark:hover:text-blue-400"
               >
-                <ArrowLeft size={16} />
-                Return to all articles
+                <ArrowLeft size={15} />
+                Return to research and writing
               </Link>
             </footer>
           </article>
 
           {/* Desktop table of contents */}
           <aside className="hidden lg:block">
-            <div className="sticky top-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.025]">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
-                In this research
-              </p>
+            <div className="sticky top-8">
+              <div className="pt-4">
+                <Eyebrow>On this page</Eyebrow>
 
-              <nav className="mt-4 space-y-1">
-                {sections.map((section) => (
-                  <a
-                    key={section.id}
-                    href={`#${section.id}`}
-                    className="group flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm text-slate-600 transition hover:bg-blue-50 hover:text-blue-700 dark:text-slate-400 dark:hover:bg-blue-400/10 dark:hover:text-blue-300"
-                  >
-                    {section.label}
-                    <ChevronRight
-                      size={15}
-                      className="shrink-0 opacity-0 transition group-hover:opacity-100"
-                    />
-                  </a>
-                ))}
-              </nav>
+                <nav className="mt-5">
+                  {sections.map((section, index) => (
+                    <a
+                      key={section.id}
+                      href={`#${section.id}`}
+                      className="group flex items-start gap-3 border-b border-slate-200 py-3 text-xs leading-5 text-slate-500 transition hover:text-[#174EA6] dark:border-white/10 dark:text-slate-400 dark:hover:text-blue-400"
+                    >
+                      <span className="font-mono text-[10px] text-slate-400 group-hover:text-[#174EA6] dark:group-hover:text-blue-400">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span>{section.label}</span>
+                    </a>
+                  ))}
+                </nav>
 
-              <div className="mt-5 border-t border-slate-200 pt-4 dark:border-white/10">
                 <a
-                  href="https://github.com/aimlwithbobbybalyan/Digital-Addiction-Detection"
+                  href={sourceUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2 rounded-lg py-2 text-sm font-medium text-slate-600 transition hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400"
+                  className="mt-5 inline-flex items-center gap-2 text-xs text-slate-600 transition hover:text-[#174EA6] dark:text-slate-300 dark:hover:text-blue-400"
                 >
-                  <Github size={16} />
+                  <Github size={15} />
                   Source repository
-                  <ArrowUpRight size={14} className="ml-auto" />
+                  <ArrowUpRight size={13} />
                 </a>
               </div>
             </div>
@@ -758,5 +938,13 @@ export default function SmartphoneAddictionResearchPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+function Code2Icon() {
+  return (
+    <span className="inline-flex text-[#174EA6] dark:text-blue-400">
+      <BrainCircuit size={18} />
+    </span>
   );
 }

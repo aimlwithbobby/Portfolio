@@ -118,14 +118,15 @@ const skillGroups = [
   },
 ];
 
+// Larger tap targets and text on mobile, compact from `sm` up.
 const pillBase =
-  "inline-flex items-center gap-1.5 border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:border-[#045B96] hover:text-[#045B96] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-400 dark:hover:text-blue-300";
+  "inline-flex items-center gap-1.5 border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-[#045B96] hover:text-[#045B96] sm:px-2.5 sm:py-1.5 sm:text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-400 dark:hover:text-blue-300";
 
 const card =
-  "scroll-mt-24 border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-950 sm:p-4";
+  "scroll-mt-24 border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950 sm:p-4";
 
 const chip =
-  "border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300";
+  "border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-600 sm:py-0.5 sm:text-[11px] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300";
 
 function SectionHeading({
   icon: Icon,
@@ -227,8 +228,8 @@ function XIcon() {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-white px-4 pb-20 pt-8 text-slate-800 dark:bg-slate-950 dark:text-slate-200 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-10">
+    <main className="min-h-screen bg-white px-4 pb-16 pt-6 text-slate-800 dark:bg-slate-950 dark:text-slate-200 sm:px-6 sm:pb-20 sm:pt-8 lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-10">
         {/* Sidebar — unchanged */}
         <aside className="hidden h-[calc(100vh-6rem)] lg:sticky lg:top-24 lg:block">
           <div className="flex flex-col items-center">
@@ -310,40 +311,49 @@ export default function AboutPage() {
           </div>
         </aside>
 
-        {/* Main content — compact, square corners */}
-        <div className="min-w-0 space-y-3">
+        {/* Main content */}
+        <div className="min-w-0 space-y-4 lg:space-y-3">
           {/* Mobile profile */}
-          <div className="flex items-center gap-4 lg:hidden">
-            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border border-slate-200 dark:border-slate-700">
+          <div className="flex flex-col items-center px-2 pb-2 text-center lg:hidden">
+            <div className="relative h-36 w-36 overflow-hidden rounded-full border border-slate-200 bg-slate-100 shadow-sm dark:border-slate-700 dark:bg-slate-900">
               <Image
-                src="/profile.png"
+                src="/profile4.png"
                 alt="Bobby Balyan"
-                width={100}
-                height={100}
+                width={300}
+                height={300}
                 priority
+                sizes="144px"
                 className="h-full w-full object-cover object-top"
               />
             </div>
 
-            <div className="min-w-0">
-              <h1 className="text-xl font-bold text-slate-900 dark:text-white">
-                Bobby Balyan
-              </h1>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                AI/ML Engineer · Data Analyst
-              </p>
-              <p className="mt-1 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
-                <MapPin size={12} />
-                Rajasthan, India
-              </p>
+            <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Bobby Balyan
+            </h1>
+            <p className="mt-1 text-base font-medium text-slate-600 dark:text-slate-300">
+              AI/ML Engineer · Data Analyst
+            </p>
+            <p className="mt-1.5 flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
+              <MapPin size={14} />
+              Rajasthan, India
+            </p>
+
+            <div className="mt-4 grid w-full max-w-sm grid-cols-2 gap-2">
               <a
                 href={resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-2 rounded-md bg-red-700 px-3 py-2 text-xs font-semibold text-white transition hover:bg-red-800"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-red-700 text-sm font-semibold text-white transition hover:bg-red-800"
               >
-                <FileText size={14} />
-                View Resume
+                <FileText size={16} />
+                Resume
+              </a>
+              <a
+                href={`mailto:${email}`}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-slate-300 text-sm font-semibold text-slate-800 transition hover:border-[#045B96] hover:text-[#045B96] dark:border-slate-700 dark:text-slate-200"
+              >
+                <Mail size={16} />
+                Email
               </a>
             </div>
           </div>
@@ -394,7 +404,11 @@ export default function AboutPage() {
             </div>
 
             <div className="mt-3 flex flex-wrap gap-2">
-              <a href={`mailto:${email}`} className={pillBase}>
+              {/* Email and Resume already appear in the mobile header */}
+              <a
+                href={`mailto:${email}`}
+                className={`${pillBase} hidden sm:inline-flex`}
+              >
                 <Mail size={14} />
                 Email
               </a>
@@ -403,7 +417,7 @@ export default function AboutPage() {
                 href={resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={pillBase}
+                className={`${pillBase} hidden sm:inline-flex`}
               >
                 <FileText size={14} />
                 Resume
@@ -428,9 +442,9 @@ export default function AboutPage() {
               {experiences.map((experience) => (
                 <div
                   key={experience.company}
-                  className="grid gap-1 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[110px_minmax(0,1fr)] sm:gap-4"
+                  className="grid gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[110px_minmax(0,1fr)] sm:gap-4 sm:py-2.5"
                 >
-                  <p className="pt-0.5 text-xs font-medium text-[#045B96] dark:text-blue-300">
+                  <p className="mb-0.5 text-xs font-medium text-[#045B96] sm:mb-0 sm:pt-0.5 dark:text-blue-300">
                     {experience.period}
                   </p>
 
@@ -447,11 +461,11 @@ export default function AboutPage() {
                       {experience.organization} · {experience.location}
                     </p>
 
-                    <p className="mt-1 text-[13px] leading-5 text-slate-600 dark:text-slate-300">
+                    <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-[13px] sm:leading-5 dark:text-slate-300">
                       {experience.description}
                     </p>
 
-                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    <div className="mt-2 flex flex-wrap gap-1.5 sm:mt-1.5">
                       {experience.tags.map((tag) => (
                         <span key={tag} className={chip}>
                           {tag}
@@ -479,13 +493,13 @@ export default function AboutPage() {
               {projects.map((project) => (
                 <article
                   key={project.title}
-                  className="flex h-full flex-col border border-slate-200 bg-white p-3 transition hover:border-blue-300 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-blue-900"
+                  className="flex h-full flex-col border border-slate-200 bg-white p-3.5 transition hover:border-blue-300 sm:p-3 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-blue-900"
                 >
                   <h3 className="text-sm font-semibold leading-5 text-slate-900 dark:text-white">
                     {project.title}
                   </h3>
 
-                  <p className="mt-1 flex-1 text-[13px] leading-5 text-slate-600 dark:text-slate-300">
+                  <p className="mt-1 flex-1 text-sm leading-6 text-slate-600 sm:text-[13px] sm:leading-5 dark:text-slate-300">
                     {project.description}
                   </p>
 
@@ -501,7 +515,7 @@ export default function AboutPage() {
                     href={project.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2.5 inline-flex w-fit items-center gap-1 text-xs font-medium text-[#045B96] hover:underline dark:text-blue-300"
+                    className="mt-3 inline-flex w-fit items-center gap-1 py-1 text-sm font-medium text-[#045B96] hover:underline sm:mt-2.5 sm:py-0 sm:text-xs dark:text-blue-300"
                   >
                     View project
                     <ArrowUpRight size={13} />
@@ -527,7 +541,7 @@ export default function AboutPage() {
                 key={item.degree}
                 className="grid gap-1 sm:grid-cols-[110px_minmax(0,1fr)] sm:gap-4"
               >
-                <p className="pt-0.5 text-xs font-medium text-[#045B96] dark:text-blue-300">
+                <p className="mb-0.5 text-xs font-medium text-[#045B96] sm:mb-0 sm:pt-0.5 dark:text-blue-300">
                   {item.period}
                 </p>
 
@@ -535,7 +549,7 @@ export default function AboutPage() {
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                     {item.degree}
                   </h3>
-                  <p className="mt-0.5 text-[13px] text-[#045B96] dark:text-blue-300">
+                  <p className="mt-0.5 text-sm text-[#045B96] sm:text-[13px] dark:text-blue-300">
                     {item.specialization}
                   </p>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -557,13 +571,13 @@ export default function AboutPage() {
           >
             <SectionHeading icon={Code2} title="Technical Skills" />
 
-            <div className="space-y-2">
+            <div className="space-y-3 sm:space-y-2">
               {skillGroups.map((group) => (
                 <div
                   key={group.title}
                   className="grid gap-1.5 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-4"
                 >
-                  <h3 className="pt-0.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                  <h3 className="text-sm font-semibold text-slate-800 sm:pt-0.5 sm:text-xs dark:text-slate-200">
                     {group.title}
                   </h3>
 
@@ -590,7 +604,7 @@ export default function AboutPage() {
           >
             <SectionHeading icon={Mail} title="Contact" />
 
-            <p className="mb-2.5 text-sm leading-6 text-slate-600 dark:text-slate-300">
+            <p className="mb-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
               Have a project idea, collaboration opportunity, or a question?
               Feel free to reach out at{" "}
               <a
@@ -631,8 +645,6 @@ export default function AboutPage() {
               <SocialLinks />
             </div>
           </motion.section>
-
-
         </div>
       </div>
     </main>

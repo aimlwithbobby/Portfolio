@@ -1,233 +1,184 @@
 
 "use client";
 
-import { useState } from "react";
-import {
-  BrainCircuit,
-  Code2,
-  Database,
-  Eye,
-  Layers,
-  Server,
-  ChevronDown,
-} from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
+import { Dices } from "lucide-react";
 
 const skillGroups = [
   {
-    title: "Programming & Data",
-    icon: Code2,
-    badge: "FOUNDATIONS",
-    desc: "Programming and data processing.",
-    skills: ["Python", "SQL", "NumPy", "Pandas", "Data Structures"],
-  },
-  {
-    title: "Machine Learning",
-    icon: BrainCircuit,
-    badge: "MACHINE LEARNING",
-    desc: "Predictive models, feature engineering, and evaluation.",
+    title: "LLMs & AGENTIC AI",
     skills: [
-      "Scikit-learn",
-      "Supervised Learning",
-      "Unsupervised Learning",
-      "Random Forest",
-      "XGBoost",
-      "Feature Engineering",
-      "Model Evaluation",
-      "Statistics",
-    ],
-  },
-  {
-    title: "Deep Learning",
-    icon: BrainCircuit,
-    badge: "DEEP LEARNING",
-    desc: "Neural networks and deep learning frameworks.",
-    skills: [
-      "PyTorch",
-      "TensorFlow",
-      "Neural Networks",
-      "CNNs",
-      "Transfer Learning",
-      "Model Training",
-    ],
-  },
-  {
-    title: "Computer Vision",
-    icon: Eye,
-    badge: "COMPUTER VISION",
-    desc: "Image understanding and object detection.",
-    skills: [
-      "OpenCV",
-      "YOLOv8",
-      "Object Detection",
-      "Image Processing",
-      "OCR",
-      "Image Annotation",
-      "Video Inference",
-      "Webcam Inference",
-    ],
-  },
-  {
-    title: "Generative AI & RAG",
-    icon: Database,
-    badge: "GENERATIVE AI",
-    desc: "LLM applications and document retrieval.",
-    skills: [
-      "LLMs",
       "RAG",
       "Ollama",
       "ChromaDB",
-      "Text Embeddings",
-      "BM25",
-      "Hybrid Search",
-      "Document Chunking",
+      "BM25 & Hybrid Search",
+      "Agents & tool use concepts",
+      "Prompt engineering",
     ],
   },
   {
-    title: "Backend & AI Deployment",
-    icon: Server,
-    badge: "DEPLOYMENT",
-    desc: "APIs and deployable AI applications.",
+    title: "MACHINE LEARNING",
     skills: [
-      "Flask",
-      "FastAPI",
-      "REST APIs",
-      "Gradio",
-      "Hugging Face Spaces",
-      "Git",
-      "GitHub",
-      "Google Colab",
+      "Scikit-learn",
+      "PyTorch",
+      "TensorFlow",
+      "Feature engineering",
+      "Model evaluation",
     ],
   },
   {
-    title: "Full Stack Development",
-    icon: Layers,
-    badge: "APPLICATIONS",
-    desc: "Building interfaces for complete applications.",
+    title: "COMPUTER VISION",
+    skills: [
+      "OpenCV",
+      "YOLOv8",
+      "Object detection",
+      "Image processing",
+      "OCR",
+    ],
+  },
+  {
+    title: "PROGRAMMING & DATA",
+    skills: [
+      "Python",
+      "SQL",
+      "JavaScript",
+      "TypeScript",
+      "NumPy",
+      "Pandas",
+    ],
+  },
+  {
+    title: "APPLICATIONS & DEPLOYMENT",
     skills: [
       "React",
       "Next.js",
-      "TypeScript",
-      "JavaScript",
-      "Tailwind CSS",
+      "Node.js",
+      "Flask",
+      "FastAPI",
+      "REST APIs",
+      "Git & GitHub",
+      "Gradio",
       "Supabase",
-      "SQL Databases",
     ],
   },
 ];
 
-function SkillRow({
-  group,
-  index,
-}: {
-  group: (typeof skillGroups)[number];
-  index: number;
-}) {
-  const [expanded, setExpanded] = useState(false);
-  const Icon = group.icon;
+const rowVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 12,
+  },
+  visible: (index: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.45,
+      delay: index * 0.09,
+      ease: "easeOut",
+    },
+  }),
+};
 
-  const visibleSkills = expanded
-    ? group.skills
-    : group.skills.slice(0, 5);
-
-  const remaining = group.skills.length - 5;
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.3, delay: (index % 3) * 0.05 }}
-      className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_3px_14px_rgba(15,23,42,0.045)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_8px_24px_rgba(37,99,235,0.09)] dark:border-slate-800 dark:bg-slate-950 dark:shadow-[0_3px_14px_rgba(0,0,0,0.12)] dark:hover:border-blue-900"
-    >
-      <div className="mb-4 flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white dark:border-blue-950 dark:bg-blue-950/60 dark:text-blue-400 dark:group-hover:bg-blue-600 dark:group-hover:text-white">
-          <Icon size={19} strokeWidth={1.8} />
-        </div>
-
-        <div className="min-w-0 flex-1 pt-0.5">
-          <p className="mb-1.5 text-[9px] font-semibold tracking-[0.17em] text-blue-600 dark:text-blue-400">
-            {group.badge}
-          </p>
-
-          <h2 className="text-base font-semibold tracking-tight text-slate-950 dark:text-white">
-            {group.title}
-          </h2>
-        </div>
-      </div>
-
-      <p className="mb-4 text-sm leading-5 text-slate-500 dark:text-slate-400">
-        {group.desc}
-      </p>
-
-      <div className="flex flex-wrap content-start gap-2">
-        {visibleSkills.map((skill) => (
-          <span
-            key={skill}
-            className="rounded-lg border border-slate-200/90 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-900 dark:hover:bg-blue-950/40 dark:hover:text-blue-300"
-          >
-            {skill}
-          </span>
-        ))}
-      </div>
-
-      {remaining > 0 && (
-        <button
-          type="button"
-          onClick={() => setExpanded((value) => !value)}
-          aria-expanded={expanded}
-          className="mt-4 flex w-fit items-center gap-1.5 rounded-md py-1 text-xs font-semibold text-blue-600 transition-colors hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
-        >
-          {expanded ? "Show less" : `View ${remaining} more`}
-
-          <ChevronDown
-            size={14}
-            className={`transition-transform duration-200 ${
-              expanded ? "rotate-180" : ""
-            }`}
-          />
-        </button>
-      )}
-    </motion.article>
-  );
-}
+const skillVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 5,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.28,
+      ease: "easeOut",
+    },
+  },
+};
 
 export default function SkillsPage() {
   return (
-    <main className="min-h-screen px-4 pb-20 pt-8 text-slate-950 dark:text-slate-100 sm:px-6 sm:pt-12">
-      <div className="mx-auto max-w-6xl">
-        <motion.header
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="mb-8"
-        >
-          <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-blue-600 dark:text-blue-400">
-            TECHNICAL EXPERTISE
-          </p>
-
-          <h1 className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
-            Skills &{" "}
-            <span className="text-blue-600 dark:text-blue-400">
-              Tools
-            </span>
+    <main className="min-h-screen bg-white px-5 pb-24 pt-12 text- #e6e6e6 sm:px-8 sm:pt-16">
+      <div className="mx-auto max-w-[976px]">
+        <header className="mb-10 text-center animate-fade-up">
+          <h1 className="text-4xl font-sans tracking-tight sm:text-5xl">
+          Toolkit I use
           </h1>
+        </header>
 
-          <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600 dark:text-slate-400 sm:text-base">
-            Technologies and techniques I use to build machine learning
-            models, AI applications, and complete software projects.
-          </p>
-        </motion.header>
-
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section aria-label="Technical skills">
           {skillGroups.map((group, index) => (
-            <SkillRow
+            <motion.div
               key={group.title}
-              group={group}
-              index={index}
-            />
+              custom={index}
+              variants={rowVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="grid grid-cols-1 gap-3 border-t border-blue-100 py-5 sm:grid-cols-[208px_minmax(0,1fr)] sm:gap-6 sm:py-[21px]"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <h2 className="pt-0.5 text-[11px] font-bold uppercase leading-5 tracking-[0.14em] text-black sm:text-xs">
+                  {group.title}
+                </h2>
+
+                <motion.span
+                  initial={{ rotate: -90, opacity: 0 }}
+                  whileInView={{ rotate: 0, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: 0.5,
+                    delay: index * 0.09 + 0.12,
+                    ease: "easeOut",
+                  }}
+                  className="text-blue-700 sm:hidden"
+                  aria-hidden="true"
+                >
+                  <Dices size={14} strokeWidth={1.7} />
+                </motion.span>
+              </div>
+
+              <motion.div
+                variants={{
+                  hidden: {},
+                  visible: {
+                    transition: {
+                      staggerChildren: 0.045,
+                      delayChildren: 0.1,
+                    },
+                  },
+                }}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                className="flex flex-wrap items-center gap-x-2 gap-y-2.5 text-[13px] leading-6 sm:gap-x-3"
+              >
+                {group.skills.map((skill, skillIndex) => (
+                  <motion.span
+                    key={skill}
+                    variants={skillVariants}
+                    className="inline-flex items-center gap-x-2 whitespace-normal"
+                  >
+                    <span className="font-medium text-black transition-colors duration-200 hover:text-blue-700">
+                      {skill}
+                    </span>
+
+                    {skillIndex < group.skills.length - 1 && (
+                      <span
+                        className="text-blue-600"
+                        aria-hidden="true"
+                      >
+                        ·
+                      </span>
+                    )}
+                  </motion.span>
+                ))}
+              </motion.div>
+            </motion.div>
           ))}
+
+          <div className="border-t border-blue-100" />
         </section>
+
+      
       </div>
     </main>
   );

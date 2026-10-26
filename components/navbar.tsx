@@ -16,11 +16,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
+
 const navItems = [
   { label: "About", href: "/about", icon: UserCircle2 },
-  { label: "Case Files", href: "/projects", icon: LayoutGrid },
-  { label: "Tech", href: "/skills", icon: Wrench },
-  { label: "Blogs & Research", href: "/blog", icon: NotebookPen },
+  { label: "Projects", href: "/projects", icon: LayoutGrid },
+  { label: "Toolkit", href: "/skills", icon: Wrench },
+  { label: "Writting", href: "/blog", icon: NotebookPen },
   { label: "Contact", href: "/#contact", icon: Mail },
 ];
 
