@@ -60,7 +60,7 @@ function SectionHeading({
         </p>
       </div>
 
-      <h2 className="max-w-3xl font-serif text-3xl font-normal leading-tight tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+      <h2 className="max-w-3xl font-['Archivo',sans-serif] text-3xl font-normal leading-tight tracking-tight text-slate-950 dark:text-white sm:text-4xl">
         {title}
       </h2>
     </header>
@@ -430,7 +430,7 @@ export default async function BlogDetailPage({
             </span>
           </div>
 
-          <h1 className="mt-6 max-w-[920px] font-serif text-4xl font-normal leading-[1.06] tracking-tight text-slate-950 dark:text-white sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="mt-6 max-w-[920px] font-['Archivo',sans-serif] text-4xl font-normal leading-[1.06] tracking-tight text-slate-950 dark:text-white sm:text-5xl md:text-6xl lg:text-7xl">
             Pattern Recognition: From Mathematics to Machine Intelligence
           </h1>
 
@@ -961,7 +961,7 @@ export default async function BlogDetailPage({
                   </p>
                 </div>
 
-                <p className="mt-3 font-serif text-2xl leading-snug text-slate-950 dark:text-white sm:text-3xl">
+                <p className="mt-3 font-['Archivo',sans-serif] text-2xl leading-snug text-slate-950 dark:text-white sm:text-3xl">
                   Notice the structure. Express the rule. Test the prediction.
                 </p>
               </div>

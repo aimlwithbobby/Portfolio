@@ -55,7 +55,7 @@ export default function ContactPage() {
         >
           <span className="fx-label">Get in touch</span>
 
-          <h1 className="mt-3 font-sans text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="mt-3 font-['Archivo',sans-serif] text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
             <span className="text-white">Bobby</span>{" "}
             <span className="text-black dark:text-white">Balyan</span>
           </h1>

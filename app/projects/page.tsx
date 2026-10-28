@@ -6,7 +6,7 @@ export default function ProjectsPage() {
       <div className="mx-auto w-full max-w-none">
         {/* Heading */}
         <header className="mb-10 text-center animate-fade-up">
-          <h1 className="text-4xl font-sans tracking-tight sm:text-5xl">
+          <h1 className="text-4xl font-['Archivo',sans-serif] tracking-tight sm:text-5xl">
             Case Files
           </h1>
         </header>

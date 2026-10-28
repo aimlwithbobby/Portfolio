@@ -99,7 +99,7 @@ export default function SkillsPage() {
     <main className="min-h-screen bg-white px-5 pb-24 pt-12 text- #e6e6e6 sm:px-8 sm:pt-16">
       <div className="mx-auto max-w-[976px]">
         <header className="mb-10 text-center animate-fade-up">
-          <h1 className="text-4xl font-sans tracking-tight sm:text-5xl">
+          <h1 className="text-4xl font-['Archivo',sans-serif] tracking-tight sm:text-5xl">
           Toolkit I use
           </h1>
         </header>

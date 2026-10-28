@@ -118,7 +118,7 @@ export function ProjectGrid({
                       }
                     : undefined
                 }
-                className={`border px-4 py-2 font-sans text-sm transition-colors ${
+                className={`border px-4 py-2 font-['Archivo',sans-serif]  text-sm transition-colors ${
                   selected
                     ? "text-white"
                     : "border-black/15 bg-white text-black hover:border-[#045B96] hover:text-[#045B96] dark:border-white/20 dark:bg-neutral-950 dark:text-white"
@@ -144,7 +144,7 @@ export function ProjectGrid({
               className="group relative border border-black/10 bg-white px-5 transition-colors hover:border-[#045B96]/40 dark:border-white/10 dark:bg-neutral-950 sm:px-7"
             >
               <div className="grid grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-x-3 py-6 sm:grid-cols-[42px_minmax(0,1fr)_minmax(130px,auto)_auto] sm:gap-x-5 sm:py-7">
-                <span className="self-start pt-1.5 font-sans text-sm tabular-nums text-black/50 dark:text-white/50">
+                <span className="self-start pt-1.5 font-['Archivo',sans-serif] text-sm tabular-nums text-black/50 dark:text-white/50">
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
@@ -158,12 +158,12 @@ export function ProjectGrid({
                     }
                     className="text-left sm:pointer-events-none"
                   >
-                    <h3 className="font-sans text-xl font-semibold tracking-tight text-black transition-colors group-hover:text-[#045B96] dark:text-white dark:group-hover:text-[#045B96] sm:text-2xl">
+                    <h3 className="font-['Archivo',sans-serif] text-xl font-semibold tracking-tight text-black transition-colors group-hover:text-[#045B96] dark:text-white dark:group-hover:text-[#045B96] sm:text-2xl">
                       {project.title}
                     </h3>
                   </button>
 
-                  <p className="mt-1.5 line-clamp-2 max-w-2xl font-sans text-sm leading-6 text-black/75 dark:text-white/70 sm:text-base">
+                  <p className="mt-1.5 line-clamp-2 max-w-2xl font-['Archivo',sans-serif] text-sm leading-6 text-black/75 dark:text-white/70 sm:text-base">
                     {project.description}
                   </p>
 
@@ -185,11 +185,11 @@ export function ProjectGrid({
                           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
 
                           <div className="absolute inset-x-0 bottom-0 p-4">
-                            <p className="font-sans text-xl font-semibold tracking-tight text-white">
+                            <p className="font-['Archivo',sans-serif] text-xl font-semibold tracking-tight text-white">
                               {project.title}
                             </p>
 
-                            <span className="mt-3 inline-flex items-center gap-1.5 bg-[#045B96] px-3 py-2 font-sans text-sm font-medium text-white transition-colors hover:bg-[#034775]">
+                            <span className="mt-3 inline-flex items-center gap-1.5 bg-[#045B96] px-3 py-2 font-['Archivo',sans-serif] text-sm font-medium text-white transition-colors hover:bg-[#034775]">
                               View case file
                               <ArrowUpRight size={16} />
                             </span>
@@ -204,14 +204,14 @@ export function ProjectGrid({
                   {project.stack.slice(0, 3).map((tech) => (
                     <span
                       key={tech}
-                      className="font-sans text-sm text-black/70 dark:text-white/70"
+                      className="font-['Archivo',sans-serif] text-sm text-black/70 dark:text-white/70"
                     >
                       {tech}
                     </span>
                   ))}
 
                   {project.stack.length > 3 && (
-                    <span className="font-sans text-sm text-black/45 dark:text-white/45">
+                    <span className="font-['Archivo',sans-serif] text-sm text-black/45 dark:text-white/45">
                       +{project.stack.length - 3}
                     </span>
                   )}
@@ -220,7 +220,7 @@ export function ProjectGrid({
                 <Link
                   href={`/projects/${project.slug}`}
                   onMouseEnter={hidePreview}
-                  className="inline-flex shrink-0 items-center gap-1.5 font-sans text-xs font-medium text-[#045B96] underline decoration-[#045B96] underline-offset-4 transition-opacity hover:opacity-75 sm:text-sm"
+                  className="inline-flex shrink-0 items-center gap-1.5 font-['Archivo',sans-serif] text-xs font-medium text-[#045B96] underline decoration-[#045B96] underline-offset-4 transition-opacity hover:opacity-75 sm:text-sm"
                 >
                   <span className="hidden sm:inline">View case file</span>
                   <span className="sm:hidden">View</span>
@@ -232,7 +232,7 @@ export function ProjectGrid({
                 {project.stack.slice(0, 3).map((tech) => (
                   <span
                     key={tech}
-                    className="font-sans text-sm text-black/70 dark:text-white/70"
+                    className="font-['Archivo',sans-serif] text-sm text-black/70 dark:text-white/70"
                   >
                     {tech}
                   </span>
@@ -244,7 +244,7 @@ export function ProjectGrid({
       </div>
 
       {filteredProjects.length === 0 && (
-        <div className="border border-black/10 bg-white py-12 text-center font-sans text-base text-black/60 dark:border-white/10 dark:bg-neutral-950 dark:text-white/60">
+        <div className="border border-black/10 bg-white py-12 text-center font-['Archivo',sans-serif] text-base text-black/60 dark:border-white/10 dark:bg-neutral-950 dark:text-white/60">
           No projects found in this category.
         </div>
       )}
@@ -271,7 +271,7 @@ export function ProjectGrid({
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
             <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-              <p className="font-sans text-2xl font-semibold tracking-tight text-white">
+              <p className="font-['Archivo',sans-serif] text-2xl font-semibold tracking-tight text-white">
                 {hoveredProject.title}
               </p>
 

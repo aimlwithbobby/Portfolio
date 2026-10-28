@@ -133,7 +133,7 @@ function SectionHeading({
         <Eyebrow>{label}</Eyebrow>
       </div>
 
-      <h2 className="font-serif text-3xl font-normal leading-tight tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+      <h2 className="font-['Archivo',sans-serif] text-3xl font-normal leading-tight tracking-tight text-slate-950 dark:text-white sm:text-4xl">
         {title}
       </h2>
 
@@ -178,7 +178,7 @@ function Metric({
       <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
         {label}
       </p>
-      <p className="mt-1 font-serif text-3xl text-slate-950 dark:text-white sm:text-4xl">
+      <p className="mt-1 font-['Archivo',sans-serif] text-3xl text-slate-950 dark:text-white sm:text-4xl">
         {value}
       </p>
       <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
@@ -399,7 +399,7 @@ export default function SmartphoneAddictionResearchPage() {
             </span>
           </div>
 
-          <h1 className="mt-7 max-w-5xl font-serif text-4xl font-normal leading-[1.08] tracking-tight text-slate-950 dark:text-white sm:text-5xl lg:text-7xl">
+          <h1 className="mt-7 max-w-5xl font-['Archivo',sans-serif] text-4xl font-normal leading-[1.08] tracking-tight text-slate-950 dark:text-white sm:text-5xl lg:text-7xl">
             Smartphone Addiction Detection Using Random Forest and SHAP
             Explainability
           </h1>
@@ -485,7 +485,7 @@ export default function SmartphoneAddictionResearchPage() {
               <p className="text-[10px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
                 {item.label}
               </p>
-              <p className="mt-2 font-serif text-lg text-slate-900 dark:text-white sm:text-xl">
+              <p className="mt-2 font-['Archivo',sans-serif] text-lg text-slate-900 dark:text-white sm:text-xl">
                 {item.value}
               </p>
             </div>
@@ -636,7 +636,7 @@ export default function SmartphoneAddictionResearchPage() {
                   <Eyebrow>Derived feature</Eyebrow>
                 </div>
 
-                <h3 className="mt-4 font-serif text-2xl text-slate-950 dark:text-white">
+                <h3 className="mt-4 font-['Archivo',sans-serif] text-2xl text-slate-950 dark:text-white">
                   Screen-to-Sleep Ratio
                 </h3>
 
@@ -816,7 +816,7 @@ export default function SmartphoneAddictionResearchPage() {
                   <Eyebrow>Project implementation</Eyebrow>
                 </div>
 
-                <h3 className="mt-4 font-serif text-3xl text-slate-950 dark:text-white sm:text-4xl">
+                <h3 className="mt-4 font-['Archivo',sans-serif] text-3xl text-slate-950 dark:text-white sm:text-4xl">
                   Digital Addiction Detection
                 </h3>
 

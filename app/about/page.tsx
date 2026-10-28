@@ -228,7 +228,7 @@ function XIcon() {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-white px-4 pb-16 pt-6 text-slate-800 dark:bg-slate-950 dark:text-slate-200 sm:px-6 sm:pb-20 sm:pt-8 lg:px-8">
+    <main className="min-h-screen bg-white px-4 pb-16 pt-6 font-['Archivo',sans-serif] text-slate-800 dark:bg-slate-950 dark:text-slate-200 sm:px-6 sm:pb-20 sm:pt-8 lg:px-8">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-10">
         {/* Sidebar — unchanged */}
         <aside className="hidden h-[calc(100vh-6rem)] lg:sticky lg:top-24 lg:block">

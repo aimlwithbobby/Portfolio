@@ -13,9 +13,9 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn("max-w-3xl", className)}>
-      <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">{eyebrow}</p>
-      <h1 className="section-title mt-4">{title}</h1>
-      <p className="section-copy">{description}</p>
+      <p className="text-sm font-medium font-['Archivo',sans-serif] uppercase tracking-[0.2em] text-muted-foreground">{eyebrow}</p>
+      <h1 className="section-title font-['Archivo',sans-serif] mt-4">{title}</h1>
+      <p className="section-copy" >{description}</p>
     </div>
   );
 }

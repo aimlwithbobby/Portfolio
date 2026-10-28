@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -30,65 +29,46 @@ export function Hero() {
       </noscript>
 
       <div className="mx-auto flex max-w-6xl flex-col items-center text-center">
-        {/* Name: enters from the left */}
+        {/* Name: slides in from the left, white with soft grey shadow */}
         <motion.p
-          initial={{ x: -70, opacity: 0, color: "#000000" }}
-          animate={{
-            x: 0,
-            opacity: 1,
-            color: ["#000000", "#555555", "#ffffff"],
-            WebkitTextStroke: [
-              "0px transparent",
-              "0.4px #000000",
-              "0.8px #000000",
-            ],
-          }}
-          transition={{
-            x: {
-              duration: 1.1,
-              ease: [0.22, 1, 0.36, 1],
-            },
-            opacity: {
-              duration: 0.8,
-            },
-            color: {
-              duration: 2.8,
-              delay: 0.4,
-              ease: "easeInOut",
-            },
-            WebkitTextStroke: {
-              duration: 2.8,
-              delay: 0.4,
-              ease: "easeInOut",
-            },
-          }}
-          className="hero-name mb-3 self-start text-left text-xl font-semibold tracking-tight sm:mb-4 sm:text-2xl lg:text-3xl"
-        >
-          Bobby Balyan
-        </motion.p>
+  initial={{ x: -120, opacity: 0 }}
+  animate={{ x: 0, opacity: 1 }}
+  transition={{
+    x: { duration: 1.1, ease: [0.22, 1, 0.36, 1] },
+    opacity: { duration: 0.8 },
+  }}
+  className="hero-name mt-6 mb-3 self-start text-center text-xl font-semibold tracking-tight sm:mt-8 sm:mb-4 sm:text-2xl lg:mt-10 lg:text-3xl"
+>
+  <span className="inline-flex items-center font-['Archivo',sans-serif] font-semibold tracking-tight text-[#687281]">
+    Bobby Balyan
+    <span className="ml-1 text-[#1C6CC0]">.</span>
+  </span>
+</motion.p>
 
         <PixelHeading onDone={() => setReady(true)} />
 
         <DetectSubtitle ready={ready} />
 
-        <a
-          href="#about"
-          aria-label="Scroll down to About Me"
-          className={`group mt-20 inline-flex flex-col items-center gap-2.5 text-neutral-400 transition-all duration-700 hover:text-[#045b96] dark:text-neutral-500 dark:hover:text-blue-300 sm:mt-24 ${
-            ready
-              ? "translate-y-0 opacity-100"
-              : "translate-y-2 opacity-0"
+        <div
+          className={`mt-28 transition-all duration-700 sm:mt-36 ${
+            ready ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
           }`}
         >
-          <span className="font-['Archivo',sans-serif] text-[9px] font-medium uppercase tracking-[0.22em] sm:text-[10px]">
-            Scroll to explore
-          </span>
+          <a
+            href="#about"
+            aria-label="Scroll down to About Me"
+            className="group inline-flex animate-bounce flex-col items-center gap-2.5 text- [#6F7887] hover:text-[#045b96] dark:text-white dark:hover:text-blue-300"
+          >
+            <span className="font-['Archivo',sans-serif] text-[11px] font-medium uppercase tracking-[0.22em] [text-shadow:0_2px_4px_rgba(128,128,128,0.45)] sm:text-[13px]">
+              Scroll to explore
+            </span>
 
-          <ChevronDown
-            className="h-4 w-4 animate-bounce sm:h-5 sm:w-5"
-            strokeWidth={1.5}
-          />
-        </a>
+            <ChevronDown
+              className="h-4 w-4 drop-shadow-[0_2px_3px_rgba(128,128,128,0.45)] sm:h-5 sm:w-5"
+              strokeWidth={1.5}
+            />
+          </a>
+        </div>
       </div>
     </section>
   );

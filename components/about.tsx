@@ -39,15 +39,15 @@ export function About() {
       <div className="mx-auto max-w-6xl">
         {/* Section heading */}
         <div className="mb-12 max-w-3xl">
-          <p className="fx-label text-sm font-semibold uppercase tracking-[0.22em] text-[#045b96]">
+          <p className="fx-label text-sm  font-['Archivo',sans-serif] font-semibold uppercase tracking-[0.22em] text-[#045b96]">
             A little about me
           </p>
 
-          <h2 className="mt-4 text-4xl font-medium tracking-tight sm:text-5xl">
+          <h2 className="mt-4 text-4xl  font-['Archivo',sans-serif] font-medium tracking-tight sm:text-5xl">
             Curiosity led me here.
           </h2>
 
-          <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600 dark:text-slate-400 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base font-['Archivo',sans-serif] leading-8 text-slate-600 dark:text-slate-400 sm:text-lg">
             I&apos;m a final-year Computer Science engineering student
             specializing in AI and Machine Learning, interested in the
             connection between mathematical ideas and practical technology.
@@ -69,8 +69,8 @@ export function About() {
             </div>
           </div>
 
-          <div className="space-y-6 text-base leading-8 text-slate-600 dark:text-slate-300 sm:text-[17px]">
-            <h3 className="text-2xl font-medium leading-snug tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+          <div className="space-y-6 text-base leading-8 font-['Archivo',sans-serif] text-slate-600 dark:text-slate-300 sm:text-[17px]">
+            <h3 className="text-2xl font-medium font-['Archivo',sans-serif] leading-snug tracking-tight text-slate-900 dark:text-white sm:text-3xl">
               The moment mathematics started making sense.
             </h3>
 
@@ -102,7 +102,7 @@ export function About() {
 
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 border-b border-[#045b96] pb-1 text-base font-semibold text-[#045b96] transition-colors hover:text-[#034574]"
+              className="inline-flex font-['Archivo',sans-serif] items-center gap-2 border-b border-[#045b96] pb-1 text-base font-semibold text-[#045b96] transition-colors hover:text-[#034574]"
             >
               More about me
               <span aria-hidden="true">↗</span>
