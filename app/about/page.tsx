@@ -260,7 +260,7 @@ export default function AboutPage() {
               className="mt-1 text-center"
             >
               <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Bobby Balyan
+                Bobby
               </h1>
 
               <p className="mt-1 text-sm font-medium text-slate-600 dark:text-slate-300">
@@ -388,7 +388,7 @@ export default function AboutPage() {
 
             <div className="space-y-2.5 text-sm leading-6 text-slate-600 dark:text-slate-300">
               <p>
-                I’m Bobby Balyan, a Computer Science engineering student
+                I’m Bobby, a Computer Science engineering student
                 specializing in Artificial Intelligence and Machine Learning. I
                 enjoy building practical systems that combine AI, software
                 development, and data-driven problem-solving.

@@ -414,7 +414,7 @@ export default function SmartphoneAddictionResearchPage() {
             <div>
               <Eyebrow>Authors</Eyebrow>
               <p className="mt-2 text-sm font-medium text-slate-950 dark:text-white">
-                Bobby Balyan · Yogesh
+                Bobby · Yogesh
               </p>
               <p className="mt-1 text-xs leading-6 text-slate-500 dark:text-slate-400">
                 B.Tech, Computer Science Engineering
