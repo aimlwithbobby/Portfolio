@@ -13,12 +13,12 @@ const navigation = [
 const socialLinks = [
   {
     label: "GitHub",
-    href: "https://github.com/aimlwithbobbybalyan",
+    href: "https://github.com/aimlwithbobby",
     Icon: Github,
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/bobby-balyan-9b1b1127a",
+    href: "https://www.linkedin.com/in/bobbybalyan",
     Icon: Linkedin,
   },
   {

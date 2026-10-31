@@ -12,7 +12,7 @@ import {
 const email = "bobbybalyanaiml@gmail.com";
 const resume =
   "https://drive.google.com/file/d/1Lg46jZ9nSFIbWJE5h0HwLz_D8VUG8pRL/view?usp=sharing";
-const github = "https://github.com/bobby-balyan";
+const github = "https://github.com/aimlwithbobby";
 const linkedin = "https://www.linkedin.com/in/bobbybalyan";
 const x = "https://x.com/_bobbybalyan";
 const whatsapp = "https://wa.me/919256792631";

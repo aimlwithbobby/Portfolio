@@ -125,7 +125,7 @@ export default function ContactPage() {
 
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="https://github.com/aimlwithbobbybalyan"
+                  href="https://github.com/aimlwithbobby"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-lg border border-black/10 px-4 py-3 text-sm transition-colors hover:border-[#4188F6] hover:text-[#4188F6] dark:border-white/10"

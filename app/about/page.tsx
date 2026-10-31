@@ -18,7 +18,7 @@ const resumeUrl =
   "https://drive.google.com/file/d/1Lg46jZ9nSFIbWJE5h0HwLz_D8VUG8pRL/view?usp=sharing";
 
 const email = "bobbybalyanaiml@gmail.com";
-const githubUrl = "https://github.com/bobby-balyan";
+const githubUrl = "https://github.com/aimlwithbobby";
 const linkedinUrl = "https://www.linkedin.com/in/bobbybalyan";
 const xUrl = "https://x.com/_bobbybalyan";
 const whatsappUrl = "https://wa.me/919256792631";
@@ -68,7 +68,7 @@ const projects = [
     description:
       "A locally running RAG system that searches personal documents and answers with citations.",
     stack: ["Python", "Flask", "Ollama", "ChromaDB", "BM25"],
-    href: "https://github.com/aimlwithbobbybalyan/Local-RAG-system",
+    href: "https://github.com/aimlwithbobby/Local-RAG-system",
   },
   {
     title: "Real-Time Pothole Detection System",
