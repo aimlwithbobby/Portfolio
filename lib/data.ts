@@ -19,17 +19,18 @@ export type SkillGroup = {
 export const skillGroups: SkillGroup[] = [];
 
 export const projects = [
-       {
-    title: "Customer-Churn-Analysis & Intelligence",
-    slug: "Churn-Analysis",
-    description: "A data analytics project focused on analyzing customer churn and understanding why customers leave a service. It uses customer, subscription, and support data with **Python and SQL** to identify churn patterns and business insights.",
+   {
+    title: "End-to-End Sales Forecasting & Demand Intelligence System",
+    slug: "SalesForecasting",
+    description: "A complete Machine Learning and Time Series Forecasting project developed as part of a Data Science Internship. This project predicts future sales, detects anomalies, segments products based on demand patterns, and provides an interactive dashboard using Streamlit.",
     longDescription:
-      "eveloped a multi-dimensional churn risk scoring model by synthesising subscription tenure, plan type, and support escalation signals across three relational tables (20+ KPIs), segmented the customer base into risk tiers using composite churn scores, exposed a significant lifetime value gap between churned and retained cohorts, and recommended prioritising Premium annual-plan retention over Basic monthly acquisition to maximise long-term revenue yield.",
-    stack: ["Data Analytics",],
-    github: "https://github.com/aimlwithbobby/Customer-Churn-Analysis",
+      "A complete Machine Learning and Time Series Forecasting project developed as part of a Data Science Internship. This project predicts future sales, detects anomalies, segments products based on demand patterns, and provides an interactive dashboard using Streamlit.",
+    stack: ["Data Analytics", "Machine Leaarning"],
+    github: "https://github.com/aimlwithbobby/SFDIS",
     stars: 1,
-    image: "/churn/chart1.png",
-    category: ["AI", "Data Science"],
+    category: ["AI", "Data Science", "ML"],
+    image: "/SFDIS/dashbord.png",
+    
   },
   {
     title: "Local RAG System",
@@ -67,6 +68,20 @@ export const projects = [
   "/pothole/pothole-result-preview.png",
 ],
   },
+       {
+    title: "Customer-Churn-Analysis & Intelligence",
+    slug: "Churn-Analysis",
+    description: "A data analytics project focused on analyzing customer churn and understanding why customers leave a service. It uses customer, subscription, and support data with **Python and SQL** to identify churn patterns and business insights.",
+    longDescription:
+      "eveloped a multi-dimensional churn risk scoring model by synthesising subscription tenure, plan type, and support escalation signals across three relational tables (20+ KPIs), segmented the customer base into risk tiers using composite churn scores, exposed a significant lifetime value gap between churned and retained cohorts, and recommended prioritising Premium annual-plan retention over Basic monthly acquisition to maximise long-term revenue yield.",
+    stack: ["Data Analytics",],
+    github: "https://github.com/aimlwithbobby/Customer-Churn-Analysis",
+    stars: 1,
+    image: "/churn/chart1.png",
+    category: ["AI", "Data Science"],
+  },
+  
+  
    {
     title: "BargainAI- second hand gadget value analyser ",
     slug: "bargain-ai",
@@ -84,5 +99,6 @@ export const projects = [
   "/bargainai/ss2.png",
 ],
   },
+ 
 
 ];
