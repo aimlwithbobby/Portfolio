@@ -1,138 +1,136 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
 import { projects } from "@/lib/data";
 
-type PageProps = {
-  params: {
-    slug: string;
-  };
-};
-
-export default function ProjectDetailPage({ params }: PageProps) {
+export default function ProjectPage({
+  params,
+}: {
+  params: { slug: string };
+}) {
   const project = projects.find((item) => item.slug === params.slug);
 
   if (!project) {
-    return (
-      <main className="px-4 py-20 text-center text-black dark:text-white">
-        <h1 className="text-2xl font-semibold">Project not found</h1>
-
-        <Link
-          href="/projects"
-          className="mt-4 inline-flex text-sm text-neutral-600 hover:text-black dark:text-slate-400 dark:hover:text-white"
-        >
-          Back to Projects
-        </Link>
-      </main>
-    );
+    notFound();
   }
 
-  const isLocalRag =
-    project.slug.toLowerCase().includes("rag") ||
-    project.title.toLowerCase().includes("rag");
+  const screenshots = project.screenshots?.filter(
+    (screenshot) => screenshot !== project.image,
+  );
 
   return (
-    <main className="min-h-screen px-4 pt-8 pb-24 text-black dark:text-slate-100 sm:px-6">
-      <div className="mx-auto max-w-[850px]">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
+    <main className="min-h-screen bg-[#090b0f] px-5 pb-24 pt-12 text-neutral-100 sm:px-8 sm:pt-16">
+      <article className="mx-auto max-w-5xl">
+        <Link
+          href="/projects"
+          className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] px-4 py-2 text-sm text-neutral-400 transition-colors hover:border-white/20 hover:text-white"
         >
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 text-sm font-medium text-neutral-600 transition hover:text-black dark:text-slate-400 dark:hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Projects
-          </Link>
-        </motion.div>
+          <ArrowLeft size={15} /> All projects
+        </Link>
 
-        <motion.header
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.08 }}
-          className="mt-8 text-center"
-        >
+        <header className="mt-8 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-neutral-500">
+              Project / {project.category.join(" · ")}
+            </p>
+            <h1 className="mt-4 text-4xl font-medium leading-[1.08] tracking-[-0.045em] sm:text-5xl">
+              {project.title}
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-neutral-400">
+              {project.description}
+            </p>
 
-          <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-            {project.title}
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-neutral-600 dark:text-slate-300">
-            {project.longDescription || project.description}
-          </p>
-
-          <div className="mt-6 flex flex-wrap justify-center gap-2">
-            {project.stack.map((item) => (
-              <span
-                key={item}
-                className="rounded-full border border-neutral-200 bg-white/60 px-3 py-1 text-xs font-medium text-neutral-700 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link
-              href={project.github || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 dark:bg-white dark:text-black"
-            >
-              GitHub Repo
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-
-            <Link
-              href={project.demo || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white/70 px-5 py-2.5 text-sm font-medium text-black transition hover:-translate-y-0.5 dark:border-white/10 dark:bg-white/[0.06] dark:text-white"
-            >
-              View Live
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </motion.header>
-        {project.screenshots && project.screenshots.length > 0 && (
-          <section className="mt-14">
-            <div className="text-center">
-              <h2 className="text-2xl font-semibold tracking-tight text-black dark:text-white">
-                Screenshots
-              </h2>
-
-              <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-neutral-600 dark:text-slate-400">
-                A simple visual preview of the project interface.
-              </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {project.stack.map((technology) => (
+                <span
+                  key={technology}
+                  className="rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-1.5 text-xs text-neutral-400"
+                >
+                  {technology}
+                </span>
+              ))}
             </div>
 
-            <div className="mx-auto mt-6 grid max-w-[900px] grid-cols-1 gap-4 md:grid-cols-3">
-              {project.screenshots.slice(0, 3).map((src, index) => (
-                <motion.div
-                  key={src}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.45, delay: 0.12 * index }}
-                  className="overflow-hidden rounded-2xl border border-neutral-200 bg-white/60 p-2 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.06]"
+            <div className="mt-7 flex flex-wrap gap-3">
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-neutral-100 px-4 py-2.5 text-sm font-medium text-neutral-950 transition-colors hover:bg-white"
+                >
+                  <ExternalLink size={16} /> Source
+                  <ArrowUpRight size={14} />
+                </a>
+              )}
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm text-neutral-300 transition-colors hover:border-white/25 hover:text-white"
+                >
+                  Live demo <ArrowUpRight size={14} />
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/[0.08] bg-neutral-900">
+            <Image
+              src={project.image}
+              alt={`${project.title} project preview`}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              className="object-cover"
+            />
+          </div>
+        </header>
+
+        <section className="mt-12 max-w-3xl border-t border-white/[0.08] pt-7">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
+            Overview
+          </p>
+          <p className="mt-3 whitespace-pre-line text-sm leading-7 text-neutral-400 sm:text-base">
+            {project.longDescription}
+          </p>
+        </section>
+
+        {screenshots && screenshots.length > 0 && (
+          <section className="mt-14 border-t border-white/[0.08] pt-8">
+            <div className="mb-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
+                Inside the project
+              </p>
+              <h2 className="mt-2 text-xl font-medium">Screenshots</h2>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {screenshots.map((screenshot, index) => (
+                <div
+                  key={`${screenshot}-${index}`}
+                  className="relative aspect-video overflow-hidden rounded-2xl border border-white/[0.08] bg-neutral-900"
                 >
                   <Image
-                    src={src}
+                    src={screenshot}
                     alt={`${project.title} screenshot ${index + 1}`}
-                    width={900}
-                    height={560}
-                    className="h-[180px] w-full rounded-xl object-cover"
+                    fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    className="object-cover"
                   />
-                </motion.div>
+                </div>
               ))}
             </div>
           </section>
         )}
-      </div>
+
+        {project.stars !== undefined && (
+          <p className="mt-8 text-xs text-neutral-500">
+            {project.stars.toLocaleString()} repository stars
+          </p>
+        )}
+      </article>
     </main>
   );
 }

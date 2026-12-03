@@ -376,7 +376,7 @@ function FeatureChart() {
 
 export default function SmartphoneAddictionResearchPage() {
   return (
-    <main className="min-h-screen text-slate-800 dark:text-slate-200">
+    <main className="min-h-screen bg-[#090b0f] text-slate-200">
       <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-8 sm:px-8 lg:px-12">
         <Link
           href="/blog"
@@ -390,7 +390,7 @@ export default function SmartphoneAddictionResearchPage() {
         </Link>
 
         {/* Publication header */}
-        <header className="mt-9 border-y border-slate-300 py-7 dark:border-white/15 sm:mt-12 sm:py-10">
+        <header className="mt-9 rounded-3xl border border-white/10 bg-white/[0.025] px-5 py-7 sm:mt-12 sm:px-8 sm:py-10">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Eyebrow>Research / Artificial Intelligence</Eyebrow>
             <span className="text-slate-300 dark:text-slate-600">/</span>
@@ -447,7 +447,7 @@ export default function SmartphoneAddictionResearchPage() {
               href={sourceUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-[#174EA6]
+              className="inline-flex items-center gap-2 rounded-full bg-[#174EA6]
  px-5 py-3 text-xs font-medium text-white transition hover:bg-blue-800 dark:bg-[#2563EB]
  dark:hover:bg-blue-500"
             >
@@ -458,7 +458,7 @@ export default function SmartphoneAddictionResearchPage() {
 
             <a
               href="#abstract"
-              className="inline-flex items-center gap-2 border border-slate-300 px-5 py-3 text-xs font-medium text-slate-700 transition hover:border-blue-700 hover:text-[#174EA6] dark:border-white/20 dark:text-slate-300 dark:hover:border-blue-400 dark:hover:text-blue-400"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-3 text-xs font-medium text-slate-700 transition hover:border-blue-700 hover:text-[#174EA6] dark:border-white/20 dark:text-slate-300 dark:hover:border-blue-400 dark:hover:text-blue-400"
             >
               <BookOpen size={16} />
               Read the paper
@@ -676,7 +676,7 @@ export default function SmartphoneAddictionResearchPage() {
                 />
               </div>
 
-              <figure className="mt-9 border border-slate-200 p-4 dark:border-white/15 sm:p-7">
+              <figure className="mt-9 overflow-hidden rounded-2xl border border-white/10 p-4 sm:p-7">
                 <AccuracyChart />
               </figure>
 
@@ -711,7 +711,7 @@ export default function SmartphoneAddictionResearchPage() {
                 description="SHAP values provide a framework for examining how model inputs contribute to individual predictions and global model behavior."
               />
 
-              <figure className="border border-slate-200 p-4 dark:border-white/15 sm:p-7">
+              <figure className="overflow-hidden rounded-2xl border border-white/10 p-4 sm:p-7">
                 <FeatureChart />
               </figure>
 

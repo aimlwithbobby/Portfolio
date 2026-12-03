@@ -1,176 +1,138 @@
-
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { motion } from "framer-motion";
+import Link from "next/link";
 import {
   ArrowUpRight,
-  Mail,
+  CheckCircle2,
   Github,
   Linkedin,
+  Mail,
+  MessageCircle,
   Send,
-  CheckCircle2,
 } from "lucide-react";
-import Link from "next/link";
 
-const EMAIL = "YOUR_EMAIL_HERE";
+const email = "bobbybalyanaiml@gmail.com";
+const whatsappUrl = "https://wa.me/919256792631";
+
+function handleSubmit(event: FormEvent<HTMLFormElement>, setSent: (sent: boolean) => void) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const name = String(data.get("name") ?? "");
+  const senderEmail = String(data.get("email") ?? "");
+  const subject = String(data.get("subject") ?? "Portfolio contact");
+  const message = String(data.get("message") ?? "");
+  const body = [`Name: ${name}`, `Email: ${senderEmail}`, "", message].join("\n");
+
+  window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  setSent(true);
+  form.reset();
+}
 
 export default function ContactPage() {
   const [sent, setSent] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const form = event.currentTarget;
-    const data = new FormData(form);
-
-    const name = String(data.get("name") || "");
-    const senderEmail = String(data.get("email") || "");
-    const subject = String(data.get("subject") || "Portfolio contact");
-    const message = String(data.get("message") || "");
-
-    const body = [
-      `Name: ${name}`,
-      `Email: ${senderEmail}`,
-      "",
-      message,
-    ].join("\n");
-
-    window.location.href =
-      `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    setSent(true);
-    form.reset();
-  }
-
   return (
-    <main className="min-h-screen w-full px-4 pb-24 pt-12 sm:px-6 sm:pt-16 lg:px-10">
-      <div className="mx-auto w-full max-w-[1100px]">
-        {/* Header */}
-        <motion.header
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="mb-14 text-center"
-        >
-          <span className="fx-label">Get in touch</span>
-
-          <h1 className="mt-3 font-['Archivo',sans-serif] text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-            <span className="text-white">Bobby</span>{" "}
-            <span className="text-black dark:text-white">Balyan</span>
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-neutral-500 dark:text-neutral-400 sm:text-base">
-            Have an idea, a project, or an opportunity to discuss?
-            I&apos;d be glad to hear from you.
+    <main className="min-h-screen bg-[#090b0f] px-5 pb-24 pt-16 text-neutral-100 sm:px-8 sm:pt-20">
+      <div className="mx-auto max-w-5xl">
+        <header className="max-w-3xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-neutral-500">
+            Contact / Let&apos;s connect
           </p>
+          <h1 className="mt-5 text-5xl font-medium leading-[1.05] tracking-[-0.05em] sm:text-6xl">
+            Have a good problem?
+            <span className="block text-neutral-500">Let&apos;s work on it.</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-7 text-neutral-400">
+            I&apos;m open to AI/ML opportunities, practical collaborations, and
+            conversations about building useful technology.
+          </p>
+        </header>
 
-          <div className="mx-auto mt-6 h-px w-[120px] bg-gradient-to-r from-transparent via-[#4188F6] to-transparent" />
-        </motion.header>
-
-        {/* Contact layout */}
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
-          {/* Left side */}
-          <motion.aside
-            initial={{ opacity: 0, x: -16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex flex-col"
-          >
-            <span className="text-xs font-medium uppercase tracking-[0.18em] text-[#4188F6]">
-              Contact details
-            </span>
-
-            <h2 className="mt-4 text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white sm:text-3xl">
-              Let&apos;s build something meaningful.
-            </h2>
-
-            <p className="mt-4 text-sm leading-7 text-neutral-500 dark:text-neutral-400">
-              I&apos;m interested in AI/ML, full-stack development,
-              creative ideas, and collaborations that turn concepts
-              into useful products.
+        <div className="mt-10 grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
+          <aside className="rounded-3xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-7">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
+              Direct contact
             </p>
 
-            {/* Email */}
             <a
-              href={`mailto:${EMAIL}`}
-              className="group mt-8 flex items-center gap-4 border-b border-black/10 py-5 dark:border-white/10"
+              href={`mailto:${email}`}
+              className="mt-5 flex items-center gap-4 rounded-2xl border border-white/[0.08] p-4 transition-colors hover:border-blue-300/30 hover:bg-white/[0.025]"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-black/10 dark:border-white/10">
-                <Mail size={19} />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-300/10 text-blue-200">
+                <Mail size={18} />
               </span>
-
               <span className="min-w-0 flex-1">
-                <span className="block text-xs text-neutral-500">
-                  Email me
-                </span>
-                <span className="mt-1 block break-all text-sm font-medium text-neutral-900 dark:text-white">
-                  {EMAIL === "YOUR_EMAIL_HERE"
-                    ? "Add your email address"
-                    : EMAIL}
+                <span className="block text-xs text-neutral-500">Email</span>
+                <span className="mt-1 block break-all text-sm text-neutral-200">
+                  {email}
                 </span>
               </span>
-
-              <ArrowUpRight
-                size={17}
-                className="shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-              />
+              <ArrowUpRight size={16} className="shrink-0 text-neutral-500" />
             </a>
 
-            {/* Social links */}
-            <div className="mt-8">
-              <p className="mb-4 text-xs font-medium uppercase tracking-[0.15em] text-neutral-500">
-                Find me online
-              </p>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 flex items-center gap-4 rounded-2xl border border-white/[0.08] p-4 transition-colors hover:border-emerald-300/30 hover:bg-white/[0.025]"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-300/10 text-emerald-200">
+                <MessageCircle size={18} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs text-neutral-500">WhatsApp</span>
+                <span className="mt-1 block text-sm text-neutral-200">
+                  Send a message
+                </span>
+              </span>
+              <ArrowUpRight size={16} className="shrink-0 text-neutral-500" />
+            </a>
 
-              <div className="flex flex-wrap gap-3">
+            <div className="mt-7 border-t border-white/[0.08] pt-5">
+              <p className="text-xs text-neutral-500">Find me online</p>
+              <div className="mt-3 flex flex-wrap gap-2">
                 <a
                   href="https://github.com/aimlwithbobby"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-black/10 px-4 py-3 text-sm transition-colors hover:border-[#4188F6] hover:text-[#4188F6] dark:border-white/10"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3.5 py-2 text-xs text-neutral-400 transition-colors hover:border-white/25 hover:text-white"
                 >
-                  <Github size={17} />
-                  GitHub
-                  <ArrowUpRight size={14} />
+                  <Github size={14} /> GitHub <ArrowUpRight size={12} />
                 </a>
-
                 <a
-                  href="https://www.linkedin.com/"
+                  href="https://www.linkedin.com/in/bobbybalyan"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-black/10 px-4 py-3 text-sm transition-colors hover:border-[#4188F6] hover:text-[#4188F6] dark:border-white/10"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3.5 py-2 text-xs text-neutral-400 transition-colors hover:border-white/25 hover:text-white"
                 >
-                  <Linkedin size={17} />
-                  LinkedIn
-                  <ArrowUpRight size={14} />
+                  <Linkedin size={14} /> LinkedIn <ArrowUpRight size={12} />
                 </a>
               </div>
             </div>
-          </motion.aside>
+          </aside>
 
-          {/* Right side: form */}
-          <motion.section
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="rounded-xl border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-[#111111] sm:p-8"
-          >
-            <div className="mb-7">
-              <span className="text-xs font-medium uppercase tracking-[0.15em] text-[#4188F6]">
-                Send a message
-              </span>
-              <h2 className="mt-2 text-xl font-semibold text-neutral-900 dark:text-white">
-                Tell me what&apos;s on your mind.
+          <section className="rounded-3xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-7">
+            <div className="mb-6">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
+                Or send a note
+              </p>
+              <h2 className="mt-2 text-xl font-medium text-neutral-100">
+                Tell me what you&apos;re thinking.
               </h2>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <form
+              onSubmit={(event) => handleSubmit(event, setSent)}
+              className="space-y-4"
+            >
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="name"
-                    className="mb-2 block text-sm text-neutral-700 dark:text-neutral-300"
+                    className="mb-2 block text-xs text-neutral-400"
                   >
                     Your name
                   </label>
@@ -178,16 +140,16 @@ export default function ContactPage() {
                     id="name"
                     name="name"
                     type="text"
-                    placeholder="John Doe"
+                    autoComplete="name"
+                    placeholder="Name"
                     required
-                    className="w-full rounded-lg border border-black/10 bg-transparent px-4 py-3 text-sm outline-none transition-colors placeholder:text-neutral-400 focus:border-[#4188F6] dark:border-white/10 dark:text-white"
+                    className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-neutral-600 focus:border-blue-300/50"
                   />
                 </div>
-
                 <div>
                   <label
                     htmlFor="email"
-                    className="mb-2 block text-sm text-neutral-700 dark:text-neutral-300"
+                    className="mb-2 block text-xs text-neutral-400"
                   >
                     Your email
                   </label>
@@ -195,9 +157,10 @@ export default function ContactPage() {
                     id="email"
                     name="email"
                     type="email"
+                    autoComplete="email"
                     placeholder="you@example.com"
                     required
-                    className="w-full rounded-lg border border-black/10 bg-transparent px-4 py-3 text-sm outline-none transition-colors placeholder:text-neutral-400 focus:border-[#4188F6] dark:border-white/10 dark:text-white"
+                    className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-neutral-600 focus:border-blue-300/50"
                   />
                 </div>
               </div>
@@ -205,7 +168,7 @@ export default function ContactPage() {
               <div>
                 <label
                   htmlFor="subject"
-                  className="mb-2 block text-sm text-neutral-700 dark:text-neutral-300"
+                  className="mb-2 block text-xs text-neutral-400"
                 >
                   Subject
                 </label>
@@ -215,14 +178,14 @@ export default function ContactPage() {
                   type="text"
                   placeholder="What would you like to discuss?"
                   required
-                  className="w-full rounded-lg border border-black/10 bg-transparent px-4 py-3 text-sm outline-none transition-colors placeholder:text-neutral-400 focus:border-[#4188F6] dark:border-white/10 dark:text-white"
+                  className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-neutral-600 focus:border-blue-300/50"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="message"
-                  className="mb-2 block text-sm text-neutral-700 dark:text-neutral-300"
+                  className="mb-2 block text-xs text-neutral-400"
                 >
                   Message
                 </label>
@@ -230,46 +193,40 @@ export default function ContactPage() {
                   id="message"
                   name="message"
                   rows={5}
-                  placeholder="Write your message here..."
+                  placeholder="Share a little context..."
                   required
-                  className="w-full resize-y rounded-lg border border-black/10 bg-transparent px-4 py-3 text-sm outline-none transition-colors placeholder:text-neutral-400 focus:border-[#4188F6] dark:border-white/10 dark:text-white"
+                  className="w-full resize-y rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-neutral-600 focus:border-blue-300/50"
                 />
               </div>
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#4188F6] px-5 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#3075e3] sm:w-auto"
+                className="inline-flex items-center gap-2 rounded-full bg-neutral-100 px-5 py-3 text-sm font-medium text-neutral-950 transition-colors hover:bg-white"
               >
-                <Send size={16} />
-                Send message
-                <ArrowUpRight size={16} />
+                <Send size={15} />
+                Prepare email
+                <ArrowUpRight size={15} />
               </button>
 
               {sent && (
                 <p
                   role="status"
-                  className="flex items-center gap-2 text-sm text-green-600"
+                  className="flex items-start gap-2 text-sm leading-6 text-emerald-300"
                 >
-                  <CheckCircle2 size={16} />
-                  Your email app should open with your message prepared.
-                  Send it there to complete delivery.
+                  <CheckCircle2 size={16} className="mt-0.5 shrink-0" />
+                  Your email app should open with this message ready to send.
                 </p>
               )}
             </form>
-          </motion.section>
+          </section>
         </div>
 
-        {/* Footer */}
-        <div className="mt-16 border-t border-black/10 pt-6 text-center dark:border-white/10">
-          <p className="text-xs text-neutral-500">
-            Thanks for stopping by. I look forward to hearing from you.
-          </p>
+        <div className="mt-8 text-center">
           <Link
             href="/"
-            className="mt-3 inline-flex items-center gap-1 text-sm text-neutral-600 transition-colors hover:text-[#4188F6] dark:text-neutral-400"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-neutral-500 transition-colors hover:bg-white/[0.04] hover:text-neutral-200"
           >
-            Back to home
-            <ArrowUpRight size={14} />
+            Back to home <ArrowUpRight size={14} />
           </Link>
         </div>
       </div>

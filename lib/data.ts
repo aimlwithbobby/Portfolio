@@ -25,7 +25,7 @@ export const projects = [
     description: "A complete Machine Learning and Time Series Forecasting project developed as part of a Data Science Internship. This project predicts future sales, detects anomalies, segments products based on demand patterns, and provides an interactive dashboard using Streamlit.",
     longDescription:
       "A complete Machine Learning and Time Series Forecasting project developed as part of a Data Science Internship. This project predicts future sales, detects anomalies, segments products based on demand patterns, and provides an interactive dashboard using Streamlit.",
-    stack: ["Data Analytics", "Machine Leaarning"],
+    stack: ["Data Analytics", "Machine Learning"],
     github: "https://github.com/aimlwithbobby/SFDIS",
     stars: 1,
     category: ["AI", "Data Science", "ML"],

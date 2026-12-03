@@ -3,21 +3,22 @@
 @tailwind utilities;
 
 :root {
-  --background: 185 60% 94%;
-  --foreground: 222 47% 11%;
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215 16% 47%;
-  --border: 214 32% 91%;
-  --card: 0 0% 100%;
+  color-scheme: dark;
+  --background: 225 20% 5%;
+  --foreground: 210 20% 96%;
+  --muted: 225 14% 10%;
+  --muted-foreground: 215 10% 62%;
+  --border: 225 12% 18%;
+  --card: 225 14% 8%;
 }
 
 .dark {
-  --background: 222 47% 6%;
-  --foreground: 210 40% 98%;
-  --muted: 222 30% 12%;
-  --muted-foreground: 215 20% 70%;
-  --border: 222 24% 18%;
-  --card: 222 34% 8%;
+  --background: 225 20% 5%;
+  --foreground: 210 20% 96%;
+  --muted: 225 14% 10%;
+  --muted-foreground: 215 10% 62%;
+  --border: 225 12% 18%;
+  --card: 225 14% 8%;
 }
 
 html {
@@ -27,11 +28,68 @@ html {
 body {
   background: hsl(var(--background));
   color: hsl(var(--foreground));
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Archivo", Arial, Helvetica, sans-serif;
+}
+
+.project-scrollbar {
+  scrollbar-color: #383b42 #15171b;
+  scrollbar-width: thin;
+}
+
+.project-scrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+
+.project-scrollbar::-webkit-scrollbar-track {
+  border-radius: 9999px;
+  background: #15171b;
+}
+
+.project-scrollbar::-webkit-scrollbar-thumb {
+  border: 1px solid #15171b;
+  border-radius: 9999px;
+  background: #383b42;
+}
+
+.project-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #4a4e57;
 }
 
 ::selection {
-  background: rgba(59, 130, 246, 0.2);
+  background: rgba(96, 165, 250, 0.3);
+}
+
+.toolkit-marquee {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 3%,
+    black 97%,
+    transparent
+  );
+}
+
+.toolkit-track {
+  animation: toolkit-scroll 30s linear infinite;
+}
+
+.toolkit-marquee:hover .toolkit-track {
+  animation-play-state: paused;
+}
+
+@keyframes toolkit-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolkit-track {
+    animation: none;
+  }
 }
 
 @layer utilities {
@@ -53,82 +111,14 @@ body {
 }
 
 @keyframes shine {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(500%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(500%);
+  }
 }
+
 .outlined-text {
-  -webkit-text-stroke: 0.07px black;
-}
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-
-.hero-name {
-  font-family: "Instrument Serif", serif;
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: 0.015em;
-
-  color: #000;
-  -webkit-text-stroke: 0.7px #fff;
-  paint-order: stroke fill;
-
-  animation: nameColorReveal 2.2s ease-in-out 0.4s forwards;
-}
-
-@keyframes nameColorReveal {
-  from {
-    color: #000;
-    -webkit-text-stroke-color: #fff;
-  }
-
-  to {
-    color: #fff;
-    -webkit-text-stroke-color: #000;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-name {
-    animation: none;
-    color: #fff;
-    -webkit-text-stroke-color: #000;
-  }
-}
-
-
-.hero-name {
-  font-family: "Instrument Serif", serif;
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: 0.015em;
-  color: #000;
-  -webkit-text-stroke: 0.7px #fff;
-  paint-order: stroke fill;
-
-  opacity: 0;
-  animation: nameFadeIn 2s ease forwards;
-  animation-delay: 0.4s;
-}
-
-@keyframes nameFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-name {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
+  -webkit-text-stroke: 0.07px currentColor;
 }

@@ -1,184 +1,105 @@
+import Link from "next/link";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
-"use client";
-
-import { motion, type Variants } from "framer-motion";
-import { Dices } from "lucide-react";
-
-const skillGroups = [
+const toolGroups = [
   {
-    title: "LLMs & AGENTIC AI",
-    skills: [
-      "RAG",
-      "Ollama",
-      "ChromaDB",
-      "BM25 & Hybrid Search",
-      "Agents & tool use concepts",
-      "Prompt engineering",
-    ],
+    title: "Programming & data",
+    description: "Working with data, analysis, and application logic.",
+    tools: ["Python", "SQL", "NumPy", "Pandas", "JavaScript", "TypeScript"],
   },
   {
-    title: "MACHINE LEARNING",
-    skills: [
-      "Scikit-learn",
-      "PyTorch",
-      "TensorFlow",
-      "Feature engineering",
-      "Model evaluation",
-    ],
+    title: "Machine learning",
+    description: "Training, evaluating, and improving predictive models.",
+    tools: ["Scikit-learn", "PyTorch", "TensorFlow", "Feature engineering"],
   },
   {
-    title: "COMPUTER VISION",
-    skills: [
-      "OpenCV",
-      "YOLOv8",
-      "Object detection",
-      "Image processing",
-      "OCR",
-    ],
+    title: "LLMs & retrieval",
+    description: "Building grounded, useful applications around language models.",
+    tools: ["RAG", "Ollama", "ChromaDB", "BM25", "Embeddings"],
   },
   {
-    title: "PROGRAMMING & DATA",
-    skills: [
-      "Python",
-      "SQL",
-      "JavaScript",
-      "TypeScript",
-      "NumPy",
-      "Pandas",
-    ],
+    title: "Computer vision",
+    description: "Turning image and video data into practical model outputs.",
+    tools: ["OpenCV", "YOLOv8", "Object detection", "OCR", "Image processing"],
   },
   {
-    title: "APPLICATIONS & DEPLOYMENT",
-    skills: [
-      "React",
-      "Next.js",
-      "Node.js",
-      "Flask",
-      "FastAPI",
-      "REST APIs",
-      "Git & GitHub",
-      "Gradio",
-      "Supabase",
-    ],
+    title: "Apps & deployment",
+    description: "Connecting models to interfaces, APIs, and real workflows.",
+    tools: ["Flask", "FastAPI", "React", "Next.js", "Gradio", "Streamlit", "Git"],
   },
 ];
 
-const rowVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 12,
-  },
-  visible: (index: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.45,
-      delay: index * 0.09,
-      ease: "easeOut",
-    },
-  }),
-};
-
-const skillVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 5,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.28,
-      ease: "easeOut",
-    },
-  },
-};
-
 export default function SkillsPage() {
   return (
-    <main className="min-h-screen bg-white px-5 pb-24 pt-12 text- #e6e6e6 sm:px-8 sm:pt-16">
-      <div className="mx-auto max-w-[976px]">
-        <header className="mb-10 text-center animate-fade-up">
-          <h1 className="text-4xl font-['Archivo',sans-serif] tracking-tight sm:text-5xl">
-          Toolkit I use
+    <main className="min-h-screen bg-[#090b0f] px-5 pb-24 pt-16 text-neutral-100 sm:px-8 sm:pt-20">
+      <div className="mx-auto max-w-5xl">
+        <Link
+          href="/about#tools"
+          className="mb-10 inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs text-neutral-400 transition-colors hover:border-[#E6DADC] hover:bg-[#E6DADC] hover:text-black hover:ring-1 hover:ring-[#E6DADC]/60 hover:shadow-[0_0_24px_rgba(230,218,220,0.3)]"
+        >
+          <ArrowLeft size={14} />
+          Back to about
+        </Link>
+
+        <header className="max-w-2xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-neutral-500">
+            Toolkit / 03
+          </p>
+          <h1 className="mt-4 text-4xl font-medium tracking-[-0.04em] sm:text-6xl">
+            Tools I use.
           </h1>
+          <p className="mt-5 text-base leading-7 text-neutral-400">
+            A growing set of tools for exploring data, building AI systems, and
+            turning experiments into useful applications.
+          </p>
         </header>
 
-        <section aria-label="Technical skills">
-          {skillGroups.map((group, index) => (
-            <motion.div
-              key={group.title}
-              custom={index}
-              variants={rowVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              className="grid grid-cols-1 gap-3 border-t border-blue-100 py-5 sm:grid-cols-[208px_minmax(0,1fr)] sm:gap-6 sm:py-[21px]"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <h2 className="pt-0.5 text-[11px] font-bold uppercase leading-5 tracking-[0.14em] text-black sm:text-xs">
-                  {group.title}
-                </h2>
-
-                <motion.span
-                  initial={{ rotate: -90, opacity: 0 }}
-                  whileInView={{ rotate: 0, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.5,
-                    delay: index * 0.09 + 0.12,
-                    ease: "easeOut",
-                  }}
-                  className="text-blue-700 sm:hidden"
-                  aria-hidden="true"
-                >
-                  <Dices size={14} strokeWidth={1.7} />
-                </motion.span>
-              </div>
-
-              <motion.div
-                variants={{
-                  hidden: {},
-                  visible: {
-                    transition: {
-                      staggerChildren: 0.045,
-                      delayChildren: 0.1,
-                    },
-                  },
-                }}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                className="flex flex-wrap items-center gap-x-2 gap-y-2.5 text-[13px] leading-6 sm:gap-x-3"
+        <section
+          aria-label="Tools and technologies"
+          className="mt-10 divide-y divide-white/[0.1] border-y border-white/[0.1]"
+        >
+          {toolGroups.map((group, index) => {
+            return (
+              <article
+                key={group.title}
+                className="group relative grid gap-3 rounded-xl border border-transparent px-4 py-5 transition-all duration-300 hover:border-[#E6DADC] hover:bg-[#E6DADC] hover:ring-1 hover:ring-[#E6DADC]/60 hover:shadow-[0_0_24px_rgba(230,218,220,0.3)] focus-within:border-[#E6DADC] focus-within:bg-[#E6DADC] focus-within:ring-1 focus-within:ring-[#E6DADC]/60 focus-within:shadow-[0_0_24px_rgba(230,218,220,0.3)] sm:grid-cols-[minmax(15rem,0.9fr)_1.1fr] sm:items-center sm:px-6 sm:py-6"
               >
-                {group.skills.map((skill, skillIndex) => (
-                  <motion.span
-                    key={skill}
-                    variants={skillVariants}
-                    className="inline-flex items-center gap-x-2 whitespace-normal"
-                  >
-                    <span className="font-medium text-black transition-colors duration-200 hover:text-blue-700">
-                      {skill}
-                    </span>
+                <div className="flex items-start gap-4">
+                  <span className="pt-0.5 font-mono text-[11px] text-neutral-500 transition-colors group-hover:text-black/60 group-focus-within:text-black/60">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="text-base font-medium text-neutral-100 transition-colors group-hover:text-orange-700 group-focus-within:text-orange-700">
+                      {group.title}
+                    </h2>
+                    <p className="mt-1 text-sm leading-6 text-neutral-500 transition-colors group-hover:text-black group-focus-within:text-black">
+                      {group.description}
+                    </p>
+                  </div>
+                </div>
 
-                    {skillIndex < group.skills.length - 1 && (
-                      <span
-                        className="text-blue-600"
-                        aria-hidden="true"
-                      >
-                        ·
-                      </span>
-                    )}
-                  </motion.span>
-                ))}
-              </motion.div>
-            </motion.div>
-          ))}
-
-          <div className="border-t border-blue-100" />
+                <ul className="flex flex-wrap gap-x-2 gap-y-1 pl-8 sm:pl-0">
+                  {group.tools.map((tool) => (
+                    <li
+                      key={tool}
+                      className="text-sm text-neutral-400 transition-colors group-hover:text-black group-focus-within:text-black"
+                    >
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
         </section>
 
-      
+        <Link
+          href="/projects"
+          className="mt-10 inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-3 text-sm font-medium text-neutral-300 transition-all hover:border-[#E6DADC] hover:bg-[#E6DADC] hover:text-black hover:ring-1 hover:ring-[#E6DADC]/60 hover:shadow-[0_0_24px_rgba(230,218,220,0.3)]"
+        >
+          See the tools in action
+          <ArrowUpRight size={15} />
+        </Link>
       </div>
     </main>
   );

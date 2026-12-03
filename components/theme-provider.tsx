@@ -12,7 +12,7 @@ export function ThemeProvider({
     <NextThemesProvider
       {...props}
       attribute="class"
-      forcedTheme="light"
+      forcedTheme="dark"
       enableSystem={false}
     >
       {children}

@@ -396,7 +396,7 @@ export default async function BlogDetailPage({
   if (!post) notFound();
 
   return (
-    <main className="min-h-screen bg-white text-slate-800 dark:bg-[#101419] dark:text-slate-200">
+    <main className="min-h-screen bg-[#090b0f] text-slate-200">
       <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-7 sm:px-8 sm:pt-10 lg:px-12">
         <div className="flex items-center justify-between border-b border-slate-200 pb-5 dark:border-white/10">
           <Link
@@ -453,7 +453,7 @@ export default async function BlogDetailPage({
           </div>
         </header>
 
-        <figure className="relative border-y border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-white/[0.03]">
+        <figure className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]">
           <Image
             src={post.image}
             alt="Conceptual illustration of pattern recognition and artificial intelligence"
@@ -463,7 +463,7 @@ export default async function BlogDetailPage({
             sizes="(max-width: 768px) 100vw, 1240px"
             className="aspect-[16/8] w-full object-cover sm:aspect-[16/6.5]"
           />
-          <figcaption className="border-t border-slate-200 px-4 py-3 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
+          <figcaption className="border-t border-white/10 px-4 py-3 text-xs text-slate-400">
             Patterns are structures that can be described, visualized, tested,
             and learned from data.
           </figcaption>

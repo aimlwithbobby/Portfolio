@@ -1,74 +1,92 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { PixelHeading } from "./pixel-heading";
-import { DetectSubtitle } from "./detect-subtitle";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+
+const focusAreas = ["Machine learning", "LLMs & RAG", "Computer vision"];
 
 export function Hero() {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setReady(true);
-      return;
-    }
-
-    const timer = window.setTimeout(() => setReady(true), 7000);
-    return () => window.clearTimeout(timer);
-  }, []);
-
   return (
     <section
       id="home"
-      className="hfx relative overflow-hidden px-4 pb-10 pt-3 sm:px-6 sm:pb-12 sm:pt-5 lg:pt-6"
+      className="relative flex min-h-[460px] items-center overflow-hidden px-5 py-12 sm:min-h-[500px] sm:px-8 sm:py-16"
     >
-      <noscript>
-        <style>{`.hfx h1 .ht, .hfx .sub { opacity: 1; }`}</style>
-      </noscript>
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_35%,rgba(59,130,246,0.10),transparent_58%)]" />
 
-      <div className="mx-auto flex max-w-6xl flex-col items-center text-center">
-        {/* Name: slides in from the left, white with soft grey shadow */}
+      <div className="mx-auto w-full max-w-5xl">
         <motion.p
-  initial={{ x: -120, opacity: 0 }}
-  animate={{ x: 0, opacity: 1 }}
-  transition={{
-    x: { duration: 1.1, ease: [0.22, 1, 0.36, 1] },
-    opacity: { duration: 0.8 },
-  }}
-  className="hero-name mt-6 mb-3 self-start text-center text-xl font-semibold tracking-tight sm:mt-8 sm:mb-4 sm:text-2xl lg:mt-10 lg:text-3xl"
->
-  <span className="inline-flex items-center font-['Archivo',sans-serif] font-semibold tracking-tight text-[#687281]">
-    Bobby Balyan
-    <span className="ml-1 text-[#1C6CC0]">.</span>
-  </span>
-</motion.p>
-
-        <PixelHeading onDone={() => setReady(true)} />
-
-        <DetectSubtitle ready={ready} />
-
-        <div
-          className={`mt-28 transition-all duration-700 sm:mt-36 ${
-            ready ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
-          }`}
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5 }}
+          className="mb-8 inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-neutral-400 uppercase"
         >
-          <a
-            href="#about"
-            aria-label="Scroll down to About Me"
-            className="group inline-flex animate-bounce flex-col items-center gap-2.5 text- [#6F7887] hover:text-[#045b96] dark:text-white dark:hover:text-blue-300"
-          >
-            <span className="font-['Archivo',sans-serif] text-[11px] font-medium uppercase tracking-[0.22em] [text-shadow:0_2px_4px_rgba(128,128,128,0.45)] sm:text-[13px]">
-              Scroll to explore
-            </span>
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.7)]" />
+          AI/ML Engineer <span className="text-neutral-600">—</span> India
+        </motion.p>
 
-            <ChevronDown
-              className="h-4 w-4 drop-shadow-[0_2px_3px_rgba(128,128,128,0.45)] sm:h-5 sm:w-5"
-              strokeWidth={1.5}
-            />
-          </a>
-        </div>
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.65, delay: 0.08 }}
+          className="max-w-4xl text-5xl font-medium leading-[1.04] tracking-[-0.055em] text-neutral-100 sm:text-6xl md:text-7xl lg:text-[88px]"
+        >
+          Building AI that works{" "}
+          <span className="text-neutral-500">beyond the demo.</span>
+        </motion.h1>
+
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55, delay: 0.16 }}
+          className="mt-8 flex flex-col gap-8 sm:mt-10 sm:flex-row sm:items-end sm:justify-between"
+        >
+          <div className="max-w-lg">
+            <p className="text-base leading-7 text-neutral-400 sm:text-lg sm:leading-8">
+              I&apos;m  — an AI/ML engineer focused on practical
+              machine learning, local LLMs, and useful products.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-x-3 gap-y-2 font-mono text-xs text-neutral-500">
+              {focusAreas.map((area) => (
+                <span key={area} className="rounded-full border border-white/10 px-3 py-1.5">
+                  {area}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-3">
+            <Link
+              href="#projects"
+              className="inline-flex items-center gap-2 rounded-full bg-neutral-100 px-5 py-3 text-sm font-medium text-neutral-950 transition-colors hover:bg-white"
+            >
+              Explore projects
+              <ArrowDown size={15} />
+            </Link>
+            <Link
+              href="#contact"
+              aria-label="Contact Bobby"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-neutral-300 transition-colors hover:border-white/40 hover:text-white"
+            >
+              <ArrowUpRight size={17} />
+            </Link>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.45, delay: 0.2 }}
+          className="mt-8 flex items-center gap-4 border-t border-white/10 pt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-600 sm:mt-10"
+        >
+          <span>Selected work</span>
+          <span className="h-px w-12 bg-neutral-700" />
+          <span>Machine learning · LLMs · Vision</span>
+        </motion.div>
       </div>
     </section>
   );
