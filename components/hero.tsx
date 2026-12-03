@@ -23,7 +23,7 @@ export function Hero() {
           className="mb-8 inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-neutral-400 uppercase"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.7)]" />
-          AI/ML Engineer <span className="text-neutral-600">—</span> India
+          AI/ML Engineer <span className="text-neutral-600">|</span> India
         </motion.p>
 
         <motion.h1
@@ -46,7 +46,7 @@ export function Hero() {
         >
           <div className="max-w-lg">
             <p className="text-base leading-7 text-neutral-400 sm:text-lg sm:leading-8">
-              I&apos;m  — an AI/ML engineer focused on practical
+              I&apos;m an AI/ML engineer focused on practical
               machine learning, local LLMs, and useful products.
             </p>
             <div className="mt-5 flex flex-wrap gap-x-3 gap-y-2 font-mono text-xs text-neutral-500">
@@ -74,18 +74,6 @@ export function Hero() {
               <ArrowUpRight size={17} />
             </Link>
           </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.6 }}
-          transition={{ duration: 0.45, delay: 0.2 }}
-          className="mt-8 flex items-center gap-4 border-t border-white/10 pt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-600 sm:mt-10"
-        >
-          <span>Selected work</span>
-          <span className="h-px w-12 bg-neutral-700" />
-          <span>Machine learning · LLMs · Vision</span>
         </motion.div>
       </div>
     </section>
