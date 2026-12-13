@@ -127,9 +127,9 @@ export function ProjectGrid({
           return (
             <article
               key={project.slug}
-              className="group relative grid min-h-[320px] grid-cols-[minmax(0,1fr)_35%] overflow-hidden border border-[#e7e0d5] bg-[#fffdf8] shadow-[0_8px_28px_rgba(50,40,25,0.06)] transition-all duration-300 before:absolute before:left-0 before:top-0 before:z-10 before:h-1 before:w-full before:bg-[#045B96] hover:-translate-y-1 hover:border-[#045B96]/40 hover:shadow-[0_18px_40px_rgba(30,70,100,0.12)] dark:border-white/10 dark:bg-neutral-950 sm:min-h-[360px] sm:grid-cols-[minmax(0,1fr)_38%]"
+              className="group relative grid grid-cols-1 overflow-hidden border border-[#e7e0d5] bg-[#fffdf8] shadow-[0_8px_28px_rgba(50,40,25,0.06)] transition-all duration-300 before:absolute before:left-0 before:top-0 before:z-10 before:h-1 before:w-full before:bg-[#045B96] hover:-translate-y-1 hover:border-[#045B96]/40 hover:shadow-[0_18px_40px_rgba(30,70,100,0.12)] dark:border-white/10 dark:bg-neutral-950 md:min-h-[360px] md:grid-cols-[minmax(0,1fr)_38%]"
             >
-              <div className="flex min-w-0 flex-col p-5 sm:p-8">
+              <div className="flex min-w-0 flex-col p-4 sm:p-8">
                 <div className="flex items-start gap-4">
                   <span className="pt-1 font-['Archivo',sans-serif] text-sm tabular-nums text-black/45 dark:text-white/45">
                     {String(index + 1).padStart(2, "0")}
@@ -163,11 +163,11 @@ export function ProjectGrid({
                   )}
                 </div>
 
-                <div className="mt-auto flex flex-wrap items-center gap-3 pt-6 pl-8">
+                <div className="mt-auto flex flex-wrap items-center gap-2 pt-6 pl-0 sm:gap-3 sm:pl-8">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(projectDetails)}
-                    className="inline-flex items-center gap-1.5 bg-[#045B96] px-4 py-2.5 font-['Archivo',sans-serif] text-sm font-medium text-white transition-colors hover:bg-[#034775]"
+                    className="inline-flex items-center gap-1.5 bg-[#045B96] px-3 py-2.5 font-['Archivo',sans-serif] text-xs sm:px-4 sm:text-sm font-medium text-white transition-colors hover:bg-[#034775]"
                   >
                     View case file
                     <ArrowUpRight size={16} />
@@ -178,7 +178,7 @@ export function ProjectGrid({
                       href={project.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 border border-black/15 px-4 py-2.5 font-['Archivo',sans-serif] text-sm font-medium text-black transition-colors hover:border-[#045B96] hover:text-[#045B96] dark:border-white/20 dark:text-white dark:hover:border-[#045B96] dark:hover:text-[#045B96]"
+                      className="inline-flex items-center gap-1.5 border border-black/15 px-3 py-2.5 font-['Archivo',sans-serif] text-xs sm:px-4 sm:text-sm font-medium text-black transition-colors hover:border-[#045B96] hover:text-[#045B96] dark:border-white/20 dark:text-white dark:hover:border-[#045B96] dark:hover:text-[#045B96]"
                     >
                       {isGitHub ? "View on GitHub" : "View source"}
                       <ExternalLink size={15} />
@@ -190,7 +190,7 @@ export function ProjectGrid({
                       href={liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 border border-black/15 px-4 py-2.5 font-['Archivo',sans-serif] text-sm font-medium text-black transition-colors hover:border-[#045B96] hover:text-[#045B96] dark:border-white/20 dark:text-white dark:hover:border-[#045B96] dark:hover:text-[#045B96]"
+                      className="inline-flex items-center gap-1.5 border border-black/15 px-3 py-2.5 font-['Archivo',sans-serif] text-xs sm:px-4 sm:text-sm font-medium text-black transition-colors hover:border-[#045B96] hover:text-[#045B96] dark:border-white/20 dark:text-white dark:hover:border-[#045B96] dark:hover:text-[#045B96]"
                     >
                       View live
                       <ExternalLink size={15} />
@@ -203,7 +203,7 @@ export function ProjectGrid({
                 type="button"
                 onClick={() => setSelectedProject(projectDetails)}
                 aria-label={`Open ${project.title} case file`}
-                className="relative min-h-full overflow-hidden border-l border-[#e7e0d5] bg-[#f1eee8] text-left dark:border-white/10 dark:bg-white/5"
+                className="relative aspect-[16/9] w-full overflow-hidden border-t border-[#e7e0d5] bg-[#f1eee8] text-left dark:border-white/10 dark:bg-white/5 md:aspect-auto md:min-h-full md:border-l md:border-t-0"
               >
                 <Image
                   src={project.image}
@@ -292,7 +292,7 @@ export function ProjectGrid({
                         href={selectedProject.github}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 bg-[#045B96] px-4 py-2.5 font-['Archivo',sans-serif] text-sm font-medium text-white transition-colors hover:bg-[#034775]"
+                        className="inline-flex items-center gap-2 bg-[#045B96] px-3 py-2.5 font-['Archivo',sans-serif] text-xs sm:px-4 sm:text-sm font-medium text-white transition-colors hover:bg-[#034775]"
                       >
                         View on GitHub
                         <ExternalLink size={15} />
@@ -312,7 +312,7 @@ export function ProjectGrid({
                         }
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 border border-black/15 px-4 py-2.5 font-['Archivo',sans-serif] text-sm font-medium transition-colors hover:border-[#045B96] hover:text-[#045B96] dark:border-white/20"
+                        className="inline-flex items-center gap-2 border border-black/15 px-3 py-2.5 font-['Archivo',sans-serif] text-xs sm:px-4 sm:text-sm font-medium transition-colors hover:border-[#045B96] hover:text-[#045B96] dark:border-white/20"
                       >
                         View live
                         <ArrowUpRight size={15} />
