@@ -52,10 +52,10 @@ function SectionHeading({
       className="scroll-mt-24 border-t border-slate-200 pt-5 dark:border-white/15"
     >
       <div className="mb-3 flex items-center gap-3">
-        <span className="font-mono text-xs text-[#174EA6] dark:text-blue-300">
+        <span className="font-mono text-xs text-[#B42318] dark:text-red-300">
           {number}
         </span>
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#174EA6] dark:text-blue-300 sm:text-xs">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B42318] dark:text-red-300 sm:text-xs">
           {eyebrow}
         </p>
       </div>
@@ -149,7 +149,7 @@ function SequenceGraph() {
               stroke="currentColor"
               strokeOpacity="0.06"
             />
-            <circle cx={x} cy={y} r="4.5" fill="#174EA6" />
+            <circle cx={x} cy={y} r="4.5" fill="#B42318" />
             <text
               x={x}
               y={y - 10}
@@ -177,7 +177,7 @@ function SequenceGraph() {
       <polyline
         points={points}
         fill="none"
-        stroke="#174EA6"
+        stroke="#B42318"
         strokeWidth="2.5"
         strokeLinejoin="round"
       />
@@ -306,7 +306,7 @@ function FunctionComparisonGraph() {
       <path
         d={makePath((x) => x + 1)}
         fill="none"
-        stroke="#174EA6"
+        stroke="#B42318"
         strokeWidth="2.5"
       />
 
@@ -325,7 +325,7 @@ function FunctionComparisonGraph() {
       />
 
       <g fontSize="11" fill="currentColor">
-        <line x1="72" x2="92" y1="278" y2="278" stroke="#174EA6" strokeWidth="3" />
+        <line x1="72" x2="92" y1="278" y2="278" stroke="#B42318" strokeWidth="3" />
         <text x="98" y="282">Linear: y = x + 1</text>
 
         <line x1="250" x2="270" y1="278" y2="278" stroke="#2563EB" strokeWidth="3" />
@@ -358,7 +358,7 @@ function DifferenceTable() {
               <th
                 className={`py-3 pr-4 font-medium ${
                   i === 0
-                    ? "text-[#174EA6] dark:text-blue-300"
+                    ? "text-[#B42318] dark:text-red-300"
                     : "text-slate-600 dark:text-slate-300"
                 }`}
               >
@@ -370,7 +370,7 @@ function DifferenceTable() {
                   key={`${row.label}-${j}`}
                   className={`px-3 py-3 text-center font-mono tabular-nums ${
                     i === 3 && j >= 2
-                      ? "font-semibold text-[#174EA6] dark:text-blue-300"
+                      ? "font-semibold text-[#B42318] dark:text-red-300"
                       : "text-slate-600 dark:text-slate-300"
                   }`}
                 >
@@ -396,12 +396,12 @@ export default async function BlogDetailPage({
   if (!post) notFound();
 
   return (
-    <main className="min-h-screen bg-white text-slate-800 dark:bg-[#101419] dark:text-slate-200">
-      <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-7 sm:px-8 sm:pt-10 lg:px-12">
+    <main className="min-h-screen bg-[#f3f0e9] px-3 py-5 text-slate-800 dark:bg-[#171313] dark:text-slate-200 sm:px-6 sm:py-10">
+      <div className="relative mx-auto max-w-[1240px] overflow-hidden border border-[#e7e0d5] bg-[#fffdf8] px-5 pb-16 pt-7 shadow-[0_20px_70px_rgba(60,40,25,0.10)] before:absolute before:left-0 before:top-0 before:h-1 before:w-full before:bg-[#B42318] dark:border-red-950 dark:bg-[#1b1717] dark:shadow-[0_20px_70px_rgba(0,0,0,0.35)] sm:px-8 sm:pb-24 sm:pt-10 lg:px-12">
         <div className="flex items-center justify-between border-b border-slate-200 pb-5 dark:border-white/10">
           <Link
-            href="/blog"
-            className="group inline-flex items-center gap-2 text-xs font-medium text-slate-500 transition hover:text-[#174EA6] dark:text-slate-400 dark:hover:text-blue-300"
+            href="/blog?embed=1"
+            className="group inline-flex items-center gap-2 text-xs font-medium text-slate-500 transition hover:text-[#B42318] dark:text-slate-400 dark:hover:text-red-300"
           >
             <ArrowLeft
               size={15}
@@ -417,8 +417,12 @@ export default async function BlogDetailPage({
         </div>
 
         <header className="mx-auto max-w-[980px] pb-8 pt-10 sm:pt-14">
+          <div className="mb-6 inline-flex items-center gap-2 border border-red-200 bg-red-50 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-red-800 dark:border-red-950 dark:bg-red-950/30 dark:text-red-300">
+            <BookOpen size={14} />
+            PDF DOCUMENT
+          </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-            <span className="font-semibold uppercase tracking-[0.14em] text-[#174EA6] dark:text-blue-300">
+            <span className="font-semibold uppercase tracking-[0.14em] text-[#B42318] dark:text-red-300">
               {post.tag}
             </span>
             <span className="text-slate-300 dark:text-slate-600">/</span>
@@ -439,7 +443,7 @@ export default async function BlogDetailPage({
           </p>
 
           <div className="mt-7 flex items-center gap-3 border-t border-slate-200 pt-5 dark:border-white/10">
-            <div className="flex h-10 w-10 items-center justify-center border border-[#174EA6]/30 bg-[#174EA6]/5 text-xs font-bold text-[#174EA6] dark:text-blue-300">
+            <div className="flex h-10 w-10 items-center justify-center border border-[#B42318]/30 bg-[#B42318]/5 text-xs font-bold text-[#B42318] dark:text-red-300">
               BB
             </div>
             <div>
@@ -512,7 +516,7 @@ export default async function BlogDetailPage({
 
               <div className="grid gap-0 border-y border-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-slate-200 dark:border-white/10 dark:sm:divide-white/10">
                 <div className="py-5 sm:pr-5">
-                  <p className="font-mono text-xs text-[#174EA6] dark:text-blue-300">
+                  <p className="font-mono text-xs text-[#B42318] dark:text-red-300">
                     01 / REPEAT
                   </p>
                   <h3 className="mt-3 text-sm font-semibold text-slate-900 dark:text-white">
@@ -524,7 +528,7 @@ export default async function BlogDetailPage({
                 </div>
 
                 <div className="border-t border-slate-200 py-5 sm:border-t-0 sm:px-5 dark:border-white/10">
-                  <p className="font-mono text-xs text-[#174EA6] dark:text-blue-300">
+                  <p className="font-mono text-xs text-[#B42318] dark:text-red-300">
                     02 / RULE
                   </p>
                   <h3 className="mt-3 text-sm font-semibold text-slate-900 dark:text-white">
@@ -536,7 +540,7 @@ export default async function BlogDetailPage({
                 </div>
 
                 <div className="border-t border-slate-200 py-5 sm:border-t-0 sm:pl-5 dark:border-white/10">
-                  <p className="font-mono text-xs text-[#174EA6] dark:text-blue-300">
+                  <p className="font-mono text-xs text-[#B42318] dark:text-red-300">
                     03 / TEST
                   </p>
                   <h3 className="mt-3 text-sm font-semibold text-slate-900 dark:text-white">
@@ -581,8 +585,8 @@ export default async function BlogDetailPage({
                 generated by squaring each positive integer:
               </p>
 
-              <div className="border-l-2 border-[#174EA6] bg-[#174EA6]/[0.045] px-5 py-4 dark:bg-blue-400/[0.06]">
-                <p className="font-mono text-sm text-[#174EA6] dark:text-blue-300 sm:text-base">
+              <div className="border-l-2 border-[#B42318] bg-[#B42318]/[0.045] px-5 py-4 dark:bg-red-400/[0.06]">
+                <p className="font-mono text-sm text-[#B42318] dark:text-red-300 sm:text-base">
                   aₙ = n²
                 </p>
                 <p className="mt-2 text-sm leading-7">
@@ -661,7 +665,7 @@ export default async function BlogDetailPage({
 
               <div className="space-y-3">
                 <div className="grid grid-cols-[110px_minmax(0,1fr)] gap-4 border-b border-slate-200 pb-3 dark:border-white/10">
-                  <p className="font-mono text-xs text-[#174EA6] dark:text-blue-300">
+                  <p className="font-mono text-xs text-[#B42318] dark:text-red-300">
                     Linear
                   </p>
                   <p className="text-sm leading-7">
@@ -671,7 +675,7 @@ export default async function BlogDetailPage({
                 </div>
 
                 <div className="grid grid-cols-[110px_minmax(0,1fr)] gap-4 border-b border-slate-200 pb-3 dark:border-white/10">
-                  <p className="font-mono text-xs text-[#174EA6] dark:text-blue-300">
+                  <p className="font-mono text-xs text-[#B42318] dark:text-red-300">
                     Quadratic
                   </p>
                   <p className="text-sm leading-7">
@@ -681,7 +685,7 @@ export default async function BlogDetailPage({
                 </div>
 
                 <div className="grid grid-cols-[110px_minmax(0,1fr)] gap-4 border-b border-slate-200 pb-3 dark:border-white/10">
-                  <p className="font-mono text-xs text-[#174EA6] dark:text-blue-300">
+                  <p className="font-mono text-xs text-[#B42318] dark:text-red-300">
                     Exponential
                   </p>
                   <p className="text-sm leading-7">
@@ -867,7 +871,7 @@ export default async function BlogDetailPage({
                     key={title}
                     className="grid grid-cols-[42px_minmax(0,1fr)] gap-4 border-b border-slate-200 py-4 dark:border-white/10 sm:grid-cols-[54px_minmax(0,1fr)] sm:py-5"
                   >
-                    <span className="font-mono text-xs text-[#174EA6] dark:text-blue-300">
+                    <span className="font-mono text-xs text-[#B42318] dark:text-red-300">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <div>
@@ -950,13 +954,13 @@ export default async function BlogDetailPage({
                 examples that first inspired it.
               </p>
 
-              <div className="border-y border-[#174EA6]/30 py-6 dark:border-blue-300/25">
+              <div className="border-y border-[#B42318]/30 py-6 dark:border-red-300/25">
                 <div className="flex items-center gap-3">
                   <Sigma
                     size={19}
-                    className="text-[#174EA6] dark:text-blue-300"
+                    className="text-[#B42318] dark:text-red-300"
                   />
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#174EA6] dark:text-blue-300">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B42318] dark:text-red-300">
                     The central idea
                   </p>
                 </div>
@@ -971,7 +975,7 @@ export default async function BlogDetailPage({
               <div className="flex items-start gap-3 border border-slate-200 p-4 dark:border-white/10 sm:p-5">
                 <Sparkles
                   size={18}
-                  className="mt-0.5 shrink-0 text-[#174EA6] dark:text-blue-300"
+                  className="mt-0.5 shrink-0 text-[#B42318] dark:text-red-300"
                 />
                 <p className="text-sm leading-7 text-slate-600 dark:text-slate-400">
                   The graphs and number sequences in this article are
@@ -983,8 +987,8 @@ export default async function BlogDetailPage({
           </article>
 
           <aside className="lg:sticky lg:top-8 lg:self-start">
-            <div className="border-t-2 border-[#174EA6] pt-4 dark:border-blue-400">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#174EA6] dark:text-blue-300">
+            <div className="border-t-2 border-[#B42318] pt-4 dark:border-red-400">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B42318] dark:text-red-300">
                 In this article
               </p>
 
@@ -993,7 +997,7 @@ export default async function BlogDetailPage({
                   <a
                     key={section.id}
                     href={`#${section.id}`}
-                    className="grid grid-cols-[22px_minmax(0,1fr)] gap-2 border-b border-slate-200 py-3 text-xs leading-5 text-slate-500 transition hover:text-[#174EA6] dark:border-white/10 dark:text-slate-400 dark:hover:text-blue-300"
+                    className="grid grid-cols-[22px_minmax(0,1fr)] gap-2 border-b border-slate-200 py-3 text-xs leading-5 text-slate-500 transition hover:text-[#B42318] dark:border-white/10 dark:text-slate-400 dark:hover:text-red-300"
                   >
                     <span className="font-mono text-[10px] text-slate-400">
                       {String(index + 1).padStart(2, "0")}
@@ -1014,10 +1018,10 @@ export default async function BlogDetailPage({
 
         <footer className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 dark:border-white/10">
           <Link
-            href="/blog"
-            className="group inline-flex items-center gap-3 border border-slate-200 px-4 py-3 transition hover:border-[#174EA6]/50 hover:bg-[#174EA6]/[0.04] dark:border-white/10 dark:hover:bg-white/[0.04]"
+            href="/blog?embed=1"
+            className="group inline-flex items-center gap-3 border border-slate-200 px-4 py-3 transition hover:border-[#B42318]/50 hover:bg-[#B42318]/[0.04] dark:border-white/10 dark:hover:bg-white/[0.04]"
           >
-            <span className="flex h-8 w-8 items-center justify-center bg-[#174EA6]/[0.08] text-[#174EA6] dark:text-blue-300">
+            <span className="flex h-8 w-8 items-center justify-center bg-[#B42318]/[0.08] text-[#B42318] dark:text-red-300">
               <ArrowLeft size={16} />
             </span>
 
@@ -1037,8 +1041,8 @@ export default async function BlogDetailPage({
           </Link>
 
           <Link
-            href="/blog"
-            className="inline-flex items-center gap-1.5 py-2 text-xs font-medium text-slate-500 transition hover:text-[#174EA6] dark:hover:text-blue-300"
+            href="/blog?embed=1"
+            className="inline-flex items-center gap-1.5 py-2 text-xs font-medium text-slate-500 transition hover:text-[#B42318] dark:hover:text-red-300"
           >
             More articles <ArrowUpRight size={14} />
           </Link>

@@ -1,11 +1,12 @@
-
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import "./globals.css";
 import "./hero-fx.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { LocationClock } from "@/components/location-clock";
+import { SiteChrome } from "@/components/site-chrome";
 
 export const metadata: Metadata = {
   title: "Bobby | AIML Engineer",
@@ -36,7 +37,6 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <div className="relative min-h-screen text-foreground">
-
             {/* Permanent Light Mode Background */}
             <div
               className="pointer-events-none fixed inset-0 -z-10 backdrop-blur-[6px]"
@@ -46,12 +46,20 @@ export default function RootLayout({
               }}
             />
 
-            {/* UI */}
-            <LocationClock />
-            <Navbar />
-            {children}
-            <Footer />
+            <Suspense fallback={null}>
+              <SiteChrome>
+                <LocationClock />
+                <Navbar />
+              </SiteChrome>
+            </Suspense>
 
+            {children}
+
+            <Suspense fallback={null}>
+              <SiteChrome>
+                <Footer />
+              </SiteChrome>
+            </Suspense>
           </div>
         </ThemeProvider>
       </body>

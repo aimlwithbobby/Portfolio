@@ -126,7 +126,8 @@ export function PixelHeading({ onDone }: { onDone: () => void }) {
     };
 
     const play = () => {
-      if (!alive || playing || RM) return;
+      if (!alive || playing) return;
+      if (RM) { reveal(); return; }
       let B: ReturnType<typeof build>;
       try { B = build(); } catch { reveal(); return; }
       if (!B.P.length) { reveal(); return; }
@@ -140,7 +141,7 @@ export function PixelHeading({ onDone }: { onDone: () => void }) {
       fc.setTransform(dpr, 0, 0, dpr, 0, 0);
       fxc.style.transition = "none"; fxc.classList.remove("off"); void fxc.offsetWidth; fxc.style.transition = "";
 
-      const fly = getComputedStyle(h1).getPropertyValue("--fx-fly").trim() || "#3b82f6"; // colour of pixels in flight
+      const fly = getComputedStyle(h1).getPropertyValue("--fx-fly").trim() || "#045B96"; // colour of pixels in flight
       const t0 = performance.now();
       const frame = (now: number) => {
         if (my !== tok) return;
@@ -191,7 +192,10 @@ export function PixelHeading({ onDone }: { onDone: () => void }) {
   }, []);
 
   return (
-    <h1 ref={h1Ref} className={fx ? "fx" : undefined}>
+    <h1
+      ref={h1Ref}
+      className={`${fx ? "fx " : ""}relative mx-auto w-full max-w-5xl text-balance font-[Instrument_Serif,serif] text-[clamp(2.75rem,7vw,6.5rem)] font-normal leading-[0.98] tracking-[-0.035em] text-slate-950 dark:text-white`}
+    >
       <span className="ht" ref={htRef}>
         I build <span className="g">intelligent systems</span> that ship.
       </span>

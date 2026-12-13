@@ -107,7 +107,7 @@ function Eyebrow({
   children: React.ReactNode;
 }) {
   return (
-    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#174EA6] dark:text-blue-400 sm:text-xs">
+    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#B42318] dark:text-red-400 sm:text-xs">
       {children}
     </p>
   );
@@ -127,7 +127,7 @@ function SectionHeading({
   return (
     <header className="mb-7 sm:mb-9">
       <div className="mb-3 flex items-center gap-3">
-        <span className="font-mono text-xs text-[#174EA6] dark:text-blue-400">
+        <span className="font-mono text-xs text-[#B42318] dark:text-red-400">
           {number}
         </span>
         <Eyebrow>{label}</Eyebrow>
@@ -173,8 +173,8 @@ function Metric({
   detail: string;
 }) {
   return (
-    <div className="border-l-2 border-[#174EA6]
- py-1 pl-4 dark:border-blue-400">
+    <div className="border-l-2 border-[#B42318]
+ py-1 pl-4 dark:border-red-400">
       <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
         {label}
       </p>
@@ -207,7 +207,7 @@ function AccuracyChart() {
           </p>
         </div>
 
-        <span className="border border-blue-700/30 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-blue-800 dark:border-blue-400/30 dark:text-blue-300">
+        <span className="border border-red-700/30 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-red-800 dark:border-red-400/30 dark:text-red-300">
           Scale: 0–100%
         </span>
       </div>
@@ -354,7 +354,7 @@ function FeatureChart() {
             <div className="ml-7 h-2 w-[calc(100%-1.75rem)] bg-slate-100 dark:bg-white/[0.07]">
               <div
                 className="h-full bg-[#2563EB]
- dark:bg-blue-400"
+ dark:bg-red-400"
                 style={{
                   width: `${(feature.value / maxValue) * 100}%`,
                   opacity: Math.max(0.55, 1 - index * 0.045),
@@ -376,11 +376,14 @@ function FeatureChart() {
 
 export default function SmartphoneAddictionResearchPage() {
   return (
-    <main className="min-h-screen text-slate-800 dark:text-slate-200">
-      <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-8 sm:px-8 lg:px-12">
-        <Link
-          href="/blog"
-          className="group inline-flex items-center gap-2 text-xs font-medium text-slate-500 transition hover:text-[#174EA6] dark:text-slate-400 dark:hover:text-blue-400"
+    <main className="min-h-screen bg-[#f3f0e9] px-3 py-5 text-slate-800 dark:bg-[#171313] dark:text-slate-200 sm:px-6 sm:py-10">
+      <div className="relative mx-auto max-w-[1240px] overflow-hidden border border-[#e7e0d5] bg-[#fffdf8] px-5 pb-16 pt-7 shadow-[0_20px_70px_rgba(60,40,25,0.10)] before:absolute before:left-0 before:top-0 before:h-1 before:w-full before:bg-[#B42318] dark:border-red-950 dark:bg-[#1b1717] dark:shadow-[0_20px_70px_rgba(0,0,0,0.35)] sm:px-8 sm:pb-24 sm:pt-10 lg:px-12">
+        <div className="mb-6 mt-2 inline-flex items-center gap-2 border border-red-200 bg-red-50 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-red-800 dark:border-red-950 dark:bg-red-950/30 dark:text-red-300">
+          <BookOpen size={14} />
+          PDF DOCUMENT
+        </div>        <Link
+          href="/blog?embed=1"
+          className="group inline-flex items-center gap-2 text-xs font-medium text-slate-500 transition hover:text-[#B42318] dark:text-slate-400 dark:hover:text-red-400"
         >
           <ArrowLeft
             size={15}
@@ -447,9 +450,9 @@ export default function SmartphoneAddictionResearchPage() {
               href={sourceUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-[#174EA6]
- px-5 py-3 text-xs font-medium text-white transition hover:bg-blue-800 dark:bg-[#2563EB]
- dark:hover:bg-blue-500"
+              className="inline-flex items-center gap-2 bg-[#B42318]
+ px-5 py-3 text-xs font-medium text-white transition hover:bg-red-800 dark:bg-[#2563EB]
+ dark:hover:bg-red-500"
             >
               <Github size={16} />
               View source code
@@ -458,7 +461,7 @@ export default function SmartphoneAddictionResearchPage() {
 
             <a
               href="#abstract"
-              className="inline-flex items-center gap-2 border border-slate-300 px-5 py-3 text-xs font-medium text-slate-700 transition hover:border-blue-700 hover:text-[#174EA6] dark:border-white/20 dark:text-slate-300 dark:hover:border-blue-400 dark:hover:text-blue-400"
+              className="inline-flex items-center gap-2 border border-slate-300 px-5 py-3 text-xs font-medium text-slate-700 transition hover:border-red-700 hover:text-[#B42318] dark:border-white/20 dark:text-slate-300 dark:hover:border-red-400 dark:hover:text-red-400"
             >
               <BookOpen size={16} />
               Read the paper
@@ -524,8 +527,8 @@ export default function SmartphoneAddictionResearchPage() {
                 </p>
               </div>
 
-              <div className="mt-8 border-l-2 border-[#174EA6]
- bg-blue-50/60 px-5 py-5 dark:border-blue-400 dark:bg-blue-400/[0.06] sm:px-6">
+              <div className="mt-8 border-l-2 border-[#B42318]
+ bg-red-50/60 px-5 py-5 dark:border-red-400 dark:bg-red-400/[0.06] sm:px-6">
                 <Eyebrow>Keywords</Eyebrow>
                 <p className="mt-3 text-xs leading-7 text-slate-700 dark:text-slate-300 sm:text-sm">
                   Digital wellness · Smartphone usage · Random Forest ·
@@ -582,7 +585,7 @@ export default function SmartphoneAddictionResearchPage() {
                     key={item.number}
                     className="border-b border-slate-200 py-5 last:border-b-0 dark:border-white/10 sm:border-b-0 sm:px-4 sm:first:pl-0 sm:last:pr-0"
                   >
-                    <span className="font-mono text-xs text-[#174EA6] dark:text-blue-400">
+                    <span className="font-mono text-xs text-[#B42318] dark:text-red-400">
                       {item.number}
                     </span>
                     <h3 className="mt-3 text-sm font-semibold text-slate-900 dark:text-white">
@@ -611,7 +614,7 @@ export default function SmartphoneAddictionResearchPage() {
                     key={item.title}
                     className="grid grid-cols-[42px_minmax(0,1fr)] gap-4 border-b border-slate-200 py-5 dark:border-white/10 sm:grid-cols-[55px_minmax(0,1fr)] sm:gap-5 sm:py-6"
                   >
-                    <span className="pt-1 font-mono text-xs text-[#174EA6] dark:text-blue-400">
+                    <span className="pt-1 font-mono text-xs text-[#B42318] dark:text-red-400">
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
@@ -631,7 +634,7 @@ export default function SmartphoneAddictionResearchPage() {
                 <div className="flex items-center gap-2">
                   <FlaskConical
                     size={17}
-                    className="text-[#174EA6] dark:text-blue-400"
+                    className="text-[#B42318] dark:text-red-400"
                   />
                   <Eyebrow>Derived feature</Eyebrow>
                 </div>
@@ -640,7 +643,7 @@ export default function SmartphoneAddictionResearchPage() {
                   Screen-to-Sleep Ratio
                 </h3>
 
-                <div className="mt-5 border-y border-slate-200 bg-slate-50 px-4 py-5 font-mono text-xs text-blue-800 dark:border-white/10 dark:bg-white/[0.035] dark:text-blue-300 sm:text-sm">
+                <div className="mt-5 border-y border-slate-200 bg-slate-50 px-4 py-5 font-mono text-xs text-red-800 dark:border-white/10 dark:bg-white/[0.035] dark:text-red-300 sm:text-sm">
                   Daily_Phone_Hours / Sleep_Hours
                 </div>
 
@@ -810,7 +813,7 @@ export default function SmartphoneAddictionResearchPage() {
                 </p>
               </div>
 
-              <div className="mt-9 border-y border-blue-700/40 py-7 dark:border-blue-400/30 sm:py-9">
+              <div className="mt-9 border-y border-red-700/40 py-7 dark:border-red-400/30 sm:py-9">
                 <div className="flex items-center gap-3">
                   <Code2Icon />
                   <Eyebrow>Project implementation</Eyebrow>
@@ -829,8 +832,8 @@ export default function SmartphoneAddictionResearchPage() {
                   href={sourceUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 border border-blue-700 px-5 py-3 text-xs font-medium text-blue-800 transition hover:bg-[#174EA6]
- hover:text-white dark:border-blue-400 dark:text-blue-300 dark:hover:bg-blue-400 dark:hover:text-slate-950"
+                  className="mt-6 inline-flex items-center gap-2 border border-red-700 px-5 py-3 text-xs font-medium text-red-800 transition hover:bg-[#B42318]
+ hover:text-white dark:border-red-400 dark:text-red-300 dark:hover:bg-red-400 dark:hover:text-slate-950"
                 >
                   <Github size={16} />
                   Explore source code
@@ -857,12 +860,12 @@ export default function SmartphoneAddictionResearchPage() {
                     rel="noreferrer"
                     className="group grid grid-cols-[30px_minmax(0,1fr)_18px] gap-3 border-b border-slate-200 py-5 transition dark:border-white/10 sm:grid-cols-[40px_minmax(0,1fr)_20px] sm:gap-4 sm:py-6"
                   >
-                    <span className="pt-1 font-mono text-xs text-[#174EA6] dark:text-blue-400">
+                    <span className="pt-1 font-mono text-xs text-[#B42318] dark:text-red-400">
                       [{index + 1}]
                     </span>
 
                     <div>
-                      <h3 className="text-sm leading-6 text-slate-900 transition group-hover:text-[#174EA6] dark:text-slate-200 dark:group-hover:text-blue-400 sm:text-base">
+                      <h3 className="text-sm leading-6 text-slate-900 transition group-hover:text-[#B42318] dark:text-slate-200 dark:group-hover:text-red-400 sm:text-base">
                         {reference.title}
                       </h3>
 
@@ -870,14 +873,14 @@ export default function SmartphoneAddictionResearchPage() {
                         {reference.authors}
                       </p>
 
-                      <p className="mt-2 break-all font-mono text-[10px] text-[#174EA6]/80 dark:text-blue-400/80">
+                      <p className="mt-2 break-all font-mono text-[10px] text-[#B42318]/80 dark:text-red-400/80">
                         {reference.href.replace("https://", "")}
                       </p>
                     </div>
 
                     <ExternalLink
                       size={15}
-                      className="mt-1 text-slate-400 transition group-hover:text-[#174EA6] dark:group-hover:text-blue-400"
+                      className="mt-1 text-slate-400 transition group-hover:text-[#B42318] dark:group-hover:text-red-400"
                     />
                   </a>
                 ))}
@@ -892,8 +895,8 @@ export default function SmartphoneAddictionResearchPage() {
 
             <footer className="border-t border-slate-300 pt-6 dark:border-white/15">
               <Link
-                href="/blog"
-                className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 transition hover:text-[#174EA6] dark:text-slate-400 dark:hover:text-blue-400"
+                href="/blog?embed=1"
+                className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 transition hover:text-[#B42318] dark:text-slate-400 dark:hover:text-red-400"
               >
                 <ArrowLeft size={15} />
                 Return to research and writing
@@ -912,9 +915,9 @@ export default function SmartphoneAddictionResearchPage() {
                     <a
                       key={section.id}
                       href={`#${section.id}`}
-                      className="group flex items-start gap-3 border-b border-slate-200 py-3 text-xs leading-5 text-slate-500 transition hover:text-[#174EA6] dark:border-white/10 dark:text-slate-400 dark:hover:text-blue-400"
+                      className="group flex items-start gap-3 border-b border-slate-200 py-3 text-xs leading-5 text-slate-500 transition hover:text-[#B42318] dark:border-white/10 dark:text-slate-400 dark:hover:text-red-400"
                     >
-                      <span className="font-mono text-[10px] text-slate-400 group-hover:text-[#174EA6] dark:group-hover:text-blue-400">
+                      <span className="font-mono text-[10px] text-slate-400 group-hover:text-[#B42318] dark:group-hover:text-red-400">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span>{section.label}</span>
@@ -926,7 +929,7 @@ export default function SmartphoneAddictionResearchPage() {
                   href={sourceUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 text-xs text-slate-600 transition hover:text-[#174EA6] dark:text-slate-300 dark:hover:text-blue-400"
+                  className="mt-5 inline-flex items-center gap-2 text-xs text-slate-600 transition hover:text-[#B42318] dark:text-slate-300 dark:hover:text-red-400"
                 >
                   <Github size={15} />
                   Source repository
@@ -943,7 +946,7 @@ export default function SmartphoneAddictionResearchPage() {
 
 function Code2Icon() {
   return (
-    <span className="inline-flex text-[#174EA6] dark:text-blue-400">
+    <span className="inline-flex text-[#B42318] dark:text-red-400">
       <BrainCircuit size={18} />
     </span>
   );
