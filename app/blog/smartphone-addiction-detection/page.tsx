@@ -376,8 +376,8 @@ function FeatureChart() {
 
 export default function SmartphoneAddictionResearchPage() {
   return (
-    <main className="min-h-screen bg-[#f3f0e9] px-3 py-5 text-slate-800 dark:bg-[#171313] dark:text-slate-200 sm:px-6 sm:py-10">
-      <div className="relative mx-auto max-w-[1240px] overflow-hidden border border-[#e7e0d5] bg-[#fffdf8] px-5 pb-16 pt-7 shadow-[0_20px_70px_rgba(60,40,25,0.10)] before:absolute before:left-0 before:top-0 before:h-1 before:w-full before:bg-[#B42318] dark:border-red-950 dark:bg-[#1b1717] dark:shadow-[0_20px_70px_rgba(0,0,0,0.35)] sm:px-8 sm:pb-24 sm:pt-10 lg:px-12">
+    <main className="min-h-screen bg-[#faf8f3] px-3 py-5 text-slate-800 dark:bg-[#171313] dark:text-slate-200 sm:px-6 sm:py-10">
+      <div className="relative mx-auto max-w-[1240px] overflow-hidden border border-[#e7e0d5] bg-[#faf8f3] px-5 pb-16 pt-7 shadow-[0_20px_70px_rgba(60,40,25,0.10)] before:absolute before:left-0 before:top-0 before:h-1 before:w-full before:bg-[#B42318] dark:border-red-950 dark:bg-[#1b1717] dark:shadow-[0_20px_70px_rgba(0,0,0,0.35)] sm:px-8 sm:pb-24 sm:pt-10 lg:px-12">
         <div className="mb-6 mt-2 inline-flex items-center gap-2 border border-red-200 bg-red-50 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-red-800 dark:border-red-950 dark:bg-red-950/30 dark:text-red-300">
           <BookOpen size={14} />
           PDF DOCUMENT
@@ -951,3 +951,4 @@ function Code2Icon() {
     </span>
   );
 }
+

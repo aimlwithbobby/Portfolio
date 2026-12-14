@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 import { PixelHeading } from "./pixel-heading";
 import { DetectSubtitle } from "./detect-subtitle";
+import { BobbyWordmark } from "./bobby-wordmark";
 
 const particles = [
   { x: "12%", y: "24%", delay: 0.1, size: 3 },
@@ -31,7 +32,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="hfx relative isolate overflow-hidden px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-10 lg:pb-16 lg:pt-12"
+      className="hfx relative isolate overflow-hidden border-b border-black/10 bg-[#fffefa] px-4 pb-10 pt-8 text-black sm:px-6 sm:pb-14 sm:pt-10 lg:pb-16 lg:pt-12"
     >
       <noscript>
         <style>{`.hfx h1 .ht, .hfx .sub { opacity: 1; }`}</style>
@@ -39,7 +40,7 @@ export function Hero() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(115deg,#fffdf8_0%,#fffaf4_48%,#f8e5d2_100%)] dark:bg-[linear-gradient(115deg,#171313_0%,#211a16_55%,#332317_100%)]"
+        className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(115deg,#fffdf8_0%,#fffaf4_48%,#f8e5d2_100%)] "
       />
       {/* Subtle technical grid and ambient blue light behind the heading. */}
       <div
@@ -88,20 +89,14 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center text-center">
 
-        <motion.p
-          initial={{ x: -60, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{
-            x: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
-            opacity: { duration: 0.65 },
-          }}
-          className="hero-name mb-3 text-center text-xl font-semibold tracking-tight sm:mb-4 sm:text-2xl lg:text-3xl"
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.32, delay: 0.12 }}
+          className="mb-3 flex items-center justify-center sm:mb-4"
         >
-          <span className="inline-flex items-center font-['Archivo',sans-serif] font-semibold tracking-tight text-[#687281]">
-            Bobby
-            <span className="ml-1 text-[#1C6CC0]">.</span>
-          </span>
-        </motion.p>
+          <BobbyWordmark animated className="text-xl sm:text-2xl lg:text-3xl" />
+        </motion.div>
 
         <div className="relative w-full py-3 sm:py-5">
           <motion.div
@@ -116,6 +111,15 @@ export function Hero() {
         <div className="mt-3 w-full max-w-3xl px-1 sm:mt-4 sm:px-3">
           <DetectSubtitle ready={ready} />
         </div>
+        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.45 }} className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-9">
+          <a href="#latest-projects" className="group inline-flex items-center gap-2 bg-[#ff642d] px-5 py-3 font-sans text-sm font-semibold text-white shadow-[0_8px_22px_rgba(213,70,24,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e94f1c] hover:shadow-[0_12px_28px_rgba(213,70,24,0.30)] active:scale-[0.98]">
+            Explore my work
+            <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+          <a href="#contact" className="inline-flex items-center gap-2 border border-black/60 bg-white/70 px-5 py-3 font-sans text-sm font-semibold text-black transition-all duration-200 hover:-translate-y-0.5 hover:border-black hover:bg-white active:scale-[0.98]">
+            Let’s connect
+          </a>
+        </motion.div>
 
         <motion.div
           className={`mt-16 transition-all duration-700 sm:mt-20 lg:mt-24 ${
@@ -140,3 +144,4 @@ export function Hero() {
     </section>
   );
 }
+

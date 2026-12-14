@@ -96,7 +96,7 @@ const skillVariants: Variants = {
 
 export default function SkillsPage() {
   return (
-    <main className="min-h-screen bg-white px-5 pb-24 pt-12 text- #e6e6e6 sm:px-8 sm:pt-16">
+    <main className="min-h-screen bg-[#faf8f3] px-5 pb-24 pt-12 text- #e6e6e6 sm:px-8 sm:pt-16">
       <div className="mx-auto max-w-[976px]">
         <header className="mb-10 text-center animate-fade-up">
           <h1 className="text-4xl font-['Archivo',sans-serif] tracking-tight sm:text-5xl">
@@ -183,3 +183,4 @@ export default function SkillsPage() {
     </main>
   );
 }
+

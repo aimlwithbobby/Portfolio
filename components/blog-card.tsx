@@ -49,19 +49,19 @@ export function BlogCard({ post, index = 0 }: BlogCardProps) {
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label={`View document: ${post.title}`}
-          className="relative block w-full overflow-hidden border border-red-200 bg-[#f4f1ed] p-3 text-left shadow-[0_8px_24px_rgba(40,20,20,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-red-400 hover:shadow-[0_20px_45px_rgba(127,29,29,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 dark:border-red-950 dark:bg-[#171313] dark:hover:border-red-800"
+          className="relative block w-full overflow-hidden border border-black/15 bg-[#f4f1ed] p-3 text-left shadow-[0_8px_24px_rgba(16,19,24,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ff642d] hover:shadow-[0_20px_45px_rgba(198,65,20,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff642d] focus-visible:ring-offset-2 dark:border-white/10 dark:bg-neutral-950 dark:hover:border-white/25"
         >
-          <div className="relative grid min-h-[260px] grid-cols-[minmax(0,1fr)_120px] overflow-hidden border border-black/[0.07] bg-[#fffefa] dark:border-white/[0.08] dark:bg-neutral-950 sm:min-h-[285px] sm:grid-cols-[minmax(0,1fr)_150px]">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-red-600 transition-colors group-hover:bg-red-500" />
+          <div className="relative grid grid-cols-1 overflow-hidden border border-black/[0.07] bg-[#fffefa] dark:border-white/[0.08] dark:bg-neutral-950 sm:min-h-[285px] sm:grid-cols-[minmax(0,1fr)_150px]">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[#ff642d] transition-colors group-hover:bg-[#e94f1c]" />
 
-            <div className="flex min-w-0 flex-col p-5 sm:p-6">
+            <div className="flex min-w-0 flex-col p-4 sm:p-6">
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 font-['Archivo',sans-serif] text-[10px] font-bold uppercase tracking-[0.16em] text-red-700 dark:text-red-400">
+                <span className="inline-flex items-center gap-2 font-['Archivo',sans-serif] text-[10px] font-bold uppercase tracking-[0.16em] text-[#b63f18] dark:text-[#c84114]">
                   <FileText size={16} />
                   PDF document
                 </span>
 
-                <span className="border border-red-200 bg-red-50 px-2 py-1 font-['Archivo',sans-serif] text-[9px] font-bold uppercase tracking-wider text-red-700 dark:border-red-950 dark:bg-red-950/40 dark:text-red-300">
+                <span className="border border-[#f0c5b3] bg-[#fff4ed] px-2 py-1 font-['Archivo',sans-serif] text-[9px] font-bold uppercase tracking-wider text-[#b63f18] dark:border-white/15 dark:bg-white/[0.04] dark:text-white">
                   Read
                 </span>
               </div>
@@ -70,7 +70,7 @@ export function BlogCard({ post, index = 0 }: BlogCardProps) {
                 {post.tag}
               </p>
 
-              <h3 className="mt-2 line-clamp-3 font-['Archivo',sans-serif] text-lg font-semibold leading-snug tracking-tight text-neutral-900 transition-colors group-hover:text-red-800 dark:text-white dark:group-hover:text-red-300 sm:text-xl">
+              <h3 className="mt-2 line-clamp-3 font-['Archivo',sans-serif] text-lg font-semibold leading-snug tracking-tight text-neutral-900 transition-colors group-hover:text-[#8f2f13] dark:text-white dark:group-hover:text-orange-300 sm:text-xl">
                 {post.title}
               </h3>
 
@@ -86,7 +86,7 @@ export function BlogCard({ post, index = 0 }: BlogCardProps) {
                   <time>{post.date}</time>
                 </span>
 
-                <span className="inline-flex items-center gap-1.5 font-['Archivo',sans-serif] text-xs font-semibold text-red-700 transition-colors group-hover:text-red-500 dark:text-red-400">
+                <span className="inline-flex items-center gap-1.5 font-['Archivo',sans-serif] text-xs font-semibold text-[#b63f18] transition-colors group-hover:text-[#e94f1c] dark:text-[#c84114]">
                   View document
                   <ArrowUpRight
                     size={15}
@@ -96,17 +96,17 @@ export function BlogCard({ post, index = 0 }: BlogCardProps) {
               </div>
             </div>
 
-            <div className="relative m-3 ml-0 overflow-hidden border border-black/10 bg-[#f0ece8] dark:border-white/10 dark:bg-white/[0.04]">
+            <div className="relative mx-3 mb-3 aspect-[16/9] overflow-hidden border border-black/10 bg-[#f0ece8] dark:border-white/10 dark:bg-white/[0.04] sm:my-3 sm:ml-0 sm:mr-3 sm:aspect-auto sm:min-h-[255px]">
               {post.image ? (
                 <Image
                   src={post.image}
                   alt=""
                   fill
-                  sizes="150px"
+                  sizes="(min-width: 640px) 150px, 90vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.06]"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center text-red-700 dark:text-red-400">
+                <div className="flex h-full items-center justify-center text-[#b63f18] dark:text-[#c84114]">
                   <FileText size={42} strokeWidth={1.2} />
                 </div>
               )}
@@ -148,7 +148,7 @@ export function BlogCard({ post, index = 0 }: BlogCardProps) {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close document"
-                className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center border border-black/10 bg-white/95 text-black transition-colors hover:border-red-500 hover:text-red-700"
+                className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center border border-black/10 bg-white/95 text-black transition-colors hover:border-[#ff642d] hover:text-[#b63f18]"
               >
                 <X size={20} />
               </button>

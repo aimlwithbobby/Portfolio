@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, FileText, GraduationCap, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 
 import { Contact } from "@/components/contact";
@@ -70,44 +70,66 @@ const experience = [
 
 function ExperienceTimeline() {
   return (
-    <section className="min-w-0 border border-[#e7e0d5] bg-[#fffdf8]/95 p-4 shadow-[0_10px_34px_rgba(50,40,25,0.07)] dark:border-white/10 dark:bg-neutral-950 sm:p-7">
+    <section className="min-w-0 border border-black/20 bg-[#fffefa] p-4 shadow-[0_10px_34px_rgba(16,19,24,0.07)] dark:border-white/10 dark:bg-neutral-950 sm:p-7">
       <SectionTitle
         title="Experience & Education"
         number="01"
         label="Career document"
       />
 
-      <div className="relative ml-1 border-l border-[#045B96]/35 font-['Archivo',sans-serif]">
-        {experience.map((item, index) => (
-          <motion.article
-            key={item.title}
-            initial={{ opacity: 0, x: -8 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.35, delay: index * 0.04 }}
-            className="relative pb-8 pl-5 last:pb-0"
-          >
-            <span className="absolute -left-[5px] top-[5px] h-[9px] w-[9px] border border-[#045B96] bg-[#fffdf8] dark:bg-neutral-950" />
+            <div className="grid gap-3">
+        {experience.map((item, index) => {
+          const isEducation = item.title.startsWith("B.Tech");
+          const ItemIcon = isEducation ? GraduationCap : BriefcaseBusiness;
 
-            <p className="mb-2 text-[11px] font-medium tracking-[0.12em] text-[#045B96]">
-              {item.date}
-            </p>
+          return (
+            <motion.article
+              key={item.title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -2 }}
+              viewport={{ once: true, amount: 0.18 }}
+              transition={{ duration: 0.35, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="group border border-black/10 bg-white p-4 transition-[border-color,box-shadow] duration-200 hover:border-[#ff642d]/55 hover:shadow-[0_10px_26px_rgba(16,19,24,0.08)] sm:p-5"
+            >
+              <div className="flex min-w-0 items-start gap-3 sm:gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#ff642d]/25 bg-[#fff4ed] text-[#b63f18] transition-colors group-hover:bg-[#ff642d] group-hover:text-white">
+                  <ItemIcon size={18} strokeWidth={1.8} />
+                </span>
 
-            <h3 className="font-['Archivo',sans-serif] text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-lg">
-              {item.title}
-            </h3>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="border border-black/10 bg-[#f7f5ef] px-2 py-1 font-mono text-[9px] font-semibold tracking-[0.08em] text-black sm:text-[10px]">
+                      {item.date}
+                    </span>
+                    <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#b63f18]">
+                      {isEducation ? "Education" : "Experience"}
+                    </span>
+                  </div>
 
-            <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
-              {item.place}
-            </p>
+                  <h3 className="mt-2 font-['Archivo',sans-serif] text-base font-semibold leading-snug tracking-tight text-black sm:text-lg">
+                    {item.title}
+                  </h3>
 
-            {item.description && (
-              <p className="mt-2 max-w-md text-sm leading-6 text-neutral-600 dark:text-neutral-400">
-                {item.description}
-              </p>
-            )}
-          </motion.article>
-        ))}
+                  <p className="mt-1 flex items-start gap-1.5 font-['Archivo',sans-serif] text-xs leading-5 text-neutral-600 sm:text-sm">
+                    <MapPin size={14} className="mt-0.5 shrink-0 text-[#045B96]" />
+                    {item.place}
+                  </p>
+
+                  {item.description && (
+                    <p className="mt-2 font-['Archivo',sans-serif] text-xs leading-6 text-neutral-700 sm:text-sm">
+                      {item.description}
+                    </p>
+                  )}
+                </div>
+
+                <span className="hidden font-mono text-[10px] text-neutral-400 sm:block">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+            </motion.article>
+          );
+        })}
       </div>
     </section>
   );
@@ -119,11 +141,11 @@ export default function HomePage() {
       <Hero />
       <About />
 
-      <section className="mt-2 w-full bg-[linear-gradient(115deg,#fffdf8_0%,#fffaf4_48%,#f8e5d2_100%)] px-4 pb-16 pt-8 font-['Archivo',sans-serif] dark:bg-[linear-gradient(115deg,#171313_0%,#211a16_55%,#332317_100%)] sm:px-6 sm:pb-24 sm:pt-10 lg:px-10 xl:px-12">
+      <section className="mt-2 w-full bg-[linear-gradient(125deg,#f8f7f2_0%,#f4f1e9_60%,#eee9df_100%)] px-4 pb-16 pt-8 font-['Archivo',sans-serif] dark:bg-[linear-gradient(135deg,#0d0f12_0%,#141920_60%,#1b120e_100%)] sm:px-6 sm:pb-24 sm:pt-10 lg:px-10 xl:px-12">
         <div className="mx-auto w-full max-w-[1440px]">
           <section
             id="latest-projects"
-            className="scroll-mt-24 border border-[#e7e0d5] bg-[#fffdf8]/95 p-4 shadow-[0_10px_34px_rgba(50,40,25,0.07)] transition-shadow duration-300 hover:shadow-[0_16px_42px_rgba(50,40,25,0.1)] dark:border-white/10 dark:bg-neutral-950 sm:p-7"
+            className="scroll-mt-24 border border-black/20 bg-[#fffefa] p-4 shadow-[0_10px_34px_rgba(50,40,25,0.07)] transition-shadow duration-300 hover:shadow-[0_16px_42px_rgba(50,40,25,0.1)] dark:border-white/10 dark:bg-neutral-950 sm:p-7"
           >
             <SectionTitle
               title="Latest Projects"
@@ -135,7 +157,7 @@ export default function HomePage() {
 
           <section
             id="latest-blog"
-            className="mt-10 scroll-mt-24 border border-[#e7e0d5] bg-[#fffdf8]/95 p-4 shadow-[0_10px_34px_rgba(50,40,25,0.07)] transition-shadow duration-300 hover:shadow-[0_16px_42px_rgba(50,40,25,0.1)] dark:border-white/10 dark:bg-neutral-950 sm:p-7"
+            className="mt-10 scroll-mt-24 border border-black/20 bg-[#fffefa] p-4 shadow-[0_10px_34px_rgba(50,40,25,0.07)] transition-shadow duration-300 hover:shadow-[0_16px_42px_rgba(50,40,25,0.1)] dark:border-white/10 dark:bg-neutral-950 sm:p-7"
           >
             <SectionTitle
               title="Latest from Blog"
@@ -169,7 +191,7 @@ export default function HomePage() {
 
             <section
               id="contact"
-              className="min-w-0 scroll-mt-24 border border-[#e7e0d5] bg-[#fffdf8] p-5 shadow-[0_8px_28px_rgba(50,40,25,0.05)] dark:border-white/10 dark:bg-neutral-950 sm:p-7"
+              className="min-w-0 scroll-mt-24 border border-black/20 bg-[#fffefa] p-5 shadow-[0_8px_28px_rgba(50,40,25,0.05)] dark:border-white/10 dark:bg-neutral-950 sm:p-7"
             >
               <SectionTitle title="Contact" number="03" label="Get in touch" />
               <Contact />

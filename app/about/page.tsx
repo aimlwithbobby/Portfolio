@@ -1,649 +1,228 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  BriefcaseBusiness,
-  Code2,
-  FileText,
-  GraduationCap,
-  Mail,
-  MapPin,
-  MessageCircle,
-  UserRound,
-} from "lucide-react";
+import { ArrowUpRight, Download, GraduationCap } from "lucide-react";
 
 const resumeUrl =
   "https://drive.google.com/file/d/1Lg46jZ9nSFIbWJE5h0HwLz_D8VUG8pRL/view?usp=sharing";
 
-const email = "bobbybalyanaiml@gmail.com";
-const githubUrl = "https://github.com/aimlwithbobby";
-const linkedinUrl = "https://www.linkedin.com/in/bobbybalyan";
-const xUrl = "https://x.com/_bobbybalyan";
-const whatsappUrl = "https://wa.me/919256792631";
+const projects = [
+  {
+    title: "EV Charging Infrastructure Demand Analysis",
+    slug: "ev-charging-demand-analysis",
+    description:
+      "Analyzed 14,120+ EV infrastructure records to explore charging demand, adoption trends, station availability, and infrastructure gaps. Built geographic and time-based insights with SQL views and interactive dashboards.",
+    stack: ["Python", "Pandas", "SQL", "MySQL", "Streamlit", "Plotly", "Power BI"],
+    image: "/ev/Trends-Analysis.png",
+  },
+  {
+    title: "Collazon — CT Group Student Marketplace",
+    slug: "collazon",
+    description:
+      "Developed a campus marketplace for buying, selling, renting, and exchanging products, with authentication, listing workflows, and an admin analytics panel for user and listing activity.",
+    stack: ["Next.js", "TypeScript", "FastAPI", "Supabase", "PostgreSQL"],
+    image: "/collazon-logo.png",
+    demo: "https://collazon.tech/",
+  },
+  {
+    title: "Fake Job Detection & Hiring Market Analysis",
+    slug: "fake-job-detection",
+    description:
+      "Analyzed 17,880+ job postings and built an explainable fraud-risk classifier using TF-IDF, Logistic Regression, Random Forest, SMOTE, and SHAP, alongside six MySQL analytical views and an interactive dashboard.",
+    stack: ["Python", "Pandas", "SQL", "MySQL", "Scikit-learn", "SHAP", "Streamlit", "Plotly"],
+    image: "/EDA-Dashboards.png",
+  },
+];
 
-const navigation: {
-  label: string;
-  href: string;
-  icon: React.ElementType;
-}[] = [];
-
-const experiences = [
+const experience = [
   {
     role: "Data Analytics with AI Intern",
-    company: "IBM SkillsBuild",
-    organization: "AICTE · BharatCares",
-    location: "Virtual",
+    organization: "IBM SkillsBuild · AICTE · BharatCares",
     period: "Aug – Sep 2026",
     description:
-      "Industry-focused program covering data analytics and AI, including data preparation, exploratory analysis, and customer churn analysis.",
-    tags: ["Data Analytics", "Python", "AI", "Customer Churn"],
+      "Worked through data preparation, exploratory analysis, visualization, and AI-based problem-solving, including customer churn analysis.",
+    mode: "Virtual",
   },
   {
     role: "AI/ML Intern",
-    company: "Pantech Prolabs India",
-    organization: "Pantech.AI",
-    location: "Remote",
+    organization: "Pantech Prolabs India · Pantech.AI",
     period: "Jun – Sep 2025",
     description:
-      "Three-month internship covering AI, machine learning, deep learning, computer vision, and data science through practical project work.",
-    tags: ["Python", "Machine Learning", "Deep Learning", "Computer Vision"],
-  },
-  {
-    role: "AI/ML Trainee",
-    company: "Newus.ai",
-    organization: "Training Program",
-    location: "On-site",
-    period: "Jul – Aug 2025",
-    description:
-      "Practical training program focused on building AI/ML knowledge and applying it to project-based tasks.",
-    tags: ["AI/ML", "Python", "Project-Based Learning"],
+      "Completed a remote internship applying Python across machine learning, deep learning, computer vision, and data science projects.",
+    mode: "Remote",
   },
 ];
-
-const projects = [
-  {
-    title: "LocalRAG — Local AI Knowledge Assistant",
-    description:
-      "A locally running RAG system that searches personal documents and answers with citations.",
-    stack: ["Python", "Flask", "Ollama", "ChromaDB", "BM25"],
-    href: "https://github.com/aimlwithbobby/Local-RAG-system",
-  },
-  {
-    title: "Real-Time Pothole Detection System",
-    description:
-      "A YOLOv8 computer vision app that detects potholes from images, videos, and webcam input.",
-    stack: ["Python", "YOLOv8", "OpenCV", "PyTorch", "Gradio"],
-    href: "https://huggingface.co/spaces/bobbybalyanaiml/pothole-detection",
-  },
-];
-
-const education = [
-  {
-    degree: "B.Tech in Computer Science and Engineering",
-    specialization: "Artificial Intelligence and Machine Learning",
-    institution: "CT Group of Institutions, Jalandhar",
-    affiliation: "I.K. Gujral Punjab Technical University",
-    period: "2023 – Expected 2027",
-  },
-];
-
 const skillGroups = [
-  {
-    title: "Programming & Databases",
-    skills: ["Python", "SQL", "MongoDB", "SQLite"],
-  },
-  {
-    title: "AI & Machine Learning",
-    skills: [
-      "Machine Learning",
-      "Deep Learning",
-      "TensorFlow",
-      "PyTorch",
-      "Scikit-learn",
-    ],
-  },
-  {
-    title: "Computer Vision & NLP",
-    skills: ["OpenCV", "YOLO", "OCR", "NLP", "CNN", "RNN", "LSTM"],
-  },
-  {
-    title: "Data Analytics & Visualization",
-    skills: ["Pandas", "NumPy", "Power BI", "Tableau", "Matplotlib"],
-  },
-  {
-    title: "Development & Tools",
-    skills: ["Flask", "Git", "GitHub", "REST APIs", "Streamlit", "Gradio"],
-  },
+  { label: "Programming & databases", items: "Python, SQL, R, C++, JavaScript · MySQL, PostgreSQL, MongoDB, Supabase · SQL queries, joins, subqueries, analytical views" },
+  { label: "Analytics & BI", items: "Pandas, NumPy, Matplotlib, Seaborn, Plotly · Power BI, Tableau, Excel, Streamlit · EDA, data cleaning, statistical analysis, feature engineering, dashboards, KPI reporting" },
+  { label: "Machine learning", items: "Scikit-learn · Regression, classification, clustering, model evaluation · TF-IDF, Random Forest, Logistic Regression, SHAP" },
+  { label: "Development & tools", items: "Jupyter Notebook, Git, GitHub, VS Code, Postman, FastAPI, Flask, REST APIs, Docker, Linux" },
 ];
-
-// Larger tap targets and text on mobile, compact from `sm` up.
-const pillBase =
-  "inline-flex items-center gap-1.5 border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-[#045B96] hover:text-[#045B96] sm:px-2.5 sm:py-1.5 sm:text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-400 dark:hover:text-blue-300";
-
-const card =
-  "scroll-mt-24 border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950 sm:p-4";
-
-const chip =
-  "border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-600 sm:py-0.5 sm:text-[11px] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300";
 
 function SectionHeading({
-  icon: Icon,
+  index,
+  eyebrow,
   title,
 }: {
-  icon: React.ElementType;
+  index: string;
+  eyebrow: string;
   title: string;
 }) {
   return (
-    <div className="mb-3 flex items-center gap-2">
-      <Icon size={16} className="text-[#045B96] dark:text-blue-300" />
-      <h2 className="text-base font-semibold tracking-tight text-slate-900 dark:text-white">
-        {title}
-      </h2>
-      <div className="ml-2 h-px flex-1 bg-slate-200 dark:bg-slate-800" />
-    </div>
-  );
-}
-
-function SocialLinks() {
-  return (
-    <>
-      <a
-        href={githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={pillBase}
-        aria-label="GitHub profile"
-      >
-        <GithubIcon />
-        GitHub
-      </a>
-
-      <a
-        href={linkedinUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={pillBase}
-        aria-label="LinkedIn profile"
-      >
-        <LinkedinIcon />
-        LinkedIn
-      </a>
-
-      <a
-        href={xUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={pillBase}
-        aria-label="X profile"
-      >
-        <XIcon />X
-      </a>
-    </>
-  );
-}
-
-function GithubIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="14"
-      height="14"
-      fill="currentColor"
-      aria-hidden="true"
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ duration: 0.4 }}
+      className="mb-5 flex items-end justify-between gap-4 border-b border-black/10 pb-3 sm:mb-6"
     >
-      <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.92.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.51.4.35.75 1.03.75 2.08V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z" />
-    </svg>
-  );
-}
-
-function LinkedinIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="14"
-      height="14"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.6H4.98V9.1h2.95v9.5ZM6.45 7.8a1.71 1.71 0 1 1 .02-3.42 1.71 1.71 0 0 1-.02 3.42ZM19 18.6h-2.95v-4.62c0-1.1-.02-2.52-1.54-2.52-1.55 0-1.79 1.2-1.79 2.44v4.7H9.77V9.1h2.83v1.3h.04c.39-.74 1.36-1.52 2.8-1.52 3 0 3.56 1.97 3.56 4.53v5.19Z" />
-    </svg>
-  );
-}
-
-function XIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="13"
-      height="13"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.4L5.58 22H2.45l7.25-8.28L1.8 2h6.4l4.43 6.76L18.9 2Zm-1.1 18h1.73L7.27 3.88H5.42L17.8 20Z" />
-    </svg>
+      <div>
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#bd4824]">{eyebrow}</p>
+        <h2 className="mt-1 text-2xl font-semibold tracking-[-0.04em] text-black sm:text-3xl">{title}</h2>
+      </div>
+      <span className="pb-1 font-mono text-xs text-black/35">{index}</span>
+    </motion.div>
   );
 }
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-white px-4 pb-16 pt-6 font-['Archivo',sans-serif] text-slate-800 dark:bg-slate-950 dark:text-slate-200 sm:px-6 sm:pb-20 sm:pt-8 lg:px-8">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-10">
-        {/* Sidebar — unchanged */}
-        <aside className="hidden h-[calc(100vh-6rem)] lg:sticky lg:top-24 lg:block">
-          <div className="flex flex-col items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="group relative"
-            >
-              <div className="absolute -inset-5 rounded-full bg-blue-100/60 blur-2xl transition duration-500 group-hover:bg-blue-200/70 dark:bg-blue-950/40 dark:group-hover:bg-blue-900/50" />
-
-              <div className="relative h-[280px] w-[280px] overflow-hidden rounded-full border border-slate-200 bg-slate-100 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-                <Image
-                  src="/profile4.png"
-                  alt="Bobby Balyan"
-                  width={300}
-                  height={300}
-                  priority
-                  className="h-full w-full translate-y-2 scale-105 rounded-full object-cover object-top transition-transform duration-300 group-hover:scale-110"
-                />
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="mt-1 text-center"
-            >
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Bobby
-              </h1>
-
-              <p className="mt-1 text-sm font-medium text-slate-600 dark:text-slate-300">
-                AI/ML Engineer · Data Analyst
-              </p>
-
-              <div className="mt-2 flex items-center justify-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
-                <MapPin size={14} />
-                Rajasthan, India
-              </div>
-
-              <a
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center justify-center gap-2 rounded-md bg-red-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
-              >
-                <FileText size={16} />
-                View Resume
-                <ArrowUpRight size={14} />
-              </a>
-            </motion.div>
-
-            <motion.nav
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-8 hidden w-full lg:block"
-              aria-label="About page navigation"
-            >
-              <div className="space-y-1">
-                {navigation.map((item) => {
-                  const Icon = item.icon;
-
-                  return (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-[#045B96] dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-blue-300"
-                    >
-                      <Icon size={17} />
-                      {item.label}
-                    </a>
-                  );
-                })}
-              </div>
-            </motion.nav>
-          </div>
-        </aside>
-
-        {/* Main content */}
-        <div className="min-w-0 space-y-4 lg:space-y-3">
-          {/* Mobile profile */}
-          <div className="flex flex-col items-center px-2 pb-2 text-center lg:hidden">
-            <div className="relative h-36 w-36 overflow-hidden rounded-full border border-slate-200 bg-slate-100 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-              <Image
-                src="/profile4.png"
-                alt="Bobby Balyan"
-                width={300}
-                height={300}
-                priority
-                sizes="144px"
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
-
-            <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Bobby Balyan
-            </h1>
-            <p className="mt-1 text-base font-medium text-slate-600 dark:text-slate-300">
-              AI/ML Engineer · Data Analyst
+    <main className="relative min-h-screen overflow-hidden bg-[#faf8f3] px-5 pb-16 pt-8 text-[#171717] sm:px-8 sm:pb-20 sm:pt-12">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-28 h-96 w-96 rounded-full bg-[#f15a2a]/[0.07] blur-3xl" />
+      <div className="relative mx-auto max-w-6xl">
+        <motion.header
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-8 flex items-center justify-between gap-4 sm:mb-11"
+        >
+          <div>
+            <p className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#bd4824] sm:text-xs">
+              <motion.span animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 2.2, repeat: Infinity }} className="h-2 w-2 rounded-full bg-[#ef5b2a]" />
+              About / Profile
             </p>
-            <p className="mt-1.5 flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
-              <MapPin size={14} />
-              Rajasthan, India
-            </p>
-
-            <div className="mt-4 grid w-full max-w-sm grid-cols-2 gap-2">
-              <a
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-red-700 text-sm font-semibold text-white transition hover:bg-red-800"
-              >
-                <FileText size={16} />
-                Resume
-              </a>
-              <a
-                href={`mailto:${email}`}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-slate-300 text-sm font-semibold text-slate-800 transition hover:border-[#045B96] hover:text-[#045B96] dark:border-slate-700 dark:text-slate-200"
-              >
-                <Mail size={16} />
-                Email
-              </a>
-            </div>
+            <p className="mt-2 text-sm text-black/55 sm:text-base">Profile &amp; selected work</p>
           </div>
+          <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-[#171717] px-3.5 text-xs font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#c44720] sm:h-11 sm:px-5 sm:text-sm">
+            <Download className="h-4 w-4" />
+            <span className="hidden sm:inline">Download Resume</span>
+            <span className="sm:hidden">Resume</span>
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+        </motion.header>
 
-          {/* Mobile navigation */}
-          {navigation.length > 0 && (
-            <nav
-              className="flex gap-2 overflow-x-auto pb-1 lg:hidden"
-              aria-label="Mobile page navigation"
-            >
-              {navigation.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="shrink-0 border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-[#045B96] hover:text-[#045B96] dark:border-slate-800 dark:text-slate-300"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-          )}
+        <motion.section
+          initial={{ opacity: 0, y: 20, scale: 0.99 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+          className="group grid overflow-hidden border border-black/10 bg-white shadow-[0_12px_40px_rgba(35,28,20,0.05)] md:grid-cols-[250px_minmax(0,1fr)] lg:grid-cols-[300px_minmax(0,1fr)]"
+        >
+          <div className="relative min-h-[260px] overflow-hidden bg-[#eeeae3] md:min-h-full">
+            <Image src="/profile4.png" alt="Bobby" fill sizes="(max-width: 768px) 100vw, 300px" priority className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.035]" />
+            <span className="absolute bottom-3 left-3 bg-[#fffdf9]/90 px-3 py-1.5 text-xs font-medium text-black backdrop-blur">Bobby · Rajasthan, India</span>
+          </div>
+          <div className="relative p-5 sm:p-7 lg:p-9">
+            <div className="absolute right-0 top-0 h-1 w-20 bg-[#f15a2a] sm:w-28" />
+            <p className="inline-flex items-center gap-2 border border-[#e9c7b7] bg-[#fff5ef] px-3 py-1.5 text-xs font-medium text-[#a83d1d] sm:text-sm">
+              <span className="h-2 w-2 rounded-full bg-[#e85b2a]" />
+              Seeking a Data Analytics Internship
+            </p>
+            <p className="mt-5 max-w-3xl text-sm leading-7 text-black/70 sm:text-base sm:leading-8">Final-year B.Tech. student specializing in Artificial Intelligence and Machine Learning, currently seeking a Data Analyst Internship. Hands-on experience in data analysis, SQL querying, data visualization, and dashboard development using Python, MySQL, Power BI, and Streamlit. Interested in analyzing raw data, identifying trends, and generating meaningful business insights.</p>
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-black/70 sm:text-base sm:leading-8">My project work has included analyzing more than 17,880 job postings to study hiring patterns and assess fraud risk, as well as exploring over 14,120 EV infrastructure records to identify demand trends and charging gaps. I enjoy translating this kind of analysis into clear dashboards and practical findings.</p>
+          </div>
+        </motion.section>
 
-          {/* Introduction */}
-          <motion.section
-            id="introduction"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className={card}
-          >
-            <SectionHeading icon={UserRound} title="About" />
-
-            <div className="space-y-2.5 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              <p>
-                I’m Bobby, a Computer Science engineering student
-                specializing in Artificial Intelligence and Machine Learning. I
-                enjoy building practical systems that combine AI, software
-                development, and data-driven problem-solving.
-              </p>
-
-              <p>
-                My interests include machine learning, computer vision,
-                retrieval-augmented generation, and data analytics. I like
-                taking an idea from experimentation to a working application
-                that people can actually use, and I’m continuously improving by
-                building projects and exploring new tools.
-              </p>
-            </div>
-
-            <div className="mt-3 flex flex-wrap gap-2">
-              {/* Email and Resume already appear in the mobile header */}
-              <a
-                href={`mailto:${email}`}
-                className={`${pillBase} hidden sm:inline-flex`}
-              >
-                <Mail size={14} />
-                Email
-              </a>
-
-              <a
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${pillBase} hidden sm:inline-flex`}
-              >
-                <FileText size={14} />
-                Resume
-              </a>
-
-              <SocialLinks />
-            </div>
-          </motion.section>
-
-          {/* Experience */}
-          <motion.section
-            id="experience"
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.4 }}
-            className={card}
-          >
-            <SectionHeading icon={BriefcaseBusiness} title="Experience" />
-
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
-              {experiences.map((experience) => (
-                <div
-                  key={experience.company}
-                  className="grid gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[110px_minmax(0,1fr)] sm:gap-4 sm:py-2.5"
-                >
-                  <p className="mb-0.5 text-xs font-medium text-[#045B96] sm:mb-0 sm:pt-0.5 dark:text-blue-300">
-                    {experience.period}
-                  </p>
-
-                  <div className="min-w-0">
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-                      {experience.role}
-                      <span className="font-normal text-slate-500 dark:text-slate-400">
-                        {" "}
-                        · {experience.company}
-                      </span>
-                    </h3>
-
-                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                      {experience.organization} · {experience.location}
-                    </p>
-
-                    <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-[13px] sm:leading-5 dark:text-slate-300">
-                      {experience.description}
-                    </p>
-
-                    <div className="mt-2 flex flex-wrap gap-1.5 sm:mt-1.5">
-                      {experience.tags.map((tag) => (
-                        <span key={tag} className={chip}>
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+        <section className="mt-12 sm:mt-16">
+          <SectionHeading index="01" eyebrow="Experience" title="Relevant experience" />
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.16 }} variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.14 } } }} className="grid gap-3 md:grid-cols-2">
+            {experience.map((item) => (
+              <motion.article key={item.organization} variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } }} whileHover={{ y: -4 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="group relative overflow-hidden border border-black/10 bg-white p-5 transition-shadow hover:shadow-[0_12px_28px_rgba(25,20,15,0.08)] sm:p-6">
+                <motion.span aria-hidden="true" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.55, delay: 0.2 }} className="absolute inset-x-0 top-0 h-[3px] origin-left bg-[#f15a2a]" />
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="text-base font-semibold text-black sm:text-lg">{item.role}</h3>
+                    <p className="mt-1 text-sm text-black/60">{item.organization}</p>
                   </div>
+                  <span className="shrink-0 border-l-2 border-[#f15a2a] pl-2.5 text-right text-xs leading-5 text-black/55">{item.period}<br />{item.mode}</span>
                 </div>
-              ))}
-            </div>
-          </motion.section>
-
-          {/* Projects */}
-          <motion.section
-            id="projects"
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.4 }}
-            className={card}
-          >
-            <SectionHeading icon={Code2} title="Selected Projects" />
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              {projects.map((project) => (
-                <article
-                  key={project.title}
-                  className="flex h-full flex-col border border-slate-200 bg-white p-3.5 transition hover:border-blue-300 sm:p-3 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-blue-900"
-                >
-                  <h3 className="text-sm font-semibold leading-5 text-slate-900 dark:text-white">
-                    {project.title}
-                  </h3>
-
-                  <p className="mt-1 flex-1 text-sm leading-6 text-slate-600 sm:text-[13px] sm:leading-5 dark:text-slate-300">
-                    {project.description}
-                  </p>
-
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {project.stack.map((item) => (
-                      <span key={item} className={chip}>
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-flex w-fit items-center gap-1 py-1 text-sm font-medium text-[#045B96] hover:underline sm:mt-2.5 sm:py-0 sm:text-xs dark:text-blue-300"
-                  >
-                    View project
-                    <ArrowUpRight size={13} />
-                  </a>
-                </article>
-              ))}
-            </div>
-          </motion.section>
-
-          {/* Education */}
-          <motion.section
-            id="education"
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.4 }}
-            className={card}
-          >
-            <SectionHeading icon={GraduationCap} title="Education" />
-
-            {education.map((item) => (
-              <div
-                key={item.degree}
-                className="grid gap-1 sm:grid-cols-[110px_minmax(0,1fr)] sm:gap-4"
-              >
-                <p className="mb-0.5 text-xs font-medium text-[#045B96] sm:mb-0 sm:pt-0.5 dark:text-blue-300">
-                  {item.period}
-                </p>
-
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-                    {item.degree}
-                  </h3>
-                  <p className="mt-0.5 text-sm text-[#045B96] sm:text-[13px] dark:text-blue-300">
-                    {item.specialization}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    {item.institution} · {item.affiliation}
-                  </p>
-                </div>
-              </div>
+                <p className="mt-4 border-t border-black/10 pt-3 text-sm leading-6 text-black/65">{item.description}</p>
+              </motion.article>
             ))}
-          </motion.section>
-
-          {/* Technical Skills */}
-          <motion.section
-            id="skills"
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.4 }}
-            className={card}
-          >
-            <SectionHeading icon={Code2} title="Technical Skills" />
-
-            <div className="space-y-3 sm:space-y-2">
-              {skillGroups.map((group) => (
-                <div
-                  key={group.title}
-                  className="grid gap-1.5 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-4"
-                >
-                  <h3 className="text-sm font-semibold text-slate-800 sm:pt-0.5 sm:text-xs dark:text-slate-200">
-                    {group.title}
-                  </h3>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {group.skills.map((skill) => (
-                      <span key={skill} className={chip}>
-                        {skill}
-                      </span>
-                    ))}
+          </motion.div>
+        </section>
+        <section className="mt-12 sm:mt-16">
+          <SectionHeading index="02" eyebrow="Selected work" title="Recent projects" />
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {projects.map((project, index) => (
+              <motion.article
+                key={project.slug}
+                initial={{ opacity: 0, y: 22, rotateX: 2 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                whileHover={{ y: -5 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.42, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                className="group flex min-w-0 flex-col overflow-hidden border border-black/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(25,20,15,0.09)]"
+              >
+                <Link href={`/projects/${project.slug}`} aria-label={`Open ${project.title} case file`} className="relative block aspect-[16/9] overflow-hidden bg-[#eeeae3]">
+                  <Image src={project.image} alt={project.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.045]" />
+                  <span className="absolute left-3 top-3 bg-[#fffdf9]/90 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a83d1d] backdrop-blur">Project 0{index + 1}</span>
+                </Link>
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
+                  <h3 className="text-base font-semibold leading-snug tracking-tight text-black sm:text-lg">{project.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-black/65">{project.description}</p>
+                  <p className="mt-4 border-t border-black/10 pt-3 text-xs leading-5 text-black/55">{project.stack.join(" · ")}</p>
+                  <div className="mt-3 flex items-center justify-between">
+                    <Link href={`/projects/${project.slug}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-black transition-colors hover:text-[#bd4824]">View case file <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link>
+                    {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="text-xs font-medium text-[#075c91] hover:underline">Live site</a>}
                   </div>
                 </div>
+              </motion.article>
+            ))}
+          </div>
+        </section>
+
+        <div className="mt-12 space-y-12 border-t border-black/10 pt-8 sm:mt-16 sm:space-y-14 sm:pt-10">
+          <motion.section initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45 }}>
+            <SectionHeading index="03" eyebrow="Education" title="Education" />
+            <div className="border border-black/10 bg-white p-5 sm:p-7">
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+                <div className="flex min-w-0 items-start gap-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#e9c7b7] bg-[#fff5ef] text-[#bd4824]">
+                    <GraduationCap className="h-6 w-6" strokeWidth={1.7} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-black/45">Bachelor of Technology</p>
+                    <h3 className="mt-1 text-lg font-semibold leading-snug text-black sm:text-xl">Artificial Intelligence &amp; Machine Learning</h3>
+                    <p className="mt-2 text-sm font-medium text-black/75">CT Institute of Engineering, Management &amp; Technology</p>
+                    <p className="mt-1 text-sm leading-6 text-black/55">I.K. Gujral Punjab Technical University, Kapurthala · Jalandhar, Punjab</p>
+                  </div>
+                </div>
+                <div className="shrink-0 border-l-2 border-[#f15a2a] py-1 pl-3 sm:ml-5 sm:text-right">
+                  <p className="text-xs uppercase tracking-[0.1em] text-black/45">Study period</p>
+                  <p className="mt-1 font-mono text-sm font-semibold text-black">2023–2027</p>
+                </div>
+              </div>
+              <div className="mt-5 border-t border-black/10 pt-4 sm:ml-16">
+                <h4 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#bd4824]">Relevant coursework</h4>
+                <p className="mt-2 text-sm leading-6 text-black/65">DBMS, Big Data Analytics, Statistics, Machine Learning, Data Structures &amp; Algorithms, and Data Processing.</p>
+              </div>
+            </div>
+          </motion.section><motion.section initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.45, delay: 0.05 }}>
+            <SectionHeading index="04" eyebrow="Toolkit" title="Skills &amp; tools" />
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.16 }} variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.14 } } }} className="grid gap-3 md:grid-cols-2">
+              {skillGroups.map((group, index) => (
+                <motion.article key={group.label} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} whileHover={{ y: -3 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.35, delay: index * 0.05 }} className="group relative overflow-hidden border border-black/10 bg-white p-5 transition-colors hover:bg-[#fffaf5] sm:p-6">
+                  <span className="absolute bottom-0 left-0 top-0 w-[3px] origin-top scale-y-0 bg-[#f15a2a] transition-transform duration-300 group-hover:scale-y-100" />
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-[10px] font-semibold tracking-[0.12em] text-[#bd4824]">0{index + 1}</span>
+                    <h3 className="text-base font-semibold text-black">{group.label}</h3>
+                  </div>
+                  <p className="mt-3 pl-7 text-sm leading-7 text-black/65">{group.items}</p>
+                </motion.article>
               ))}
-            </div>
-          </motion.section>
-
-          {/* Contact */}
-          <motion.section
-            id="contact"
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.4 }}
-            className={card}
-          >
-            <SectionHeading icon={Mail} title="Contact" />
-
-            <p className="mb-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              Have a project idea, collaboration opportunity, or a question?
-              Feel free to reach out at{" "}
-              <a
-                href={`mailto:${email}`}
-                className="break-all font-medium text-slate-800 hover:text-[#045B96] dark:text-slate-200 dark:hover:text-blue-300"
-              >
-                {email}
-              </a>
-              .
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              <a href={`mailto:${email}`} className={pillBase}>
-                <Mail size={14} />
-                Email
-              </a>
-
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={pillBase}
-              >
-                <MessageCircle size={14} />
-                WhatsApp
-              </a>
-
-              <a
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={pillBase}
-              >
-                <FileText size={14} />
-                Resume
-              </a>
-
-              <SocialLinks />
-            </div>
+            </motion.div>
           </motion.section>
         </div>
       </div>

@@ -5,7 +5,6 @@ import "./hero-fx.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { LocationClock } from "@/components/location-clock";
 import { SiteChrome } from "@/components/site-chrome";
 
 export const metadata: Metadata = {
@@ -33,22 +32,19 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif&display=swap"
         />
       </head>
-
       <body>
         <ThemeProvider>
           <div className="relative min-h-screen text-foreground">
-            {/* Permanent Light Mode Background */}
             <div
               className="pointer-events-none fixed inset-0 -z-10 backdrop-blur-[6px]"
               style={{
                 background:
-                  "radial-gradient(ellipse 75% 55% at 0% 0%, #f7f7f7 10%, transparent 60%), radial-gradient(ellipse 60% 50% at 100% 10%, #f7f7f7 10%, transparent 55%), radial-gradient(ellipse 70% 60% at 50% 20%, #f7f7f7 0%, transparent 60%), linear-gradient(to bottom, transparent 60%, rgba(133, 128, 128, 0.65) 100%), #ffffff",
+                  "radial-gradient(ellipse 75% 55% at 0% 0%, rgba(245, 140, 90, 0.08) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 100% 10%, rgba(238, 198, 151, 0.12) 0%, transparent 55%), linear-gradient(to bottom, #faf8f3 0%, #f9f7f2 100%)",
               }}
             />
 
             <Suspense fallback={null}>
               <SiteChrome>
-                <LocationClock />
                 <Navbar />
               </SiteChrome>
             </Suspense>
@@ -66,3 +62,4 @@ export default function RootLayout({
     </html>
   );
 }
+

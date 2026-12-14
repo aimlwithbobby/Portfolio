@@ -46,28 +46,14 @@ export function PixelHeading({ onDone }: { onDone: () => void }) {
       const asc = oc.measureText("Mg").fontBoundingBoxAscent || fs * 0.95;
 
       // draw each letter exactly where the browser laid it out; remember each letter's box
-      const gEl = ht.querySelector(".g");
-      const gl = gEl ? (gEl.textContent ?? "").replace(/\s/g, "").length : 1;
-      let gi = 0;
-      // gradient end colours come from CSS (--fx-a / --fx-b) so light and dark mode can differ
-      const readRGB = (name: string, fb: number[]) => {
-        const v = cs.getPropertyValue(name).trim().split(",").map(Number);
-        return v.length === 3 && v.every((x) => !isNaN(x)) ? v : fb;
-      };
-      const A = readRGB("--fx-a", [4, 91, 150]), B = readRGB("--fx-b", [59, 130, 246]);
       const boxes: Box[] = [];
       const walker = document.createTreeWalker(ht, NodeFilter.SHOW_TEXT), rg = document.createRange();
       let n: Node | null;
       while ((n = walker.nextNode())) {
-        const isG = !!n.parentElement?.classList.contains("g"), t = n.nodeValue ?? "";
+        const t = n.nodeValue ?? "";
         for (let i = 0; i < t.length; i++) {
           if (/\s/.test(t[i])) continue;
-          let col = cs.color;
-          if (isG) {
-            const f = gl > 1 ? gi / (gl - 1) : 0; // blue gradient across "intelligent systems"
-            col = `rgb(${Math.round(A[0] + (B[0] - A[0]) * f)},${Math.round(A[1] + (B[1] - A[1]) * f)},${Math.round(A[2] + (B[2] - A[2]) * f)})`;
-            gi++;
-          }
+          let col = "#111318"; // black only during pixel formation
           rg.setStart(n, i); rg.setEnd(n, i + 1);
           const b = rg.getBoundingClientRect();
           if (!b.width) continue;
@@ -203,3 +189,5 @@ export function PixelHeading({ onDone }: { onDone: () => void }) {
     </h1>
   );
 }
+
+

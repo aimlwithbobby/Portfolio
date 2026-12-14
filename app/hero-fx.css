@@ -9,26 +9,14 @@
 :root{
   --fx-a:4,91,150;            /* heading gradient start (r,g,b) */
   --fx-b:59,130,246;          /* heading gradient end   (r,g,b) */
-  --fx-fly:#3b82f6;           /* pixels while they fly in */
-  --hfx-fg:#0f172a;           /* heading text */
+  --fx-fly:#111318;           /* black pixels while they fly in */
+  --hfx-fg:#111318;           /* heading text */
   --hfx-sub:#334155;          /* subtitle text */
-  --hfx-hot:#0a5ea8;          /* letter inside the box */
-  --hfx-k:#3b82f6;            /* box corners + outline */
-  --hfx-label:#045b96;        /* label above the box */
-  --hfx-glow:rgba(59,130,246,.35);
-  --hfx-g1:#045b96; --hfx-g2:#3b82f6; --hfx-g3:#60a5fa;   /* moving shine on "intelligent systems" */
-}
-.dark{
-  --fx-a:96,165,250;
-  --fx-b:191,219,254;
-  --fx-fly:#dbeafe;
-  --hfx-fg:#f1f5f9;
-  --hfx-sub:#e2e8f0;
-  --hfx-hot:#93c5fd;
-  --hfx-k:#60a5fa;
-  --hfx-label:#93c5fd;
-  --hfx-glow:rgba(96,165,250,.45);
-  --hfx-g1:#3b82f6; --hfx-g2:#60a5fa; --hfx-g3:#dbeafe;
+  --hfx-hot:#045b96;          /* letter inside the box */
+  --hfx-k:#ff642d;            /* box corners + outline */
+  --hfx-label:#c84114;        /* label above the box */
+  --hfx-glow:rgba(255,100,45,.32);
+  --hfx-g1:#c84114; --hfx-g2:#ff642d; --hfx-g3:#1158d6;   /* moving shine on "intelligent systems" */
 }
 
 .hfx .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -44,7 +32,7 @@
 }
 @keyframes hfxIn{from{opacity:0;transform:translateY(18px)}}
 
-.hfx h1 .g{ /* "intelligent systems": moving blue shine */
+.hfx h1 .g{
   background:linear-gradient(100deg,var(--hfx-g1) 0%,var(--hfx-g2) 25%,var(--hfx-g3) 50%,var(--hfx-g2) 75%,var(--hfx-g1) 100%);
   background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:hfxShine 6s linear infinite;
@@ -110,7 +98,6 @@
   .hfx .sub{opacity:1}
 }
 
-
 /* =====================================================================
    REST OF THE PAGE  ·  same look as the hero
    .fx-label  small detection-style tag text
@@ -136,3 +123,7 @@
   background-size:18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px;
 }
 .fx-card:hover::after{opacity:1;transform:none}
+
+
+
+

@@ -1,0 +1,1 @@
+Use these files to make the pixel formation black while keeping the original blue/orange heading style after the animation. The CSS preserves the existing final gradient and black flying pixels; the component draws the temporarily assembled text in black.
