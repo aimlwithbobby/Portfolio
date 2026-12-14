@@ -21,7 +21,14 @@ export const skillGroups: SkillGroup[] = [];
 export type Project = {
   title: string;
   slug: string;
+  screenshots?: string[];
+  longDescription?: string;
   description: string;
+  details?: {
+    heading: string;
+    body?: string;
+    bullets?: string[];
+  }[];
   stack: string[];
   github?: string;
   demo?: string;
