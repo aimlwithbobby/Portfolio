@@ -9,27 +9,27 @@ import {
 
 const screenshots = [
   {
-    src: "/Homepage.png",
+    src: "/fakejob/Industry-edadashboard.png",
     alt: "Fake job detection dashboard home page",
-    caption: "Overview dashboard",
+    caption: "Overview dashboard Industrudy Fraud",
   },
   {
-    src: "/EDA-Dashboards.png",
+    src: "/fakejob/Fake-job.png",
     alt: "Hiring market exploratory data analysis dashboard",
     caption: "Hiring market analysis",
   },
   {
-    src: "/JobChecker.png",
+    src: "/fakejob/JobChecker.png",
     alt: "Job posting fraud risk checker",
     caption: "Job posting risk checker",
   },
   {
-    src: "/Model-Insights.png",
+    src: "/fakejob/Model-Insights.png",
     alt: "Machine learning model insights and feature analysis",
     caption: "Model insights",
   },
   {
-    src: "/Limitations-Bias.png",
+    src: "/fakejob/Limitations-Bias.png",
     alt: "Model limitations and bias transparency page",
     caption: "Limitations and bias",
   },
@@ -138,7 +138,7 @@ export default function FakeJobDetectionProjectPage() {
 
           <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden sm:mt-8">
             <Image
-              src="/EDA-Dashboards.png"
+              src="/fakejob/EDA-Dashboards.png"
               alt="Fake Job Detection and Hiring Market Analysis dashboard preview"
               fill
               priority

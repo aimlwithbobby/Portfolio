@@ -13,8 +13,8 @@ const projects = [
     title: "EV Charging Infrastructure Demand Analysis",
     slug: "ev-charging-demand-analysis",
     description:
-      "Analyzed 14,120+ EV infrastructure records to explore charging demand, adoption trends, station availability, and infrastructure gaps. Built geographic and time-based insights with SQL views and interactive dashboards.",
-    stack: ["Python", "Pandas", "SQL", "MySQL", "Streamlit", "Plotly", "Power BI"],
+      "Prepared and explored 13,375 city-month records spanning 24 countries, then built a Streamlit dashboard and SQL analyses for EV adoption, charging availability, and coverage gaps.",
+    stack: ["Python", "Pandas", "SQL", "MySQL", "Streamlit", "Plotly"],
     image: "/ev/Trends-Analysis.png",
   },
   {

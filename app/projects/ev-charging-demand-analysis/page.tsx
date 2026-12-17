@@ -9,19 +9,14 @@ const screenshots = [
     caption: "Dashboard overview",
   },
   {
-    src: "/ev/Priority-Cities.png",
+    src: "/ev/Priority-Cities1.png",
     alt: "Priority cities ranked for charging infrastructure investment",
     caption: "Priority cities",
   },
   {
     src: "/ev/Trends-Analysis.png",
-    alt: "Electric vehicle registration and charging station trends",
-    caption: "Growth trends",
-  },
-  {
-    src: "/ev/Geographic-Analysis.png",
-    alt: "Geographic analysis of EV adoption and charging stations",
-    caption: "Geographic analysis",
+    alt: "Latest geographic analysis of EV adoption and charging stations",
+    caption: "Latest geographic analysis",
   },
   {
     src: "/ev/SQL-Insights.png",
@@ -29,7 +24,7 @@ const screenshots = [
     caption: "SQL insights",
   },
   {
-    src: "/ev/Forecast-View.png",
+    src: "/ev/Feature-Intelligence.png",
     alt: "EV charging demand forecast view",
     caption: "Forecast view",
   },
@@ -47,7 +42,7 @@ const technologies = [
   "Plotly",
   "Matplotlib",
   "Seaborn",
-  "Power BI (planned)",
+  "Power BI",
 ];
 
 const dashboardAreas = [
@@ -73,19 +68,19 @@ const dashboardAreas = [
     number: "04",
     title: "Geographic demand",
     description:
-      "Interactive maps and country or city filters help explore EV registrations, charging availability, city tiers, and underserved areas across European markets.",
+      "A location plot and country, year, and infrastructure-status filters help compare EV registrations, charging availability, and status groups across the included markets.",
   },
   {
     number: "05",
-    title: "Feature intelligence",
+    title: "Data and exports",
     description:
-      "Exploratory analysis examines variables associated with EV registrations and helps identify patterns that may inform infrastructure planning.",
+      "Review the filtered city-month data and download the selected records or priority-city table for follow-up analysis.",
   },
   {
     number: "06",
     title: "SQL insights and forecasts",
     description:
-      "Reusable SQL views provide business-ready results. The dashboard also includes an optional forecast view and downloadable filtered data for continued analysis.",
+      "The notebook and MySQL analyses explore investment priorities, monthly and yearly growth, infrastructure status, charging deserts, and city-tier gaps. Model and forecast exports are exploratory.",
   },
 ];
 
@@ -93,32 +88,32 @@ const workflow = [
   {
     number: "01",
     title: "Collect and prepare",
-    text: "Load city-level EV and infrastructure records from CSV, then standardize country names, city tiers, dates, and infrastructure status values.",
+    text: "Start with the repository-supplied city-month CSV: 14,120 rows and 27 fields. Its upstream provider and collection method are not documented.",
   },
   {
     number: "02",
     title: "Store and model the data",
-    text: "Load cleaned records into the MySQL ev_data table, including EV registrations, charging availability, population, growth, coverage gaps, and priority measures.",
+    text: "The notebook prepares 13,375 rows and 58 fields for January 2021 through December 2025, covering 24 countries and 227 city names.",
   },
   {
     number: "03",
     title: "Create analytical views",
-    text: "SQL views summarize priority cities, growth, infrastructure status, charging deserts, city-tier gaps, and year-over-year comparisons.",
+    text: "MySQL schema and queries examine priority cities, monthly and yearly growth, infrastructure status, charging deserts, and city-tier gaps; saved results are included as CSVs.",
   },
   {
     number: "04",
     title: "Explore and export",
-    text: "Use Streamlit filters, charts, maps, optional forecasts, and CSV downloads to investigate markets and share the resulting analysis.",
+    text: "Use Streamlit filters, charts, a location plot, and CSV downloads to explore the included dataset. The dashboard is not connected to a live data feed.",
   },
 ];
 
 const sqlViews = [
-  ["v_top_priority_cities", "Ranks cities with the highest infrastructure investment priority."],
-  ["v_monthly_mom_growth", "Summarizes month-over-month EV growth."],
-  ["v_infra_status_profile", "Profiles markets by infrastructure status."],
-  ["v_charging_deserts", "Highlights underserved markets with charging gaps."],
-  ["v_city_tier_gap", "Compares coverage gaps across city tiers."],
-  ["v_yoy_ev_growth", "Compares year-over-year EV and charging station growth."],
+  ["Investment review", "Compare city priority scores and coverage gaps."],
+  ["Monthly adoption", "Review monthly totals and previous-month change."],
+  ["Infrastructure status", "Compare status groups and their average measures."],
+  ["Charging deserts", "Rank locations marked Critical Gap or Needs Attention."],
+  ["City-tier gaps", "Compare registrations, stations, coverage gaps, and priority by tier."],
+  ["Year-over-year growth", "Review annual EV totals and year-over-year change."],
 ];
 
 export default function EvChargingDemandProjectPage() {
@@ -138,8 +133,8 @@ export default function EvChargingDemandProjectPage() {
 
           <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden sm:mt-8">
             <Image
-              src="/ev/Priority-Cities.png"
-              alt="EV Charging Infrastructure Demand Analysis dashboard preview"
+              src="/ev/Dashboard.png"
+              alt="Latest geographic analysis preview from the EV project"
               fill
               priority
               sizes="(min-width: 1152px) 1080px, 100vw"
@@ -158,12 +153,10 @@ export default function EvChargingDemandProjectPage() {
             </h1>
 
             <p className="mt-5 max-w-3xl font-['Archivo',sans-serif] text-base leading-7 text-black dark:text-white sm:text-lg sm:leading-8">
-              A city-level decision-support project for finding gaps in electric
-              vehicle charging coverage, ranking cities for investment
-              attention, and exploring adoption and infrastructure trends across
-              European markets. It combines data preparation, MySQL analytics,
-              and an interactive Streamlit dashboard over more than 14,000
-              records.
+              An exploratory analysis of city-level EV adoption and charging
+              availability across 24 countries. The project combines data
+              preparation, MySQL business analyses, model artifacts, and a
+              Streamlit dashboard built around 13,375 prepared records.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
@@ -203,19 +196,19 @@ export default function EvChargingDemandProjectPage() {
             <div className="mt-5 grid gap-6 font-['Archivo',sans-serif] text-sm leading-7 text-black dark:text-white md:grid-cols-[1.2fr_0.8fr] sm:text-base">
               <div className="space-y-4">
                 <p>
-                  EV adoption is increasing, but charging infrastructure is not
-                  evenly distributed. This project combines city-level EV
-                  registrations, charging station availability, population,
-                  geography, growth measures, and infrastructure status to help
-                  reveal where demand and coverage may be out of balance.
+                  This analysis combines city-level EV registrations, charging
+                  station availability, population, geography, growth measures,
+                  and infrastructure status. The prepared dataset spans January
+                  2021 through December 2025 and contains 13,375 rows and 58
+                  fields.
                 </p>
                 <p>
-                  The analysis is designed as a planning aid for transport
-                  teams and investors. It surfaces priority markets and
-                  charging deserts, supports comparisons across countries and
-                  city tiers, and exports filtered data for follow-up work.
-                  Rankings help direct investigation; they are not a substitute
-                  for local feasibility studies or investment decisions.
+                  The dataset is supplied with the project repository, but its
+                  upstream provider and license are not documented. Treat
+                  findings as exploratory, not verified real-world estimates.
+                  The priority-score formula and coverage-gap threshold are
+                  also undocumented, so rankings are comparisons within this
+                  dataset rather than funding recommendations.
                 </p>
               </div>
               <aside className="border border-[#e7e0d5] bg-[#fffaf1] p-4 dark:border-white/10 dark:bg-white/[0.03] sm:p-5">
@@ -225,11 +218,11 @@ export default function EvChargingDemandProjectPage() {
                 <dl className="mt-4 space-y-3 font-['Archivo',sans-serif] text-sm">
                   <div className="flex justify-between gap-4 border-t border-[#e7e0d5] pt-3 dark:border-white/10">
                     <dt className="text-black dark:text-white">Coverage</dt>
-                    <dd className="text-right font-medium text-black dark:text-white">European cities</dd>
+                    <dd className="text-right font-medium text-black dark:text-white">24 countries · 227 cities</dd>
                   </div>
                   <div className="flex justify-between gap-4 border-t border-[#e7e0d5] pt-3 dark:border-white/10">
                     <dt className="text-black dark:text-white">Dataset</dt>
-                    <dd className="text-right font-medium text-black dark:text-white">14,000+ records</dd>
+                    <dd className="text-right font-medium text-black dark:text-white">13,375 prepared rows</dd>
                   </div>
                   <div className="flex justify-between gap-4 border-t border-[#e7e0d5] pt-3 dark:border-white/10">
                     <dt className="text-black dark:text-white">Dashboard</dt>
@@ -303,23 +296,21 @@ export default function EvChargingDemandProjectPage() {
           <section className="mt-10 grid gap-7 border-t border-[#e7e0d5] pt-7 dark:border-white/10 sm:mt-12 sm:grid-cols-2 sm:pt-9">
             <div>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C2410C] dark:text-orange-300">Forecasting</p>
-              <h2 className="mt-2 font-['Archivo',sans-serif] text-xl font-semibold text-black dark:text-white">A forecast-ready analysis workflow</h2>
+              <h2 className="mt-2 font-['Archivo',sans-serif] text-xl font-semibold text-black dark:text-white">Exploratory model outputs</h2>
               <p className="mt-3 font-['Archivo',sans-serif] text-sm leading-7 text-black dark:text-white">
-                The project includes an optional forecast view and exports
-                analysis-ready data for further modeling. Advanced model
-                comparisons and forecasting improvements are listed as future
-                work, so forecast outputs should be interpreted in line with the
-                implemented methods and available data.
+                The notebook includes regression, classification, priority
+                score prediction, and time-series forecasting. Current metrics
+                are exploratory: row-based splits and full-history city-average
+                features can expose future information, so the reported scores
+                are not validated estimates of future performance.
               </p>
             </div>
             <div>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C2410C] dark:text-orange-300">Business intelligence</p>
-              <h2 className="mt-2 font-['Archivo',sans-serif] text-xl font-semibold text-black dark:text-white">Power BI companion planned</h2>
+              <h2 className="mt-2 font-['Archivo',sans-serif] text-xl font-semibold text-black dark:text-white">Power BI project files</h2>
               <p className="mt-3 font-['Archivo',sans-serif] text-sm leading-7 text-black dark:text-white">
-                A four-page Power BI dashboard is listed as pending in the
-                project documentation. The current interactive dashboard is
-                built with Streamlit; Power BI is not presented here as a
-                completed deliverable.
+                The repository includes a Power BI Dashboards folder and
+                related assets alongside the interactive Streamlit dashboard.
               </p>
             </div>
           </section>
